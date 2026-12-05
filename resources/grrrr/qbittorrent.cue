@@ -32,7 +32,7 @@ k: StatefulSet: qbittorrent: spec: {
 			}]
 			containers: [{
 				name:  "qbittorrent"
-				image: "lscr.io/linuxserver/qbittorrent:5.2.3"
+				image: "lscr.io/linuxserver/qbittorrent:14.3.9"
 				command: ["/app/qbittorrent-nox", "--confirm-legal-notice"]
 				ports: [{
 					containerPort: 8080
