@@ -2,7 +2,7 @@ package kube
 
 k: StatefulSet: trilium: spec: {
 	template: spec: containers: [{
-		image: "ghcr.io/triliumnext/trilium:v0.106.1"
+		image: "ghcr.io/triliumnext/trilium:v0.108.0"
 		command: ["node", "./main.mjs"]
 		env: [{
 			name:  "TRILIUM_DATA_DIR"
