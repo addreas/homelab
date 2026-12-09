@@ -59,7 +59,8 @@ t: Role: "base": {
 	}]
 
 	schematic: customization: {
-		bootloader: "sd-boot"
+		bootloader:      "sd-boot"
+		extraKernelArgs: ["-selinux", "selinux=0"]
 		systemExtensions: officialExtensions: [
 			"siderolabs/ctr",
 			"siderolabs/fuse3",
