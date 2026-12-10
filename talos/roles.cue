@@ -45,7 +45,7 @@ t: Role: "base": {
 		defaultRuntimeSeccompProfileEnabled: true
 		config: {
 			allowedUnsafeSysctls: ["net.ipv4.conf.all.src_valid_mark"]
-			serverTLSBootstrap:   true
+			serverTLSBootstrap: true
 		}
 	}, {
 		apiVersion: "v1alpha1"
@@ -59,7 +59,7 @@ t: Role: "base": {
 	}]
 
 	schematic: customization: {
-		bootloader:      "sd-boot"
+		bootloader: "sd-boot"
 		extraKernelArgs: ["-selinux", "selinux=0"]
 		systemExtensions: officialExtensions: [
 			"siderolabs/ctr",
@@ -119,7 +119,8 @@ t: Role: "sandbox-runtimes": schematic: customization: systemExtensions: officia
 	"siderolabs/kata-containers",
 ]
 
-t: Role: "intel": schematic: customization: systemExtensions: officialExtensions: ["siderolabs/intel-ucode", "siderolabs/i915"]
+t: Role: "intel": schematic: customization: systemExtensions: officialExtensions: ["siderolabs/intel-ucode"]
+t: Role: "i915": schematic: customization: systemExtensions: officialExtensions: ["siderolabs/i915"]
 
 t: Role: "reset": schematic: customization: extraKernelArgs: ["talos.experimental.wipe=system"]
 t: Role: "maintainance": schematic: customization: extraKernelArgs: ["talos.experimental.wipe=system:EPHEMERAL,STATE"]
