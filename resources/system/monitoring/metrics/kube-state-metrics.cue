@@ -4,7 +4,7 @@ package kube
 k: HelmRelease: "kube-state-metrics": spec: {
 	chart: spec: {
 		chart:   "kube-state-metrics"
-		version: "8.8.0"
+		version: "9.2.0"
 		sourceRef: name: "prometheus-community"
 	}
 	values: prometheus: monitor: {

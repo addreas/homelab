@@ -27,7 +27,7 @@ package kube
 k: HelmRelease: "kube-state-metrics-flux": spec: {
 	chart: spec: {
 		chart:   "kube-state-metrics"
-		version: "8.8.0"
+		version: "9.2.0"
 		sourceRef: {
 			name:      "prometheus-community"
 			namespace: "monitoring"
