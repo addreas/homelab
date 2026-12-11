@@ -5,7 +5,7 @@ k: HelmRepository: victoriametrics: spec: url: "https://victoriametrics.github.i
 k: HelmRelease: "victoria-metrics-operator": spec: {
 	chart: spec: {
 		chart:   "victoria-metrics-operator"
-		version: "0.68.1"
+		version: "0.69.0"
 		sourceRef: name: "victoriametrics"
 	}
 	values: {

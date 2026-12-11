@@ -6,7 +6,7 @@ import "encoding/yaml"
 k: HelmRelease: "smartctl-exporter": spec: {
 	chart: spec: {
 		chart:   "prometheus-smartctl-exporter"
-		version: "0.19.1"
+		version: "0.20.1"
 		sourceRef: name: "prometheus-community"
 	}
 	values: serviceMonitor: {
