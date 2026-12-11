@@ -66,6 +66,11 @@
         "fileFilters": ["{{{packageFileDir}}}/**"],
         "executionMode": "branch"
       }
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/jellyfin/jellyfin"],
+      "versioning": "semver-coerced"
     }
   ]
 }
