@@ -4,6 +4,6 @@ k: HelmRepository: "prometheus-community": spec: url: "https://prometheus-commun
 
 k: HelmRelease: "prometheus-operator-crds": spec: chart: spec: {
 	chart:   "prometheus-operator-crds"
-	version: "32.0.1"
+	version: "32.0.2"
 	sourceRef: name: "prometheus-community"
 }

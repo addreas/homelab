@@ -4,7 +4,7 @@ import "encoding/yaml"
 
 k: GitRepository: "flux-components": spec: {
 	url: "https://github.com/fluxcd/flux2"
-	ref: tag: "v2.10.1"
+	ref: tag: "v2.10.2"
 }
 
 k: Kustomization: "flux-components": spec: {

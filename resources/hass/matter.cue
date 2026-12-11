@@ -12,7 +12,7 @@ k: StatefulSet: "hass-matter": spec: {
 		spec: {
 			containers: [{
 				name:  "matter-server"
-				image: "ghcr.io/matter-js/matterjs-server:1.5.5"
+				image: "ghcr.io/matter-js/matterjs-server:1.6.1"
 				args: [
 					"--storage-path", "/data",
 					"--primary-interface", "net1",

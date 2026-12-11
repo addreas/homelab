@@ -4,7 +4,7 @@ package kube
 k: HelmRelease: "node-exporter": spec: {
 	chart: spec: {
 		chart:   "prometheus-node-exporter"
-		version: "4.59.0"
+		version: "4.60.1"
 		sourceRef: name: "prometheus-community"
 	}
 	values: {

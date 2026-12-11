@@ -24,7 +24,7 @@ k: GrafanaDashboard: "cloudnative-pg": spec: grafanaCom: id: 20417
 
 k: GitRepository: "cnpg-monitoring": spec: {
 	url: "https://github.com/cloudnative-pg/cloudnative-pg"
-	ref: tag: "v1.30.2"
+	ref: tag: "v1.31.0"
 	ignore: """
 		/*
 		!/docs/src/samples/monitoring/prometheusrule.yaml

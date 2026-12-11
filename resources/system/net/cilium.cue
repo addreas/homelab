@@ -5,7 +5,7 @@ k: HelmRepository: cilium: spec: url: "https://helm.cilium.io/"
 k: HelmRelease: cilium: spec: {
 	chart: spec: {
 		chart:   "cilium"
-		version: "1.20.1"
+		version: "1.20.5"
 	}
 	values: {
 		cni: exclusive: false
