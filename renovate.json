@@ -57,7 +57,7 @@
     {
       "matchDatasources": ["docker"],
       "matchPackageNames": ["lscr.io/linuxserver/qbittorrent"],
-      "allowedVersions": "<20"
+      "allowedVersions": "<10"
     },
     {
       "matchFileNames": ["**/export.sh"],
