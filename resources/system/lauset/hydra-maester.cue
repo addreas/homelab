@@ -34,6 +34,10 @@ k: Kustomization: "hydra-maester": spec: {
 			op:    "add"
 			path:  "/spec/template/spec/containers/1/args/-"
 			value: "--hydra-port=80"
+		}, {
+			op:    "replace"
+			path:  "/spec/template/spec/containers/1/resources/limits/memory"
+			value: "128Mi"
 		}])
 	}]
 }
