@@ -6,7 +6,7 @@ k: StatefulSet: radarr: spec: {
 		spec: {
 			containers: [{
 				name:  "radarr"
-				image: "lscr.io/linuxserver/radarr:6.4.4"
+				image: "lscr.io/linuxserver/radarr:7.0.3"
 				command: ["/app/radarr/bin/Radarr", "-nobrowser", "-data=/config"]
 				ports: [{
 					containerPort: 7878

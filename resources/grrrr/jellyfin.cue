@@ -3,7 +3,7 @@ package kube
 k: StatefulSet: jellyfin: spec: {
 	template: spec: {
 		containers: [{
-			image: "ghcr.io/jellyfin/jellyfin:10.11.11"
+			image: "ghcr.io/jellyfin/jellyfin:12.4"
 			ports: [{
 				name:          "http"
 				containerPort: 8096

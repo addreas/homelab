@@ -4,7 +4,7 @@ package kube
 k: HelmRelease: "blackbox-exporter": spec: {
 	chart: spec: {
 		chart:   "prometheus-blackbox-exporter"
-		version: "11.26.2"
+		version: "12.1.1"
 		sourceRef: name: "prometheus-community"
 	}
 	values: {
