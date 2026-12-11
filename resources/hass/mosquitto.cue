@@ -10,7 +10,7 @@ k: Deployment: mosquitto: spec: {
 		metadata: labels: "config-hash": hex.Encode(md5.Sum(k.ConfigMap."mosquitto-config".data."mosquitto.conf"))
 		spec: {
 			containers: [{
-				image: "eclipse-mosquitto:latest"
+				image: "eclipse-mosquitto:2.1.4-alpine"
 				ports: [{
 					name:          "tcp0"
 					containerPort: 1883

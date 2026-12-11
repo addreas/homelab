@@ -5,7 +5,7 @@ k: StatefulSet: "tailscale-subnet-router": spec: template: spec: {
 	containers: [{
 		name:            "tailscale"
 		imagePullPolicy: "Always"
-		image:           "ghcr.io/tailscale/tailscale:stable"
+		image:           "ghcr.io/tailscale/tailscale:v1.104.7"
 		tty:             true
 		env: [{
 			name:  "TS_KUBE_SECRET"

@@ -4,7 +4,7 @@ package kube
 
 k: Deployment: "example-app": spec: template: spec: {
 	containers: [{
-		image: "nginxinc/nginx-unprivileged:alpine"
+		image: "nginxinc/nginx-unprivileged:1.31.7-alpine"
 		securityContext: readOnlyRootFilesystem: false
 		ports: [{
 			name:          "http"
