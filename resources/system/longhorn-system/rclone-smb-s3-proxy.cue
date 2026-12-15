@@ -22,6 +22,13 @@ k: Deployment: "rclone-smb-s3-proxy": spec: template: spec: {
 			name:  "HOME"
 			value: "/home/rclone"
 		}]
+		livenessProbe: {
+			exec: command: ["rclone", "lsf", "--max-depth", "1", "--s3-provider", "Other", "--s3-endpoint", "http://127.0.0.1:8080", "--s3-env-auth", "--s3-no-check-bucket", "--s3-force-path-style", ":s3:longhorn/backupstore/volumes"]
+			initialDelaySeconds: 15
+			periodSeconds: 30
+			timeoutSeconds: 10
+			failureThreshold: 3
+		}
 		volumeMounts: [{
 			name:      "config"
 			mountPath: "/home/rclone/.config/rclone"
