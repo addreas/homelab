@@ -1,7 +1,10 @@
 package v1beta2
 
 #BackingImage: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -16,7 +19,7 @@ package v1beta2
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// BackingImageSpec defines the desired state of the Longhorn backing image
@@ -33,9 +36,9 @@ package v1beta2
 		// file on different disks.
 		disks?: [string]: string
 		minNumberOfCopies?: int
-		nodeSelector?: [...string]
-		secret?:          string
-		secretNamespace?: string
+		nodeSelector?:      [...string]
+		secret?:            string
+		secretNamespace?:   string
 		sourceParameters?: [string]: string
 		sourceType?: "download" | "upload" | "export-from-volume" | "restore" | "clone"
 	}
@@ -87,7 +90,7 @@ package v1beta2
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

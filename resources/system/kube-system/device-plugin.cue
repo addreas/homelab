@@ -93,7 +93,7 @@ k: DaemonSet: "generic-device-plugin": spec: {
 			containers: [{
 				image: "squat/generic-device-plugin:0.2.0"
 				name:  "generic-device-plugin"
-				args: ["--config", "/config/config.json"]
+				args:  ["--config", "/config/config.json"]
 				securityContext: {
 					allowPrivilegeEscalation: false
 					capabilities: drop: ["ALL"]

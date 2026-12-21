@@ -9,13 +9,13 @@ package nethelpers
 
 #enumPort:
 	#TwistedPair |
-	#AUI |
-	#MII |
-	#Fibre |
-	#BNC |
-	#DirectAttach |
-	#None |
-	#Other
+		#AUI |
+		#MII |
+		#Fibre |
+		#BNC |
+		#DirectAttach |
+		#None |
+		#Other
 
 #values_Port: {
 	TwistedPair:  #TwistedPair

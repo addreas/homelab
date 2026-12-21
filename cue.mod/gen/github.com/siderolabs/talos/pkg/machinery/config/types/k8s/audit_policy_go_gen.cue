@@ -16,7 +16,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/KubeAuditPolicyConfig
 #KubeAuditPolicyConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//     Kubernetes API server [audit policy](https://kubernetes.io/docs/tasks/debug-application-cluster/audit/) configuration.

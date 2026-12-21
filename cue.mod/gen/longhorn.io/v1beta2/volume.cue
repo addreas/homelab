@@ -1,7 +1,10 @@
 package v1beta2
 
 #Volume: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -16,7 +19,7 @@ package v1beta2
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// VolumeSpec defines the desired state of the Longhorn volume
@@ -62,8 +65,8 @@ package v1beta2
 		dataLocality?:    "disabled" | "best-effort" | "strict-local"
 		dataSource?:      string
 		disableFrontend?: bool
-		diskSelector?: [...string]
-		encrypted?: bool
+		diskSelector?:    [...string]
+		encrypted?:       bool
 
 		// engineNodeID defines the node where the backend engine (target) runs.
 		// If empty, falls back to NodeID.
@@ -79,8 +82,8 @@ package v1beta2
 		migrationNodeID?:             string
 
 		// nodeID defines the node where the volume is attached (where the frontend initiator runs).
-		nodeID?: string
-		nodeSelector?: [...string]
+		nodeID?:           string
+		nodeSelector?:     [...string]
 		numberOfReplicas?: int
 
 		// nvmeTcpNrIoQueues limits the number of I/O queues the kernel initiator
@@ -253,7 +256,7 @@ package v1beta2
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

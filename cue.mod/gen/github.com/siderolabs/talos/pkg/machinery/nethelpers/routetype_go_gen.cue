@@ -9,17 +9,17 @@ package nethelpers
 
 #enumRouteType:
 	#TypeUnspec |
-	#TypeUnicast |
-	#TypeLocal |
-	#TypeBroadcast |
-	#TypeAnycast |
-	#TypeMulticast |
-	#TypeBlackhole |
-	#TypeUnreachable |
-	#TypeProhibit |
-	#TypeThrow |
-	#TypeNAT |
-	#TypeXResolve
+		#TypeUnicast |
+		#TypeLocal |
+		#TypeBroadcast |
+		#TypeAnycast |
+		#TypeMulticast |
+		#TypeBlackhole |
+		#TypeUnreachable |
+		#TypeProhibit |
+		#TypeThrow |
+		#TypeNAT |
+		#TypeXResolve
 
 #values_RouteType: {
 	TypeUnspec:      #TypeUnspec

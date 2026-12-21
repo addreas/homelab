@@ -16,7 +16,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/HTTPProbeConfig
 #HTTPProbeConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//     Name of the probe.
@@ -26,7 +26,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 	//   schemaRequired: true
 	name: string @go(MetaName)
 
-	#CommonProbeConfig
+	#CommonProbeConfig...
 
 	//   description: |
 	//     HTTP or HTTPS URL to probe. The probe succeeds if the server responds with a 2xx or 3xx status code.

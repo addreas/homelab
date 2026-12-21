@@ -8,7 +8,10 @@ import (
 )
 
 #CiliumGatewayClassConfig: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -23,14 +26,15 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata!: {}
 
 	// Spec is a human-readable of a GatewayClass configuration.
 	spec?: {
 		// Description helps describe a GatewayClass configuration with more details.
 		description?: strings.MaxRunes(
-				64)
+			64,
+		)
 
 		// Envoy specifies proxy configuration options.
 		// These settings control Envoy-specific behavior that is not part of the Gateway API standard.
@@ -102,10 +106,12 @@ import (
 				// - %CILIUM_GATEWAY_NAME% -- replaced with the Gateway resource name.
 				// - %CILIUM_GATEWAY_NAMESPACE% -- replaced with the Gateway resource namespace.
 				json?: struct.MinFields(
-					1) & struct.MaxFields(
-					64) & {
-						[string]: string
-					}
+					1,
+				) & struct.MaxFields(
+					64,
+				) & {
+					[string]: string
+				}
 
 				// Targets specifies the generated Envoy proxy components where access logs
 				// are emitted. If omitted, access logs are emitted for HTTP traffic only.
@@ -122,8 +128,10 @@ import (
 				// - %CILIUM_GATEWAY_NAME% -- replaced with the Gateway resource name.
 				// - %CILIUM_GATEWAY_NAMESPACE% -- replaced with the Gateway resource namespace.
 				text?: strings.MaxRunes(
-					4096) & strings.MinRunes(
-					1)
+					4096,
+				) & strings.MinRunes(
+					1,
+				)
 			}] & [_, ...]
 		}
 	}
@@ -140,7 +148,8 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message!: strings.MaxRunes(
-					32768)
+				32768,
+			)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -155,15 +164,18 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-					1024) & strings.MinRunes(
-					1) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+				1024,
+			) & strings.MinRunes(
+				1,
+			) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
-				316) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+				316,
+			) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 	}
 
@@ -179,7 +191,7 @@ import (
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

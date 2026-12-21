@@ -29,7 +29,7 @@ _#maxRAIDArrayNameLength: 32
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/RAIDArrayConfig
 #RAIDArrayConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//     Array name, stamped into the md metadata.

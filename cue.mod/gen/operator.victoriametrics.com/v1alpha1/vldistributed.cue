@@ -6,7 +6,10 @@ import (
 )
 
 #VLDistributed: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -21,7 +24,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// spec defines the desired state of VLDistributed
@@ -233,7 +236,7 @@ import (
 					// ["header_key: value1,value2"]
 					// it's available since 1.68.0 version of vmauth
 					headers?: [...string]
-					hosts?: [...string]
+					hosts?:   [...string]
 
 					// LoadBalancingPolicy defines load balancing policy to use for backend urls.
 					// Supported policies: least_loaded, first_available.
@@ -840,8 +843,10 @@ import (
 					// Hostnames defines a set of hostnames that should match against the HTTP Host
 					// header to select a HTTPRoute used to process the request.
 					hostnames?: [...strings.MaxRunes(
-						253) & strings.MinRunes(
-						1) & =~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"]
+						253,
+					) & strings.MinRunes(
+						1,
+					) & =~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"]
 
 					// Labels Map of string keys and values that can be used to organize and categorize
 					// (scope and select) objects. May match selectors of replication controllers
@@ -866,7 +871,8 @@ import (
 						//
 						// Support: Core
 						group?: strings.MaxRunes(
-							253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							253,
+						) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// Kind is kind of the referent.
 						//
@@ -877,15 +883,19 @@ import (
 						//
 						// Support for other resources is Implementation-Specific.
 						kind?: strings.MaxRunes(
-							63) & strings.MinRunes(
-							1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+							63,
+						) & strings.MinRunes(
+							1,
+						) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 						// Name is the name of the referent.
 						//
 						// Support: Core
 						name!: strings.MaxRunes(
-							253) & strings.MinRunes(
-							1)
+							253,
+						) & strings.MinRunes(
+							1,
+						)
 
 						// Namespace is the namespace of the referent. When unspecified, this refers
 						// to the local namespace of the Route.
@@ -910,8 +920,10 @@ import (
 						//
 						// Support: Core
 						namespace?: strings.MaxRunes(
-								63) & strings.MinRunes(
-								1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							63,
+						) & strings.MinRunes(
+							1,
+						) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 						// Port is the network port this Route targets. It can be interpreted
 						// differently based on the type of parent resource.
@@ -970,8 +982,10 @@ import (
 						//
 						// Support: Core
 						sectionName?: strings.MaxRunes(
-								253) & strings.MinRunes(
-								1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							253,
+						) & strings.MinRunes(
+							1,
+						) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 					}]
 				}
 
@@ -1767,7 +1781,7 @@ import (
 					// [vmauth](https://docs.victoriametrics.com/victoriametrics/vmauth/#ip-filters)
 					ip_filters?: {
 						allow_list?: [...string]
-						deny_list?: [...string]
+						deny_list?:  [...string]
 					}
 
 					// LoadBalancingPolicy defines load balancing policy to use for backend urls.
@@ -1848,7 +1862,7 @@ import (
 						// ["header_key: value1,value2"]
 						// it's available since 1.68.0 version of vmauth
 						headers?: [...string]
-						hosts?: [...string]
+						hosts?:   [...string]
 
 						// LoadBalancingPolicy defines load balancing policy to use for backend urls.
 						// Supported policies: least_loaded, first_available.
@@ -5238,7 +5252,8 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message?: strings.MaxRunes(
-					32768)
+				32768,
+			)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -5253,15 +5268,18 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-					1024) & strings.MinRunes(
-					1)
+				1024,
+			) & strings.MinRunes(
+				1,
+			)
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// Type of condition in CamelCase or in name.namespace.resource.victoriametrics.com/CamelCase.
 			type!: strings.MaxRunes(
-				316)
+				316,
+			)
 		}]
 		lastAppliedSpec?: null | bool | number | string | [...] | {
 			...
@@ -5290,7 +5308,7 @@ import (
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

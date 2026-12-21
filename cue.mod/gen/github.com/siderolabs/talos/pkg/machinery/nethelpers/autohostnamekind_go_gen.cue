@@ -9,8 +9,8 @@ package nethelpers
 
 #enumAutoHostnameKind:
 	#AutoHostnameKindOff |
-	#AutoHostnameKindAddr |
-	#AutoHostnameKindStable
+		#AutoHostnameKindAddr |
+		#AutoHostnameKindStable
 
 #values_AutoHostnameKind: {
 	AutoHostnameKindOff:    #AutoHostnameKindOff

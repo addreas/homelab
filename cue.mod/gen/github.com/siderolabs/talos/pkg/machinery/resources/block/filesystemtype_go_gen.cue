@@ -9,13 +9,13 @@ package block
 
 #enumFilesystemType:
 	#FilesystemTypeNone |
-	#FilesystemTypeXFS |
-	#FilesystemTypeVFAT |
-	#FilesystemTypeEXT4 |
-	#FilesystemTypeISO9660 |
-	#FilesystemTypeSwap |
-	#FilesystemTypeVirtiofs |
-	#FilesystemTypeBtrfs
+		#FilesystemTypeXFS |
+		#FilesystemTypeVFAT |
+		#FilesystemTypeEXT4 |
+		#FilesystemTypeISO9660 |
+		#FilesystemTypeSwap |
+		#FilesystemTypeVirtiofs |
+		#FilesystemTypeBtrfs
 
 #values_FilesystemType: {
 	FilesystemTypeNone:     #FilesystemTypeNone

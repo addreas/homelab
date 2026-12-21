@@ -16,7 +16,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/KubeNodeConfig
 #KubeNodeConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//      The `skipNodeRegistration` is used to run the kubelet without registering with the apiserver.

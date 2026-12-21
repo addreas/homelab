@@ -28,7 +28,7 @@ package config
 
 #enumContainerSecurityProfile:
 	#ContainerSecurityProfileRestricted |
-	#ContainerSecurityProfilePrivileged
+		#ContainerSecurityProfilePrivileged
 
 // ContainerSecurityProfileRestricted drops all capabilities, allows no devices and mounts
 // the rootfs and sysfs read-only. This is the default.
@@ -46,7 +46,7 @@ package config
 
 #enumContainerNetworkMode:
 	#ContainerNetworkModeNone |
-	#ContainerNetworkModeHost
+		#ContainerNetworkModeHost
 
 // ContainerNetworkModeNone gives the container its own empty network namespace. Default.
 #ContainerNetworkModeNone: #ContainerNetworkMode & "none"

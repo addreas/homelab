@@ -3,7 +3,10 @@ package v2alpha1
 import "strings"
 
 #CiliumBGPPeeringPolicy: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation
 	// of an object.
@@ -22,7 +25,7 @@ import "strings"
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata!: {}
 
 	// Spec is a human readable description of a BGP peering policy
@@ -59,7 +62,8 @@ import "strings"
 			// operator is "In", and the values array contains only "value".
 			// The requirements are ANDed.
 			matchLabels?: [string]: strings.MaxRunes(
-						63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+				63,
+			) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 		}
 
 		// A list of CiliumBGPVirtualRouter(s) which instructs
@@ -143,7 +147,8 @@ import "strings"
 						// operator is "In", and the values array contains only "value".
 						// The requirements are ANDed.
 						matchLabels?: [string]: strings.MaxRunes(
-									63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+							63,
+						) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 					}
 
 					// SelectorType defines the object type on which the Selector
@@ -272,7 +277,8 @@ import "strings"
 				// operator is "In", and the values array contains only "value".
 				// The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}
 
 			// ServiceAdvertisements selects a group of BGP Advertisement(s)
@@ -321,7 +327,8 @@ import "strings"
 				// operator is "In", and the values array contains only "value".
 				// The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}
 		}] & [_, ...]
 	}
@@ -338,7 +345,7 @@ import "strings"
 	metadata!: {
 		name!:      string
 		namespace?: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

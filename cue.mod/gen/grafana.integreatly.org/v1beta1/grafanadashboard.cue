@@ -6,7 +6,10 @@ import (
 )
 
 #GrafanaDashboard: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -21,7 +24,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// GrafanaDashboardSpec defines the desired state of GrafanaDashboard
@@ -184,7 +187,7 @@ import (
 		jsonnetLib?: {
 			fileName!:           string
 			gzipJsonnetProject!: string
-			jPath?: [...string]
+			jPath?:              [...string]
 		}
 
 		// model from an OCI artifact (e.g. ghcr.io/team/dashboards:v1)
@@ -196,8 +199,10 @@ import (
 
 			// Path is the path of the file to extract from the artifact.
 			path!: strings.MaxRunes(
-				512) & strings.MinRunes(
-				1)
+				512,
+			) & strings.MinRunes(
+				1,
+			)
 
 			// PullSecretRef references a kubernetes.io/dockerconfigjson Secret in the same namespace as the CR.
 			// If omitted, anonymous pull is attempted.
@@ -215,14 +220,17 @@ import (
 			// "ghcr.io/team/dashboards@sha256:abc123...". Prefer a digest for
 			// reproducible deployments.
 			reference!: strings.MaxRunes(
-					512) & strings.MinRunes(
-					3) & =~"^[^:@]+(:[^:@/]+|@sha256:[a-fA-F0-9]{64})$"
+				512,
+			) & strings.MinRunes(
+				3,
+			) & =~"^[^:@]+(:[^:@/]+|@sha256:[a-fA-F0-9]{64})$"
 		}
 
 		// plugins
 		plugins?: [...{
-			name!:    strings.MinRunes(
-					1)
+			name!: strings.MinRunes(
+				1,
+			)
 			version!: =~"^((0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?|latest)$"
 		}]
 
@@ -230,8 +238,10 @@ import (
 		publicSharing?: {
 			// Optional. Unique access token. If empty it will generate a new access token per instance.
 			accessToken?: strings.MaxRunes(
-					36) & strings.MinRunes(
-					36)
+				36,
+			) & strings.MinRunes(
+				36,
+			)
 
 			// Optional. When set to true, shows annotations. The default value is false.
 			annotationsEnabled?: bool
@@ -254,7 +264,8 @@ import (
 		// Manually specify the uid, overwrites uids already present in the json model.
 		// Can be any string consisting of alphanumeric characters, - and _ with a maximum length of 40.
 		uid?: strings.MaxRunes(
-			40) & =~"^[a-zA-Z0-9-_]+$"
+			40,
+		) & =~"^[a-zA-Z0-9-_]+$"
 
 		// model url
 		url?: =~"^https?://.+$"
@@ -299,7 +310,8 @@ import (
 		variables?: [...{
 			// Name of the template variable to override, matching templating.list[].name in the model.
 			name!: strings.MinRunes(
-				1)
+				1,
+			)
 
 			// Value is the new default value. For datasource variables this is the datasource UID or
 			// name; for query, custom, constant and textbox variables it is the selected value.
@@ -323,7 +335,8 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message!: strings.MaxRunes(
-					32768)
+				32768,
+			)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -338,15 +351,18 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-					1024) & strings.MinRunes(
-					1) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+				1024,
+			) & strings.MinRunes(
+				1,
+			) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
-				316) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+				316,
+			) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 		contentCache?:     string
 		contentTimestamp?: time.Time
@@ -373,7 +389,7 @@ import (
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

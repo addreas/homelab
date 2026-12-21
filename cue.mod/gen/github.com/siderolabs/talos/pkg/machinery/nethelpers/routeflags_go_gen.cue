@@ -12,14 +12,14 @@ package nethelpers
 
 #enumRouteFlag:
 	#RouteNotify |
-	#RouteCloned |
-	#RouteEqualize |
-	#RoutePrefix |
-	#RouteLookupTable |
-	#RouteFIBMatch |
-	#RouteOffload |
-	#RouteTrap |
-	#RouteFlagsMask
+		#RouteCloned |
+		#RouteEqualize |
+		#RoutePrefix |
+		#RouteLookupTable |
+		#RouteFIBMatch |
+		#RouteOffload |
+		#RouteTrap |
+		#RouteFlagsMask
 
 #values_RouteFlag: {
 	RouteNotify:      #RouteNotify

@@ -9,7 +9,7 @@ package nethelpers
 
 #enumDefaultAction:
 	#DefaultActionAccept |
-	#DefaultActionBlock
+		#DefaultActionBlock
 
 #values_DefaultAction: {
 	DefaultActionAccept: #DefaultActionAccept

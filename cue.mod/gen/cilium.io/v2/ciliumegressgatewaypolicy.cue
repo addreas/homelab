@@ -6,7 +6,10 @@ import (
 )
 
 #CiliumEgressGatewayPolicy: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -21,7 +24,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata!: {}
 	spec?: {
 		// DestinationCIDRs is a list of destination CIDRs for destination IP addresses.
@@ -48,7 +51,8 @@ import (
 			// policy will use the first IPv4 assigned to the interface with the
 			// default route.
 			egressIP?: strings.MaxRunes(
-					39)
+				39,
+			)
 
 			// Interface is the network interface to which the egress IP address
 			// that the traffic is SNATed with is assigned.
@@ -89,7 +93,8 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}
 		}
 
@@ -114,7 +119,8 @@ import (
 			// policy will use the first IPv4 assigned to the interface with the
 			// default route.
 			egressIP?: strings.MaxRunes(
-					39)
+				39,
+			)
 
 			// Interface is the network interface to which the egress IP address
 			// that the traffic is SNATed with is assigned.
@@ -155,7 +161,8 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}
 		}]
 
@@ -191,7 +198,8 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}
 
 			// This is a label selector which selects Pods by Node. This field follows standard label
@@ -217,7 +225,8 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}
 
 			// This is a label selector which selects Pods. This field follows standard label
@@ -243,7 +252,8 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}
 		}]
 	}
@@ -260,7 +270,7 @@ import (
 	metadata!: {
 		name!:      string
 		namespace?: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

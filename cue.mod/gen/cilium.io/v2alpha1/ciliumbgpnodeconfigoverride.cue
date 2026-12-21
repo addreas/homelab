@@ -3,7 +3,10 @@ package v2alpha1
 import "strings"
 
 #CiliumBGPNodeConfigOverride: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -18,7 +21,7 @@ import "strings"
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata!: {}
 
 	// Spec is the specification of the desired behavior of the CiliumBGPNodeConfigOverride.
@@ -33,8 +36,10 @@ import "strings"
 
 			// Name is the name of the BGP instance for which the configuration is overridden.
 			name!: strings.MaxRunes(
-				255) & strings.MinRunes(
-				1)
+				255,
+			) & strings.MinRunes(
+				1,
+			)
 
 			// Peers is a list of peer configurations to override.
 			peers?: [...{
@@ -46,8 +51,10 @@ import "strings"
 
 				// Name is the name of the peer for which the configuration is overridden.
 				name!: strings.MaxRunes(
-					255) & strings.MinRunes(
-					1)
+					255,
+				) & strings.MinRunes(
+					1,
+				)
 			}]
 
 			// RouterID is BGP router id to use for this instance. It must be unique across all BGP instances.
@@ -67,7 +74,7 @@ import "strings"
 	metadata!: {
 		name!:      string
 		namespace?: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

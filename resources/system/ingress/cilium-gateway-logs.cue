@@ -34,20 +34,20 @@ import cuejson "encoding/json"
 	datasource: #datasource
 	fieldConfig: {
 		defaults: {
-			color: {mode: "thresholds"}
+			color:      {mode: "thresholds"}
 			thresholds: {mode: "absolute", steps: [...#step]}
 			...
 		}
 		...
 	}
 	options: {
-		colorMode:   "value"
-		graphMode:   "none"
-		justifyMode: "auto"
-		orientation: "auto"
+		colorMode:     "value"
+		graphMode:     "none"
+		justifyMode:   "auto"
+		orientation:   "auto"
 		reduceOptions: {calcs: ["lastNotNull"], fields: "", values: false}
-		textMode:   "auto"
-		wideLayout: true
+		textMode:      "auto"
+		wideLayout:    true
 	}
 	targets: [#target]
 
@@ -72,7 +72,7 @@ import cuejson "encoding/json"
 		...
 	}
 	options: {
-		legend: {calcs: ["mean", "max", "last"], displayMode: "table", placement: "bottom", showLegend: true}
+		legend:  {calcs: ["mean", "max", "last"], displayMode: "table", placement: "bottom", showLegend: true}
 		tooltip: {mode: "multi", sort: "desc"}
 	}
 	targets: [#target]
@@ -86,35 +86,37 @@ import cuejson "encoding/json"
 #stacked: #timeseries & {fieldConfig: defaults: custom: stacking: {mode: "normal", group: "A"}}
 
 // stacked bars, for per-flag breakdowns
-#bars: #timeseriesBase & {fieldConfig: defaults: custom: {
-	drawStyle:   "bars"
-	fillOpacity: 80
-	stacking: {mode: "normal", group: "A"}
-}}
+#bars: #timeseriesBase & {
+	fieldConfig: defaults: custom: {
+		drawStyle:   "bars"
+		fillOpacity: 80
+		stacking:    {mode: "normal", group: "A"}
+	}
+}
 
 #bargauge: {
 	type:       "bargauge"
 	datasource: #datasource
 	fieldConfig: {
 		defaults: {
-			color: {mode: "continuous-GrYlRd"}
+			color:      {mode: "continuous-GrYlRd"}
 			thresholds: {mode: "absolute", steps: [{color: "green", value: null}]}
-			unit: "short"
+			unit:       "short"
 			...
 		}
 		...
 	}
 	options: {
-		displayMode: "gradient"
-		legend: {displayMode: "list", placement: "bottom", showLegend: false}
+		displayMode:   "gradient"
+		legend:        {displayMode: "list", placement: "bottom", showLegend: false}
 		maxVizHeight:  300
 		minVizHeight:  16
 		namePlacement: "auto"
 		orientation:   "horizontal"
 		reduceOptions: {calcs: ["lastNotNull"], fields: "", values: false}
-		showUnfilled: true
-		sizing:       "auto"
-		valueMode:    "color"
+		showUnfilled:  true
+		sizing:        "auto"
+		valueMode:     "color"
 	}
 	targets: [#target]
 
@@ -146,9 +148,9 @@ import cuejson "encoding/json"
 	fieldConfig: {
 		defaults: {
 			custom: {
-				align: "auto"
+				align:       "auto"
 				cellOptions: {type: "auto"}
-				filterable: true
+				filterable:  true
 			}
 			thresholds: {mode: "absolute", steps: [{color: "green", value: null}]}
 			...
@@ -157,7 +159,7 @@ import cuejson "encoding/json"
 	}
 	options: {
 		cellHeight: "sm"
-		footer: {countRows: false, fields: "", reducer: ["sum"], show: false}
+		footer:     {countRows: false, fields: "", reducer: ["sum"], show: false}
 		showHeader: true
 	}
 	targets: [#target]
@@ -177,8 +179,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          1
 				title:       "Requests"
 				description: "Access-log entries from cilium-envoy within the selected time range."
-				gridPos: {h: 5, w: 4, x: 0, y: 0}
-				targets: [#target & {expr: #"\#(#filter) | stats count() as requests"#, queryType: "stats"}]
+				gridPos:     {h: 5, w: 4, x: 0, y: 0}
+				targets:     [#target & {expr: #"\#(#filter) | stats count() as requests"#, queryType: "stats"}]
 				fieldConfig: {defaults: {thresholds: {steps: [{color: "green", value: null}]}, unit: "short"}}
 			}
 		},
@@ -187,8 +189,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          2
 				title:       "5xx error rate"
 				description: "Share of responses with a 5xx status code."
-				gridPos: {h: 5, w: 4, x: 4, y: 0}
-				targets: [#target & {expr: #"\#(#filter) | stats count() as total, count() if (response_code:~"5..") as err | math err/total*100 as err_pct | fields err_pct"#, queryType: "stats"}]
+				gridPos:     {h: 5, w: 4, x: 4, y: 0}
+				targets:     [#target & {expr: #"\#(#filter) | stats count() as total, count() if (response_code:~"5..") as err | math err/total*100 as err_pct | fields err_pct"#, queryType: "stats"}]
 				fieldConfig: defaults: {
 					decimals: 2
 					thresholds: {
@@ -203,8 +205,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          3
 				title:       "4xx responses"
 				description: "Responses with a 4xx status code (client errors, auth redirects excluded)."
-				gridPos: {h: 5, w: 4, x: 8, y: 0}
-				targets: [#target & {expr: #"\#(#filter) | stats count() if (response_code:~"4..") as n4xx"#, queryType: "stats"}]
+				gridPos:     {h: 5, w: 4, x: 8, y: 0}
+				targets:     [#target & {expr: #"\#(#filter) | stats count() if (response_code:~"4..") as n4xx"#, queryType: "stats"}]
 				fieldConfig: {defaults: {thresholds: {steps: [{color: "green", value: null}]}, unit: "short"}}
 			}
 		},
@@ -213,8 +215,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          4
 				title:       "p95 latency"
 				description: "95th percentile of the envoy request duration (%DURATION%, milliseconds)."
-				gridPos: {h: 5, w: 4, x: 12, y: 0}
-				targets: [#target & {expr: #"\#(#filter) | stats quantile(0.95, duration) as p95"#, queryType: "stats"}]
+				gridPos:     {h: 5, w: 4, x: 12, y: 0}
+				targets:     [#target & {expr: #"\#(#filter) | stats quantile(0.95, duration) as p95"#, queryType: "stats"}]
 				fieldConfig: defaults: {
 					links: [
 						{
@@ -235,8 +237,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          5
 				title:       "Flagged requests"
 				description: #"Requests where envoy set any response flag other than "-": upstream connection failures/timeouts (UF/UH/UC/UR/URX/NC…), ext_authz denials (UAEX), no route (NR), downstream resets (DC). Per-flag breakdown is in "Response flags over time"."#
-				gridPos: {h: 5, w: 4, x: 16, y: 0}
-				targets: [#target & {expr: #"\#(#filter) | stats count() if (NOT response_flags:"-") as flagged"#, queryType: "stats"}]
+				gridPos:     {h: 5, w: 4, x: 16, y: 0}
+				targets:     [#target & {expr: #"\#(#filter) | stats count() if (NOT response_flags:"-") as flagged"#, queryType: "stats"}]
 				fieldConfig: defaults: {
 					links: [
 						{
@@ -257,8 +259,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          6
 				title:       "Bytes sent"
 				description: "Total response bytes written by cilium-envoy."
-				gridPos: {h: 5, w: 4, x: 20, y: 0}
-				targets: [#target & {expr: #"\#(#filter) | stats sum(bytes_sent) as sent"#, queryType: "stats"}]
+				gridPos:     {h: 5, w: 4, x: 20, y: 0}
+				targets:     [#target & {expr: #"\#(#filter) | stats sum(bytes_sent) as sent"#, queryType: "stats"}]
 				fieldConfig: {defaults: {thresholds: {steps: [{color: "green", value: null}]}, unit: "bytes"}}
 			}
 		},
@@ -267,8 +269,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          7
 				title:       "Requests by status class"
 				description: "Requests per interval bucketed by response code class."
-				gridPos: {h: 8, w: 12, x: 0, y: 5}
-				targets: [#target & {expr: #"\#(#filter) | stats by (_time:$__interval) count() if (response_code:~"2..") as s2xx, count() if (response_code:~"3..") as s3xx, count() if (response_code:~"4..") as s4xx, count() if (response_code:~"5..") as s5xx | sort by (_time)"#, queryType: "statsRange"}]
+				gridPos:     {h: 8, w: 12, x: 0, y: 5}
+				targets:     [#target & {expr: #"\#(#filter) | stats by (_time:$__interval) count() if (response_code:~"2..") as s2xx, count() if (response_code:~"3..") as s3xx, count() if (response_code:~"4..") as s4xx, count() if (response_code:~"5..") as s5xx | sort by (_time)"#, queryType: "statsRange"}]
 				fieldConfig: {
 					overrides: [
 						{matcher: {id: "byName", options: "s2xx"}, properties: [{id: "displayName", value: "2xx"}]},
@@ -284,8 +286,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          8
 				title:       "Latency percentiles"
 				description: "Envoy request duration percentiles (milliseconds)."
-				gridPos: {h: 8, w: 12, x: 12, y: 5}
-				targets: [#target & {expr: #"\#(#filter) | stats by (_time:$__interval) quantile(0.50, duration) as p50, quantile(0.95, duration) as p95, quantile(0.99, duration) as p99 | sort by (_time)"#, queryType: "statsRange"}]
+				gridPos:     {h: 8, w: 12, x: 12, y: 5}
+				targets:     [#target & {expr: #"\#(#filter) | stats by (_time:$__interval) quantile(0.50, duration) as p50, quantile(0.95, duration) as p95, quantile(0.99, duration) as p99 | sort by (_time)"#, queryType: "statsRange"}]
 				fieldConfig: {defaults: {unit: "ms"}}
 			}
 		},
@@ -294,8 +296,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          9
 				title:       "Requests by host"
 				description: "Request volume per Host/authority (top series by volume in the legend)."
-				gridPos: {h: 8, w: 12, x: 0, y: 13}
-				targets: [#target & {expr: #"\#(#filter) | stats by (_time:$__interval, authority) count() as hits | sort by (_time)"#, queryType: "statsRange", legendFormat: "{{authority}}"}]
+				gridPos:     {h: 8, w: 12, x: 0, y: 13}
+				targets:     [#target & {expr: #"\#(#filter) | stats by (_time:$__interval, authority) count() as hits | sort by (_time)"#, queryType: "statsRange", legendFormat: "{{authority}}"}]
 			}
 		},
 		{
@@ -303,8 +305,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          10
 				title:       "Response flags over time"
 				description: "Non-empty envoy response flags: UAEX = denied by ext_authz, NR = no route, DC = downstream closed, UC = upstream closed, UF = upstream connect failure, UH = no healthy upstream, SI = stream idle timeout."
-				gridPos: {h: 8, w: 12, x: 12, y: 13}
-				targets: [#target & {expr: #"\#(#filter) NOT response_flags:"-" | stats by (_time:$__interval, response_flags) count() as hits | sort by (_time)"#, queryType: "statsRange", legendFormat: "{{response_flags}}"}]
+				gridPos:     {h: 8, w: 12, x: 12, y: 13}
+				targets:     [#target & {expr: #"\#(#filter) NOT response_flags:"-" | stats by (_time:$__interval, response_flags) count() as hits | sort by (_time)"#, queryType: "statsRange", legendFormat: "{{response_flags}}"}]
 			}
 		},
 		{
@@ -312,8 +314,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          11
 				title:       "Traffic volume"
 				description: "Bytes proxied by cilium-envoy per interval (request bodies vs response bodies)."
-				gridPos: {h: 8, w: 24, x: 0, y: 21}
-				targets: [#target & {expr: #"\#(#filter) | stats by (_time:$__interval) sum(bytes_received) as received, sum(bytes_sent) as sent | sort by (_time)"#, queryType: "statsRange"}]
+				gridPos:     {h: 8, w: 24, x: 0, y: 21}
+				targets:     [#target & {expr: #"\#(#filter) | stats by (_time:$__interval) sum(bytes_received) as received, sum(bytes_sent) as sent | sort by (_time)"#, queryType: "statsRange"}]
 				fieldConfig: {defaults: {unit: "bytes"}}
 			}
 		},
@@ -322,8 +324,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          12
 				title:       "Top hosts by requests"
 				description: ""
-				gridPos: {h: 9, w: 8, x: 0, y: 29}
-				targets: [#target & {expr: #"\#(#filter) | stats by (authority) count() as requests | sort by (requests desc) | limit 15"#, queryType: "stats", legendFormat: "{{authority}}"}]
+				gridPos:     {h: 9, w: 8, x: 0, y: 29}
+				targets:     [#target & {expr: #"\#(#filter) | stats by (authority) count() as requests | sort by (requests desc) | limit 15"#, queryType: "stats", legendFormat: "{{authority}}"}]
 			}
 		},
 		{
@@ -331,8 +333,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          13
 				title:       "Status code distribution"
 				description: ""
-				gridPos: {h: 9, w: 8, x: 8, y: 29}
-				targets: [#target & {expr: #"\#(#filter) | stats by (response_code) count() as hits | sort by (hits desc) | limit 15"#, queryType: "stats", legendFormat: "{{response_code}}"}]
+				gridPos:     {h: 9, w: 8, x: 8, y: 29}
+				targets:     [#target & {expr: #"\#(#filter) | stats by (response_code) count() as hits | sort by (hits desc) | limit 15"#, queryType: "stats", legendFormat: "{{response_code}}"}]
 			}
 		},
 		{
@@ -340,8 +342,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          14
 				title:       "Top error paths (4xx/5xx)"
 				description: "Paths returning client or server errors, ranked by error count."
-				gridPos: {h: 9, w: 8, x: 16, y: 29}
-				targets: [#target & {expr: #"\#(#filter) | stats by (authority, path) count() if (response_code:~"[45]..") as errors | filter errors:>0 | sort by (errors desc) | limit 15"#, queryType: "stats", legendFormat: "{{authority}} {{path}}"}]
+				gridPos:     {h: 9, w: 8, x: 16, y: 29}
+				targets:     [#target & {expr: #"\#(#filter) | stats by (authority, path) count() if (response_code:~"[45]..") as errors | filter errors:>0 | sort by (errors desc) | limit 15"#, queryType: "stats", legendFormat: "{{authority}} {{path}}"}]
 			}
 		},
 		{
@@ -349,8 +351,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          15
 				title:       "Access log"
 				description: "One line per gateway request: status, method, path, host, duration (ms), upstream host, downstream client (X-Forwarded-For) and envoy response flags. All record fields stay available in the log details pane."
-				gridPos: {h: 11, w: 24, x: 0, y: 81}
-				targets: [#target & {expr: #"\#(#filter) \#(#msg)"#, queryType: "instant", maxLines: 500}]
+				gridPos:     {h: 11, w: 24, x: 0, y: 81}
+				targets:     [#target & {expr: #"\#(#filter) \#(#msg)"#, queryType: "instant", maxLines: 500}]
 			}
 		},
 		{
@@ -358,8 +360,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          16
 				title:       "Errors and blocked requests"
 				description: "Requests that failed (5xx) or carried a non-empty envoy response flag (auth denials, upstream failures, no route). Same line format as the access log."
-				gridPos: {h: 11, w: 24, x: 0, y: 92}
-				targets: [#target & {expr: #"\#(#filter) (response_code:~"5.." OR NOT response_flags:"-") \#(#msg)"#, queryType: "instant", maxLines: 500}]
+				gridPos:     {h: 11, w: 24, x: 0, y: 92}
+				targets:     [#target & {expr: #"\#(#filter) (response_code:~"5.." OR NOT response_flags:"-") \#(#msg)"#, queryType: "instant", maxLines: 500}]
 			}
 		},
 		{
@@ -367,14 +369,14 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          17
 				title:       "Latency: gateway vs upstream"
 				description: "p95 of the full envoy request duration vs p95 of the upstream service time (time until the backend returned response headers — for streamed responses the body time is not included). The gap is gateway/auth-proxy and transfer overhead."
-				gridPos: {h: 8, w: 12, x: 0, y: 38}
-				targets: [#target & {expr: #"\#(#filter) | stats by (_time:$__interval) quantile(0.95, duration) as p95, quantile(0.95, upstream_service_time) as upstream_p95 | sort by (_time)"#, queryType: "statsRange"}]
+				gridPos:     {h: 8, w: 12, x: 0, y: 38}
+				targets:     [#target & {expr: #"\#(#filter) | stats by (_time:$__interval) quantile(0.95, duration) as p95, quantile(0.95, upstream_service_time) as upstream_p95 | sort by (_time)"#, queryType: "statsRange"}]
 				fieldConfig: {
 					defaults: {unit: "ms"}
 					overrides: [
 						{matcher: {id: "byName", options: "p95"}, properties: [{id: "displayName", value: "total"}]},
 						{
-							matcher: {id: "byName", options: "upstream_p95"}
+							matcher:    {id: "byName", options: "upstream_p95"}
 							properties: [{id: "displayName", value: "upstream"}]
 						},
 					]
@@ -386,8 +388,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          18
 				title:       "Top clients (X-Forwarded-For)"
 				description: "Originating client address from X-Forwarded-For. Only logged since the access-log format was extended, so it is empty for older time ranges."
-				gridPos: {h: 8, w: 12, x: 12, y: 38}
-				targets: [#target & {expr: #"\#(#filter) x_forwarded_for:* | stats by (x_forwarded_for) count() as requests | sort by (requests desc) | limit 15"#, queryType: "stats", legendFormat: "{{x_forwarded_for}}"}]
+				gridPos:     {h: 8, w: 12, x: 12, y: 38}
+				targets:     [#target & {expr: #"\#(#filter) x_forwarded_for:* | stats by (x_forwarded_for) count() as requests | sort by (requests desc) | limit 15"#, queryType: "stats", legendFormat: "{{x_forwarded_for}}"}]
 			}
 		},
 		{
@@ -395,12 +397,12 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          19
 				title:       "Stats per client IP (X-Forwarded-For)"
 				description: "One row per originating client address, aggregated over the selected range. Only records written after the access-log format gained x_forwarded_for are included."
-				gridPos: {h: 10, w: 24, x: 0, y: 46}
-				targets: [#target & {expr: #"\#(#filter) x_forwarded_for:* | stats by (x_forwarded_for) count() as requests, count() if (response_code:~"4..") as err4xx, count() if (response_code:~"5..") as err5xx, count() if (NOT response_flags:"-") as flagged, quantile(0.95, duration) as p95_ms, sum(bytes_sent) as bytes_sent, max(_time) as last_seen | sort by (requests desc) | limit 25"#, queryType: "instant", maxLines: 100}]
+				gridPos:     {h: 10, w: 24, x: 0, y: 46}
+				targets:     [#target & {expr: #"\#(#filter) x_forwarded_for:* | stats by (x_forwarded_for) count() as requests, count() if (response_code:~"4..") as err4xx, count() if (response_code:~"5..") as err5xx, count() if (NOT response_flags:"-") as flagged, quantile(0.95, duration) as p95_ms, sum(bytes_sent) as bytes_sent, max(_time) as last_seen | sort by (requests desc) | limit 25"#, queryType: "instant", maxLines: 100}]
 				fieldConfig: {
 					overrides: [
 						{
-							matcher: {id: "byName", options: "x_forwarded_for"}
+							matcher:    {id: "byName", options: "x_forwarded_for"}
 							properties: [{id: "custom.width", value: 180}, {id: "displayName", value: "client (xff)"}]
 						},
 						{
@@ -408,7 +410,7 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 							properties: [
 								{id: "custom.cellOptions", value: {type: "color-text"}},
 								{
-									id: "thresholds"
+									id:    "thresholds"
 									value: {mode: "absolute", steps: [{color: "green", value: null}, {color: "red", value: 1}]}
 								},
 							]
@@ -418,7 +420,7 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 							properties: [
 								{id: "custom.cellOptions", value: {type: "color-text"}},
 								{
-									id: "thresholds"
+									id:    "thresholds"
 									value: {mode: "absolute", steps: [{color: "green", value: null}, {color: "orange", value: 1}]}
 								},
 							]
@@ -428,13 +430,13 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 							properties: [
 								{id: "custom.cellOptions", value: {type: "color-text"}},
 								{
-									id: "thresholds"
+									id:    "thresholds"
 									value: {mode: "absolute", steps: [{color: "green", value: null}, {color: "red", value: 1}]}
 								},
 							]
 						},
 						{
-							matcher: {id: "byName", options: "p95_ms"}
+							matcher:    {id: "byName", options: "p95_ms"}
 							properties: [{id: "decimals", value: 0}, {id: "unit", value: "ms"}]
 						},
 						{matcher: {id: "byName", options: "bytes_sent"}, properties: [{id: "unit", value: "bytes"}]},
@@ -456,7 +458,7 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 						}
 					},
 					{
-						id: "organize"
+						id:      "organize"
 						options: {excludeByName: {Line: true, Time: true, id: true, streamId: true, streams: true}}
 					},
 				]
@@ -467,8 +469,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          20
 				title:       "Requests by client IP"
 				description: "Request volume per originating client address (X-Forwarded-For)."
-				gridPos: {h: 8, w: 12, x: 0, y: 56}
-				targets: [#target & {expr: #"\#(#filter) x_forwarded_for:* | stats by (_time:$__interval, x_forwarded_for) count() as hits | sort by (_time)"#, queryType: "statsRange", legendFormat: "{{x_forwarded_for}}"}]
+				gridPos:     {h: 8, w: 12, x: 0, y: 56}
+				targets:     [#target & {expr: #"\#(#filter) x_forwarded_for:* | stats by (_time:$__interval, x_forwarded_for) count() as hits | sort by (_time)"#, queryType: "statsRange", legendFormat: "{{x_forwarded_for}}"}]
 			}
 		},
 		{
@@ -476,8 +478,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          21
 				title:       "Top clients by errors"
 				description: "Client addresses with 4xx/5xx responses or upstream failures, ranked by error count."
-				gridPos: {h: 8, w: 12, x: 12, y: 56}
-				targets: [#target & {expr: #"\#(#filter) x_forwarded_for:* | stats by (x_forwarded_for) count() if (response_code:~"[45].." OR NOT response_flags:"-") as errors | filter errors:>0 | sort by (errors desc) | limit 15"#, queryType: "stats", legendFormat: "{{x_forwarded_for}}"}]
+				gridPos:     {h: 8, w: 12, x: 12, y: 56}
+				targets:     [#target & {expr: #"\#(#filter) x_forwarded_for:* | stats by (x_forwarded_for) count() if (response_code:~"[45].." OR NOT response_flags:"-") as errors | filter errors:>0 | sort by (errors desc) | limit 15"#, queryType: "stats", legendFormat: "{{x_forwarded_for}}"}]
 			}
 		},
 		{
@@ -485,8 +487,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          22
 				title:       "Response time bands"
 				description: "Requests per interval grouped by how long the client waited: <200ms, 200ms-1s, 1s-5s, >5s."
-				gridPos: {h: 8, w: 12, x: 0, y: 64}
-				targets: [#target & {expr: #"\#(#filter) | stats by (_time:$__interval) count() if (duration:<200) as fast, count() if (duration:range(200,1000)) as ok, count() if (duration:range(1000,5000)) as slow, count() if (duration:>5000) as very_slow | sort by (_time)"#, queryType: "statsRange"}]
+				gridPos:     {h: 8, w: 12, x: 0, y: 64}
+				targets:     [#target & {expr: #"\#(#filter) | stats by (_time:$__interval) count() if (duration:<200) as fast, count() if (duration:range(200,1000)) as ok, count() if (duration:range(1000,5000)) as slow, count() if (duration:>5000) as very_slow | sort by (_time)"#, queryType: "statsRange"}]
 				fieldConfig: {
 					overrides: [
 						{
@@ -526,8 +528,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          23
 				title:       "Slowest requests"
 				description: "The 50 slowest requests in the selected range, longest first."
-				gridPos: {h: 8, w: 12, x: 12, y: 64}
-				targets: [#target & {expr: #"\#(#filter) | sort by (duration desc) | limit 50 \#(#msg)"#, queryType: "instant", maxLines: 50}]
+				gridPos:     {h: 8, w: 12, x: 12, y: 64}
+				targets:     [#target & {expr: #"\#(#filter) | sort by (duration desc) | limit 50 \#(#msg)"#, queryType: "instant", maxLines: 50}]
 			}
 		},
 		{
@@ -535,12 +537,12 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          24
 				title:       "Stats per upstream service"
 				description: "One row per Envoy upstream cluster behind the gateway (namespace/service:port)."
-				gridPos: {h: 9, w: 12, x: 0, y: 72}
-				targets: [#target & {expr: #"\#(#filter) upstream_cluster:* | stats by (upstream_cluster) count() as requests, count() if (response_code:~"5..") as err5xx, count() if (NOT response_flags:"-") as flagged, quantile(0.95, duration) as p95_ms, sum(bytes_sent) as bytes_sent | sort by (requests desc) | limit 25"#, queryType: "instant", maxLines: 100}]
+				gridPos:     {h: 9, w: 12, x: 0, y: 72}
+				targets:     [#target & {expr: #"\#(#filter) upstream_cluster:* | stats by (upstream_cluster) count() as requests, count() if (response_code:~"5..") as err5xx, count() if (NOT response_flags:"-") as flagged, quantile(0.95, duration) as p95_ms, sum(bytes_sent) as bytes_sent | sort by (requests desc) | limit 25"#, queryType: "instant", maxLines: 100}]
 				fieldConfig: {
 					overrides: [
 						{
-							matcher: {id: "byName", options: "upstream_cluster"}
+							matcher:    {id: "byName", options: "upstream_cluster"}
 							properties: [{id: "displayName", value: "upstream"}]
 						},
 						{
@@ -548,7 +550,7 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 							properties: [
 								{id: "custom.cellOptions", value: {type: "color-text"}},
 								{
-									id: "thresholds"
+									id:    "thresholds"
 									value: {mode: "absolute", steps: [{color: "green", value: null}, {color: "red", value: 1}]}
 								},
 							]
@@ -558,13 +560,13 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 							properties: [
 								{id: "custom.cellOptions", value: {type: "color-text"}},
 								{
-									id: "thresholds"
+									id:    "thresholds"
 									value: {mode: "absolute", steps: [{color: "green", value: null}, {color: "red", value: 1}]}
 								},
 							]
 						},
 						{
-							matcher: {id: "byName", options: "p95_ms"}
+							matcher:    {id: "byName", options: "p95_ms"}
 							properties: [{id: "decimals", value: 0}, {id: "unit", value: "ms"}]
 						},
 						{matcher: {id: "byName", options: "bytes_sent"}, properties: [{id: "unit", value: "bytes"}]},
@@ -585,7 +587,7 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 						}
 					},
 					{
-						id: "organize"
+						id:      "organize"
 						options: {excludeByName: {Line: true, Time: true, id: true, streamId: true, streams: true}}
 					},
 				]
@@ -596,21 +598,21 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				id:          25
 				title:       "Top user agents"
 				description: "Request count per User-Agent — handy for spotting scanners and CLI clients."
-				gridPos: {h: 9, w: 12, x: 12, y: 72}
-				targets: [#target & {expr: #"\#(#filter) user_agent:* | stats by (user_agent) count() as hits | sort by (hits desc) | limit 15"#, queryType: "stats", legendFormat: "{{user_agent}}"}]
+				gridPos:     {h: 9, w: 12, x: 12, y: 72}
+				targets:     [#target & {expr: #"\#(#filter) user_agent:* | stats by (user_agent) count() as hits | sort by (hits desc) | limit 15"#, queryType: "stats", legendFormat: "{{user_agent}}"}]
 			}
 		},
 	]
 	annotations: {
 		list: [
 			{
-				builtIn: 1
+				builtIn:    1
 				datasource: {type: "grafana", uid: "-- Grafana --"}
-				enable:    true
-				hide:      true
-				iconColor: "rgba(0, 211, 255, 1)"
-				name:      "Annotations & Alerts"
-				type:      "dashboard"
+				enable:     true
+				hide:       true
+				iconColor:  "rgba(0, 211, 255, 1)"
+				name:       "Annotations & Alerts"
+				type:       "dashboard"
 			},
 		]
 	}
@@ -619,7 +621,7 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 	graphTooltip:  1
 	refresh:       "30s"
 	schemaVersion: 39
-	tags: ["cilium", "envoy", "gateway", "victorialogs", "logs"]
+	tags:          ["cilium", "envoy", "gateway", "victorialogs", "logs"]
 	templating: {
 		list: [
 			{
@@ -633,8 +635,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				type:    "datasource"
 			},
 			{
-				allValue: ".*"
-				current: {selected: true, text: ["All"], value: ["$__all"]}
+				allValue:   ".*"
+				current:    {selected: true, text: ["All"], value: ["$__all"]}
 				datasource: {type: "victoriametrics-logs-datasource", uid: "${DS_VICTORIALOGS}"}
 				definition: "gateway"
 				hide:       0
@@ -653,8 +655,8 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 				type:    "query"
 			},
 			{
-				allValue: ".*"
-				current: {selected: true, text: ["All"], value: ["$__all"]}
+				allValue:   ".*"
+				current:    {selected: true, text: ["All"], value: ["$__all"]}
 				datasource: {type: "victoriametrics-logs-datasource", uid: "${DS_VICTORIALOGS}"}
 				definition: "authority"
 				hide:       0
@@ -674,9 +676,9 @@ k: GrafanaDashboard: "cilium-gateway-logs": spec: {
 			},
 		]
 	}
-	time: {from: "now-6h", to: "now"}
+	time:       {from: "now-6h", to: "now"}
 	timepicker: {refresh_intervals: ["10s", "30s", "1m", "5m", "15m", "30m", "1h"]}
-	timezone: "browser"
-	title:    "Cilium Envoy Gateway Logs"
-	uid:      "cilium-gateway-logs"
+	timezone:   "browser"
+	title:      "Cilium Envoy Gateway Logs"
+	uid:        "cilium-gateway-logs"
 }

@@ -9,7 +9,7 @@ package nethelpers
 
 #enumADLACPActive:
 	#ADLACPActiveOff |
-	#ADLACPActiveOn
+		#ADLACPActiveOn
 
 #values_ADLACPActive: {
 	ADLACPActiveOff: #ADLACPActiveOff

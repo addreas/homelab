@@ -3,7 +3,10 @@ package v1
 import "strings"
 
 #Pooler: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -18,7 +21,7 @@ import "strings"
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata!: {}
 
 	// Specification of the desired behavior of the Pooler.
@@ -223,7 +226,8 @@ import "strings"
 
 				// Key identifies the entry within the catalog's componentImages list.
 				key!: strings.MaxRunes(
-					63) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+					63,
+				) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 				// Kind is the type of resource being referenced
 				kind!: string
@@ -271,7 +275,8 @@ import "strings"
 		// ServiceAccount across multiple poolers (e.g., for cloud IAM configurations).
 		// If not specified, a ServiceAccount will be created with the pooler name.
 		serviceAccountName?: strings.MaxRunes(
-					253) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+			253,
+		) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 		// Template for the Service to be created
 		serviceTemplate?: {
@@ -6629,7 +6634,7 @@ import "strings"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

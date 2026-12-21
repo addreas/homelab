@@ -16,9 +16,21 @@ _kindfilter: string | *".*" @tag(kind)
 _namefilter: string | *".*" @tag(name)
 
 let earlyKinds = ["Namespace", "CustomResourceDefinition"]
-let res = [for kind, rs in k for r in rs if r.kind =~ _kindfilter && r.metadata.name =~ _namefilter {r}]
-let earlyResources = [for r in res if list.Contains(earlyKinds, r.kind) {r}]
-let resources = [for r in res if !list.Contains(earlyKinds, r.kind) {r}]
+let res = [for kind, rs in k for r in rs if r.kind =~ _kindfilter && r.metadata.name =~ _namefilter {
+	// TODO(cue-fix): under the old semantics the embedding below closed the
+	// enclosing struct when the comprehension fired; it no longer does.
+	r...
+}]
+let earlyResources = [for r in res if list.Contains(earlyKinds, r.kind) {
+	// TODO(cue-fix): under the old semantics the embedding below closed the
+	// enclosing struct when the comprehension fired; it no longer does.
+	r...
+}]
+let resources = [for r in res if !list.Contains(earlyKinds, r.kind) {
+	// TODO(cue-fix): under the old semantics the embedding below closed the
+	// enclosing struct when the comprehension fired; it no longer does.
+	r...
+}]
 
 // List defined Kubernetes resources
 command: ls: cli.Print & {
@@ -37,15 +49,15 @@ command: ls: cli.Print & {
 command: apply: {
 	if len(earlyResources) > 0 {
 		applyEarly: exec.Run & {
-			cmd: ["kubectl", "--context", context, "apply", "-f-"]
+			cmd:   ["kubectl", "--context", context, "apply", "-f-"]
 			stdin: yaml.MarshalStream(earlyResources)
 		}
 	}
 	if len(resources) > 0 {
 		apply: exec.Run & {
 			$after: [apply.applyEarly]
-			cmd: ["kubectl", "--context", context, "apply", "-f-"]
-			stdin: yaml.MarshalStream(resources)
+			cmd:    ["kubectl", "--context", context, "apply", "-f-"]
+			stdin:  yaml.MarshalStream(resources)
 		}
 	}
 }
@@ -54,7 +66,12 @@ osenv: os.Environ
 // Diff Kubernetes resources with the current cluster state
 command: diff: exec.Run & {
 	cmd: ["kubectl", "--context", context, "diff", "-f-"]
-	env: {for key, value in osenv if key != "$id" {(key): value}}
+	env: {for key, value in osenv if key != "$id" {
+		// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+		// if the value is a closed struct, or closes a nested struct at a path which
+		// the enclosing struct also declares.
+		(key): value...
+	}}
 	stdin: json.MarshalStream(resources)
 }
 

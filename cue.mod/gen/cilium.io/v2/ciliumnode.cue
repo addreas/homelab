@@ -3,7 +3,10 @@ package v2
 import "strings"
 
 #CiliumNode: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -18,7 +21,7 @@ import "strings"
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata!: {}
 
 	// Spec defines the desired specification/configuration of the node.
@@ -241,7 +244,8 @@ import "strings"
 
 					// Pool is the name of the IPAM pool backing this allocation
 					pool!: strings.MinRunes(
-						1)
+						1,
+					)
 				}]
 
 				// Requested contains a list of IPAM pool requests, i.e. indicates how many
@@ -264,7 +268,8 @@ import "strings"
 
 					// Pool is the name of the IPAM pool backing this request
 					pool!: strings.MinRunes(
-						1)
+						1,
+					)
 				}]
 			}
 
@@ -553,7 +558,7 @@ import "strings"
 	metadata!: {
 		name!:      string
 		namespace?: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

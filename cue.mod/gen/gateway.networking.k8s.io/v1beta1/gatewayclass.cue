@@ -7,7 +7,10 @@ import (
 )
 
 #GatewayClass: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -22,7 +25,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// Spec defines the desired state of GatewayClass.
@@ -36,12 +39,15 @@ import (
 		//
 		// Support: Core
 		controllerName!: strings.MaxRunes(
-					253) & strings.MinRunes(
-					1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
+			253,
+		) & strings.MinRunes(
+			1,
+		) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
 
 		// Description helps describe a GatewayClass with more details.
 		description?: strings.MaxRunes(
-				64)
+			64,
+		)
 
 		// ParametersRef is a reference to a resource that contains the configuration
 		// parameters corresponding to the GatewayClass. This is optional if the
@@ -65,24 +71,31 @@ import (
 		parametersRef?: {
 			// Group is the group of the referent.
 			group!: strings.MaxRunes(
-				253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				253,
+			) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Kind is kind of the referent.
 			kind!: strings.MaxRunes(
-				63) & strings.MinRunes(
-				1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+				63,
+			) & strings.MinRunes(
+				1,
+			) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 			// Name is the name of the referent.
 			name!: strings.MaxRunes(
-				253) & strings.MinRunes(
-				1)
+				253,
+			) & strings.MinRunes(
+				1,
+			)
 
 			// Namespace is the namespace of the referent.
 			// This field is required when referring to a Namespace-scoped resource and
 			// MUST be unset when referring to a Cluster-scoped resource.
 			namespace?: strings.MaxRunes(
-					63) & strings.MinRunes(
-					1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+				63,
+			) & strings.MinRunes(
+				1,
+			) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 		}
 	}
 
@@ -105,7 +118,8 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message!: strings.MaxRunes(
-					32768)
+				32768,
+			)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -120,15 +134,18 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-					1024) & strings.MinRunes(
-					1) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+				1024,
+			) & strings.MinRunes(
+				1,
+			) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
-				316) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+				316,
+			) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 
 		// SupportedFeatures is the set of features the GatewayClass support.
@@ -152,7 +169,7 @@ import (
 	metadata!: {
 		name!:      string
 		namespace?: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

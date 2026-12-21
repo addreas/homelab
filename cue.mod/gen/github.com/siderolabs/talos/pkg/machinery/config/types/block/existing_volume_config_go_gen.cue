@@ -23,7 +23,7 @@ import (
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/ExistingVolumeConfig
 #ExistingVolumeConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//     Name of the volume.

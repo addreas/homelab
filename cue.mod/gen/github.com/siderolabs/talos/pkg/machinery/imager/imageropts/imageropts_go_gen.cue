@@ -10,9 +10,9 @@ package imageropts
 
 #enumBootloaderKind:
 	#BootLoaderKindNone |
-	#BootLoaderKindDualBoot |
-	#BootLoaderKindSDBoot |
-	#BootLoaderKindGrub
+		#BootLoaderKindDualBoot |
+		#BootLoaderKindSDBoot |
+		#BootLoaderKindGrub
 
 #values_BootloaderKind: {
 	BootLoaderKindNone:     #BootLoaderKindNone

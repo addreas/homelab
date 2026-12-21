@@ -19,7 +19,7 @@ import (
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/DummyLinkConfig
 #DummyLinkConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//     Name of the dummy link (interface).
@@ -41,5 +41,5 @@ import (
 	//     pattern: ^[0-9a-f:]+$
 	hardwareAddr?: nethelpers.#HardwareAddr @go(HardwareAddressConfig)
 
-	#CommonLinkConfig
+	#CommonLinkConfig...
 }

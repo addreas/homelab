@@ -5,8 +5,8 @@ k: StatefulSet: radarr: spec: {
 		metadata: labels: "vpn-egress": "client"
 		spec: {
 			containers: [{
-				name:  "radarr"
-				image: "lscr.io/linuxserver/radarr:7.0.3"
+				name:    "radarr"
+				image:   "lscr.io/linuxserver/radarr:7.0.3"
 				command: ["/app/radarr/bin/Radarr", "-nobrowser", "-data=/config"]
 				ports: [{
 					containerPort: 7878

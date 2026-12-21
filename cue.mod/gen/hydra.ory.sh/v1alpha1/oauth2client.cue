@@ -6,7 +6,10 @@ import (
 )
 
 #OAuth2Client: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -21,7 +24,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// OAuth2ClientSpec defines the desired state of OAuth2Client
@@ -102,7 +105,8 @@ import (
 			// which to set up the client. This value will override the value
 			// provided to `--hydra-url`
 			url?: strings.MaxRunes(
-				256) & =~"(^$|^https?://.*)"
+				256,
+			) & =~"(^$|^https?://.*)"
 		}
 
 		// JwksUri Define the URL where the JSON Web Key Set should be fetched from when
@@ -151,8 +155,10 @@ import (
 
 		// SecretName points to the K8s secret that contains this client's ID and password
 		secretName!: strings.MaxRunes(
-				253) & strings.MinRunes(
-				1) & =~"[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*"
+			253,
+		) & strings.MinRunes(
+			1,
+		) & =~"[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*"
 
 		// SectorIdentifierUri is a URL using the https scheme to be used in calculating
 		// Pseudonymous Identifiers
@@ -256,7 +262,7 @@ import (
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

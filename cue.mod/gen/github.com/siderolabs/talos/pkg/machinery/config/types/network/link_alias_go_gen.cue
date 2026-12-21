@@ -20,7 +20,7 @@ import (
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/LinkAliasConfig
 #LinkAliasConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//    Alias for the link.

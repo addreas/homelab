@@ -7,7 +7,10 @@ import (
 )
 
 #GrafanaContactPoint: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -22,7 +25,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// GrafanaContactPointSpec defines the desired state of GrafanaContactPoint
@@ -72,12 +75,14 @@ import (
 				...
 			}
 			type!: strings.MinRunes(
-				1)
+				1,
+			)
 
 			// Manually specify the UID the Contact Point is created with. Can be any string
 			// consisting of alphanumeric characters, - and _ with a maximum length of 40
 			uid?: strings.MaxRunes(
-				40) & =~"^[a-zA-Z0-9-_]+$"
+				40,
+			) & =~"^[a-zA-Z0-9-_]+$"
 			valuesFrom?: list.MaxItems(99) & [...{
 				targetPath!: string
 				valueFrom!: {
@@ -131,13 +136,15 @@ import (
 		// Deprecated: define the receiver under .spec.receivers[]
 		// Will be removed in a later version
 		type?: strings.MinRunes(
-			1)
+			1,
+		)
 
 		// Deprecated: define the receiver under .spec.receivers[]
 		// Manually specify the UID the Contact Point is created with. Can be any string
 		// consisting of alphanumeric characters, - and _ with a maximum length of 40
 		uid?: strings.MaxRunes(
-			40) & =~"^[a-zA-Z0-9-_]+$"
+			40,
+		) & =~"^[a-zA-Z0-9-_]+$"
 
 		// Deprecated: define the receiver under .spec.receivers[]
 		// Will be removed in a later version
@@ -191,7 +198,8 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message!: strings.MaxRunes(
-					32768)
+				32768,
+			)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -206,15 +214,18 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-					1024) & strings.MinRunes(
-					1) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+				1024,
+			) & strings.MinRunes(
+				1,
+			) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
-				316) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+				316,
+			) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 
 		// Last time the resource was synchronized with Grafana instances
@@ -233,7 +244,7 @@ import (
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

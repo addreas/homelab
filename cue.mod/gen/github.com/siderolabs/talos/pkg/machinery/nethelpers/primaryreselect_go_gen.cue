@@ -9,8 +9,8 @@ package nethelpers
 
 #enumPrimaryReselect:
 	#PrimaryReselectAlways |
-	#PrimaryReselectBetter |
-	#PrimaryReselectFailure
+		#PrimaryReselectBetter |
+		#PrimaryReselectFailure
 
 #values_PrimaryReselect: {
 	PrimaryReselectAlways:  #PrimaryReselectAlways

@@ -5,7 +5,7 @@ _namespace: "bitwarden"
 k: [string]: [string]: metadata: labels: app: "bitwarden"
 
 k: CueExport: "homelab-bitwarden": spec: {
-	paths: ["./resources/bitwarden"]
+	paths:   ["./resources/bitwarden"]
 	prune:   false
 	suspend: false
 	decryption: {

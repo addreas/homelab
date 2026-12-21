@@ -6,7 +6,10 @@ import (
 )
 
 #ClusterImageCatalog: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -21,7 +24,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata!: {}
 
 	// Specification of the desired behavior of the ClusterImageCatalog.
@@ -36,7 +39,8 @@ import (
 
 			// Key is the unique identifier for this image within the catalog.
 			key!: strings.MaxRunes(
-				63) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+				63,
+			) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 		}]
 
 		// List of CatalogImages available in the catalog
@@ -60,7 +64,8 @@ import (
 					// Name of the environment variable to be injected into the
 					// PostgreSQL process.
 					name!: strings.MinRunes(
-						1) & =~"^[a-zA-Z_][a-zA-Z0-9_]*$"
+						1,
+					) & =~"^[a-zA-Z_][a-zA-Z0-9_]*$"
 
 					// Value of the environment variable. CloudNativePG performs a direct
 					// replacement of this value, with support for placeholder expansion.
@@ -71,7 +76,8 @@ import (
 					// Unrecognized placeholders are rejected. To include a literal ${...}
 					// in the value, escape it as $${...}.
 					value!: strings.MinRunes(
-						1)
+						1,
+					)
 				}]
 
 				// The list of directories inside the image which should be added to extension_control_path.
@@ -109,8 +115,10 @@ import (
 				// leaves room for the prefix the operator adds when deriving the
 				// extension's Kubernetes Volume name (capped at 63 characters).
 				name!: strings.MaxRunes(
-					59) & strings.MinRunes(
-					1) & =~"^[a-z0-9]([-a-z0-9_]*[a-z0-9])?$"
+					59,
+				) & strings.MinRunes(
+					1,
+				) & =~"^[a-z0-9]([-a-z0-9_]*[a-z0-9])?$"
 			}]
 
 			// The image reference
@@ -133,7 +141,7 @@ import (
 	metadata!: {
 		name!:      string
 		namespace?: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

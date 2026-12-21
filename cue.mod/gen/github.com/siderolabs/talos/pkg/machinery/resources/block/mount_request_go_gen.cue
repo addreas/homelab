@@ -10,15 +10,15 @@ package block
 //
 //gotagsrewrite:gen
 #MountRequestSpec: {
-	volumeID:           string @go(VolumeID) @protobuf(1)
-	parentID:           string @go(ParentMountID) @protobuf(2)
-	readOnly:           bool   @go(ReadOnly) @protobuf(5)
-	detached:           bool   @go(Detached) @protobuf(6)
-	disableAccessTime?: bool   @go(DisableAccessTime) @protobuf(7)
-	secure?:            bool   @go(Secure) @protobuf(8)
-	noExec?:            bool   @go(NoExec) @protobuf(9)
-	requesters: [...string] @go(Requesters,[]string) @protobuf(3)
-	requesterIDs: [...string] @go(RequesterIDs,[]string) @protobuf(4)
+	volumeID:           string      @go(VolumeID) @protobuf(1)
+	parentID:           string      @go(ParentMountID) @protobuf(2)
+	readOnly:           bool        @go(ReadOnly) @protobuf(5)
+	detached:           bool        @go(Detached) @protobuf(6)
+	disableAccessTime?: bool        @go(DisableAccessTime) @protobuf(7)
+	secure?:            bool        @go(Secure) @protobuf(8)
+	noExec?:            bool        @go(NoExec) @protobuf(9)
+	requesters:         [...string] @go(Requesters,[]string) @protobuf(3)
+	requesterIDs:       [...string] @go(RequesterIDs,[]string) @protobuf(4)
 }
 
 // MountRequestExtension is auxiliary resource data for BlockMountRequest.

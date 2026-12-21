@@ -6,7 +6,10 @@ import (
 )
 
 #VMScrapeConfig: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -21,7 +24,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// VMScrapeConfigSpec defines the desired state of VMScrapeConfig
@@ -224,7 +227,8 @@ import (
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// The port to scrape metrics from. If using the public IP address, this must
@@ -398,7 +402,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -415,7 +420,8 @@ import (
 
 			// The subscription ID. Always required.
 			subscriptionID!: strings.MinRunes(
-						1)
+				1,
+			)
 
 			// Optional tenant ID. Only required with the OAuth authentication method.
 			tenantID?: string
@@ -746,7 +752,8 @@ import (
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -916,7 +923,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -1228,7 +1236,8 @@ import (
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// Admin Partitions are only supported in Consul Enterprise.
@@ -1401,7 +1410,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -1418,7 +1428,8 @@ import (
 
 			// A valid string consisting of a hostname or IP followed by an optional port number.
 			server!: strings.MinRunes(
-					1)
+				1,
+			)
 
 			// A list of services for which targets are retrieved. If omitted, all services are scraped.
 			services?: [...string]
@@ -1700,7 +1711,8 @@ import (
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// The port to scrape metrics from.
@@ -1873,7 +1885,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -2172,7 +2185,8 @@ import (
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// Port to scrape metrics from, when containers expose multiple ports.
@@ -2345,7 +2359,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -2622,7 +2637,8 @@ import (
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// Port to scrape metrics from, when containers expose multiple ports.
@@ -2795,7 +2811,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -2940,7 +2957,7 @@ import (
 			// https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeInstances.html
 			// Filter API documentation: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_Filter.html
 			filters?: [...{
-				name!: string
+				name!:   string
 				values!: [...string]
 			}]
 
@@ -3117,7 +3134,8 @@ import (
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -3287,7 +3305,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -3432,7 +3451,8 @@ import (
 
 			// The Google Cloud Project ID
 			project!: strings.MinRunes(
-					1)
+				1,
+			)
 
 			// The tag separator is used to separate the tags on concatenation
 			tagSeparator?: string
@@ -3589,7 +3609,8 @@ import (
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// Port is an optional port to scrape metrics from
@@ -3762,7 +3783,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -4037,7 +4059,8 @@ import (
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -4207,7 +4230,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -4327,7 +4351,8 @@ import (
 
 			// URL from which the targets are fetched.
 			url!: strings.MinRunes(
-				1) & =~"^http(s)?://.+$"
+				1,
+			) & =~"^http(s)?://.+$"
 		}]
 
 		// Interval at which metrics should be scraped
@@ -4507,7 +4532,8 @@ import (
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -4677,7 +4703,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -4957,7 +4984,8 @@ import (
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -5127,7 +5155,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -5141,7 +5170,8 @@ import (
 
 			// Server must contain the URL of Kuma Control Plane's MADS xDS server.
 			server!: strings.MinRunes(
-					1)
+				1,
+			)
 
 			// TLS configuration to use on every scrape request
 			tlsConfig?: {
@@ -5396,7 +5426,8 @@ import (
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -5566,7 +5597,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -5899,7 +5931,8 @@ import (
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -6069,7 +6102,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -6086,7 +6120,8 @@ import (
 
 			// A valid string consisting of a hostname or IP followed by an optional port number.
 			server!: strings.MinRunes(
-					1)
+				1,
+			)
 
 			// The string by which Nomad tags are joined into the tag label.
 			// If unset, use its default value.
@@ -6274,7 +6309,8 @@ import (
 
 			// The URL to fetch the token from
 			token_url!: strings.MinRunes(
-					1)
+				1,
+			)
 		}
 
 		// OpenStackSDConfigs defines a list of OpenStack service discovery configurations.
@@ -6355,7 +6391,8 @@ import (
 
 			// The OpenStack Region.
 			region!: strings.MinRunes(
-					1)
+				1,
+			)
 
 			// The OpenStack role of entities that should be discovered.
 			role!: "Instance" | "instance" | "Hypervisor" | "hypervisor"
@@ -6480,7 +6517,8 @@ import (
 		ovhcloudSDConfigs?: [...{
 			// ApplicationKey defines a self generated token.
 			applicationKey!: strings.MinRunes(
-						1)
+				1,
+			)
 
 			// ApplicationSecret defines a generated secret.
 			applicationSecret!: {
@@ -6661,7 +6699,8 @@ import (
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -6831,7 +6870,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -7111,7 +7151,8 @@ import (
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// Port defines port to scrape metrics from
@@ -7284,7 +7325,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -7615,7 +7657,7 @@ import (
 			// eg:
 			// headerName: headerValue
 			// vmagent and vmsingle support since 1.79.0 version
-			headers?: [...string]
+			headers?:          [...string]
 			no_stale_markers?: bool
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -7785,7 +7827,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -7956,7 +7999,8 @@ import (
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// Port is an optional port to scrape metrics from.
@@ -8129,7 +8173,8 @@ import (
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
@@ -8405,7 +8450,8 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message?: strings.MaxRunes(
-					32768)
+				32768,
+			)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -8420,15 +8466,18 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-					1024) & strings.MinRunes(
-					1)
+				1024,
+			) & strings.MinRunes(
+				1,
+			)
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// Type of condition in CamelCase or in name.namespace.resource.victoriametrics.com/CamelCase.
 			type!: strings.MaxRunes(
-				316)
+				316,
+			)
 		}]
 
 		// ObservedGeneration defines current generation picked by operator for the
@@ -8454,7 +8503,7 @@ import (
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

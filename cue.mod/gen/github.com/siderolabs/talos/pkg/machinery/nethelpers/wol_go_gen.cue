@@ -9,14 +9,14 @@ package nethelpers
 
 #enumWOLMode:
 	#WOLModePhy |
-	#WOLModeUnicast |
-	#WOLModeMulticast |
-	#WOLModeBroadcast |
-	#WOLModeMagic |
-	#WOLModeMagicSecure |
-	#WOLModeFilter |
-	#WOLModeMin |
-	#WOLModeMax
+		#WOLModeUnicast |
+		#WOLModeMulticast |
+		#WOLModeBroadcast |
+		#WOLModeMagic |
+		#WOLModeMagicSecure |
+		#WOLModeFilter |
+		#WOLModeMin |
+		#WOLModeMax
 
 #values_WOLMode: {
 	WOLModePhy:         #WOLModePhy

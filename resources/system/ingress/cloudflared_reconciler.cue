@@ -42,8 +42,13 @@ reconcile: cloudflared: {
 
 			for route in watches.routes.selected
 			for hostname in route.spec.hostnames {
-				tunnelRoute: (hostname): exec.Run & {
-					cmd: "cloudfrared tunnel route dns \(tunnelCreate._parsed.id) \(hostname)"
+				tunnelRoute: {
+					// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+					// if the value is a closed struct, or closes a nested struct at a path which
+					// the enclosing struct also declares.
+					(hostname): (exec.Run & {
+						cmd: "cloudfrared tunnel route dns \(tunnelCreate._parsed.id) \(hostname)"
+					})...
 				}
 			}
 		}

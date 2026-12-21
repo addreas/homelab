@@ -8,7 +8,10 @@ import (
 )
 
 #Gateway: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -23,7 +26,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// Spec defines the desired state of Gateway.
@@ -49,15 +52,17 @@ import (
 		//
 		// Support: Extended
 		addresses?: list.MaxItems(16) & [...matchN(1, [{
-			type?: "IPAddress"
+			type?:  "IPAddress"
 			value?: matchN(>=1, [_, _])
 		}, {
 			type?: matchN(0, ["IPAddress"])
 		}]) & {
 			// Type of the address.
 			type?: strings.MaxRunes(
-				253) & strings.MinRunes(
-				1) & =~"^Hostname|IPAddress|NamedAddress|[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
+				253,
+			) & strings.MinRunes(
+				1,
+			) & =~"^Hostname|IPAddress|NamedAddress|[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
 
 			// When a value is unspecified, an implementation SHOULD automatically
 			// assign an address matching the requested type if possible.
@@ -67,7 +72,8 @@ import (
 			//
 			// Examples: `1.2.3.4`, `128::1`, `my-ip-address`.
 			value?: strings.MaxRunes(
-				253)
+				253,
+			)
 		}]
 
 		// AllowedListeners defines which ListenerSets can be attached to this Gateway.
@@ -137,8 +143,10 @@ import (
 		// GatewayClassName used for this Gateway. This is the name of a
 		// GatewayClass resource.
 		gatewayClassName!: strings.MaxRunes(
-					253) & strings.MinRunes(
-					1)
+			253,
+		) & strings.MinRunes(
+			1,
+		)
 
 		// Infrastructure defines infrastructure level attributes about this Gateway instance.
 		//
@@ -156,11 +164,14 @@ import (
 			//
 			// Support: Extended
 			annotations?: struct.MaxFields(
-				16) & {
-					[string]: strings.MaxRunes(
-							4096) & strings.MinRunes(
-							0)
-				}
+				16,
+			) & {
+				[string]: strings.MaxRunes(
+					4096,
+				) & strings.MinRunes(
+					0,
+				)
+			}
 
 			// Labels that SHOULD be applied to any resources created in response to this Gateway.
 			//
@@ -177,11 +188,14 @@ import (
 			//
 			// Support: Extended
 			labels?: struct.MaxFields(
-				8) & {
-					[string]: strings.MaxRunes(
-							63) & strings.MinRunes(
-							0) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
-				}
+				8,
+			) & {
+				[string]: strings.MaxRunes(
+					63,
+				) & strings.MinRunes(
+					0,
+				) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+			}
 
 			// ParametersRef is a reference to a resource that contains the configuration
 			// parameters corresponding to the Gateway. This is optional if the
@@ -203,17 +217,22 @@ import (
 			parametersRef?: {
 				// Group is the group of the referent.
 				group!: strings.MaxRunes(
-					253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					253,
+				) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// Kind is kind of the referent.
 				kind!: strings.MaxRunes(
-					63) & strings.MinRunes(
-					1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+					63,
+				) & strings.MinRunes(
+					1,
+				) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 				// Name is the name of the referent.
 				name!: strings.MaxRunes(
-					253) & strings.MinRunes(
-					1)
+					253,
+				) & strings.MinRunes(
+					1,
+				)
 			}
 		}
 
@@ -424,12 +443,15 @@ import (
 				kinds?: list.MaxItems(8) & [...{
 					// Group is the group of the Route.
 					group?: strings.MaxRunes(
-						253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						253,
+					) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Kind is the kind of the Route.
 					kind!: strings.MaxRunes(
-						63) & strings.MinRunes(
-						1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+						63,
+					) & strings.MinRunes(
+						1,
+					) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 				}]
 
 				// Namespaces indicates namespaces from which Routes may be attached to this
@@ -526,16 +548,20 @@ import (
 			//
 			// Support: Core
 			hostname?: strings.MaxRunes(
-					253) & strings.MinRunes(
-					1) & =~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				253,
+			) & strings.MinRunes(
+				1,
+			) & =~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Name is the name of the Listener. This name MUST be unique within a
 			// Gateway.
 			//
 			// Support: Core
 			name!: strings.MaxRunes(
-				253) & strings.MinRunes(
-				1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				253,
+			) & strings.MinRunes(
+				1,
+			) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Port is the network port. Multiple listeners may use the
 			// same port, subject to the Listener compatibility rules.
@@ -547,8 +573,10 @@ import (
 			//
 			// Support: Core
 			protocol!: strings.MaxRunes(
-					255) & strings.MinRunes(
-					1) & =~"^[a-zA-Z0-9]([-a-zA-Z0-9]*[a-zA-Z0-9])?$|[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9]+$"
+				255,
+			) & strings.MinRunes(
+				1,
+			) & =~"^[a-zA-Z0-9]([-a-zA-Z0-9]*[a-zA-Z0-9])?$|[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9]+$"
 
 			// TLS is the TLS configuration for the Listener. This field is required if
 			// the Protocol field is "HTTPS" or "TLS". It is invalid to set this field
@@ -590,17 +618,22 @@ import (
 					// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 					// When unspecified or empty string, core API group is inferred.
 					group?: strings.MaxRunes(
-						253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						253,
+					) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Kind is kind of the referent. For example "Secret".
 					kind?: strings.MaxRunes(
-						63) & strings.MinRunes(
-						1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+						63,
+					) & strings.MinRunes(
+						1,
+					) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 					// Name is the name of the referent.
 					name!: strings.MaxRunes(
-						253) & strings.MinRunes(
-						1)
+						253,
+					) & strings.MinRunes(
+						1,
+					)
 
 					// Namespace is the namespace of the referenced object. When unspecified, the local
 					// namespace is inferred.
@@ -612,8 +645,10 @@ import (
 					//
 					// Support: Core
 					namespace?: strings.MaxRunes(
-							63) & strings.MinRunes(
-							1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						63,
+					) & strings.MinRunes(
+						1,
+					) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 				}]
 
 				// Mode defines the TLS behavior for the TLS session initiated by the client.
@@ -642,11 +677,14 @@ import (
 				//
 				// Support: Implementation-specific
 				options?: struct.MaxFields(
-					16) & {
-						[string]: strings.MaxRunes(
-								4096) & strings.MinRunes(
-								0)
-					}
+					16,
+				) & {
+					[string]: strings.MaxRunes(
+						4096,
+					) & strings.MinRunes(
+						0,
+					)
+				}
 			}
 		}] & [_, ...]
 
@@ -691,17 +729,22 @@ import (
 					// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 					// When unspecified or empty string, core API group is inferred.
 					group?: strings.MaxRunes(
-						253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						253,
+					) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Kind is kind of the referent. For example "Secret".
 					kind?: strings.MaxRunes(
-						63) & strings.MinRunes(
-						1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+						63,
+					) & strings.MinRunes(
+						1,
+					) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 					// Name is the name of the referent.
 					name!: strings.MaxRunes(
-						253) & strings.MinRunes(
-						1)
+						253,
+					) & strings.MinRunes(
+						1,
+					)
 
 					// Namespace is the namespace of the referenced object. When unspecified, the local
 					// namespace is inferred.
@@ -713,8 +756,10 @@ import (
 					//
 					// Support: Core
 					namespace?: strings.MaxRunes(
-							63) & strings.MinRunes(
-							1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						63,
+					) & strings.MinRunes(
+						1,
+					) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 				}
 			}
 
@@ -782,17 +827,22 @@ import (
 							// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 							// When set to the empty string, core API group is inferred.
 							group!: strings.MaxRunes(
-								253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								253,
+							) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Kind is kind of the referent. For example "ConfigMap" or "Service".
 							kind!: strings.MaxRunes(
-								63) & strings.MinRunes(
-								1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+								63,
+							) & strings.MinRunes(
+								1,
+							) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 							// Name is the name of the referent.
 							name!: strings.MaxRunes(
-								253) & strings.MinRunes(
-								1)
+								253,
+							) & strings.MinRunes(
+								1,
+							)
 
 							// Namespace is the namespace of the referenced object. When unspecified, the local
 							// namespace is inferred.
@@ -804,8 +854,10 @@ import (
 							//
 							// Support: Core
 							namespace?: strings.MaxRunes(
-									63) & strings.MinRunes(
-									1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								63,
+							) & strings.MinRunes(
+								1,
+							) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 						}] & [_, ...]
 
 						// FrontendValidationMode defines the mode for validating the client certificate.
@@ -903,17 +955,22 @@ import (
 								// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 								// When set to the empty string, core API group is inferred.
 								group!: strings.MaxRunes(
-									253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									253,
+								) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// Kind is kind of the referent. For example "ConfigMap" or "Service".
 								kind!: strings.MaxRunes(
-									63) & strings.MinRunes(
-									1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+									63,
+								) & strings.MinRunes(
+									1,
+								) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 								// Name is the name of the referent.
 								name!: strings.MaxRunes(
-									253) & strings.MinRunes(
-									1)
+									253,
+								) & strings.MinRunes(
+									1,
+								)
 
 								// Namespace is the namespace of the referenced object. When unspecified, the local
 								// namespace is inferred.
@@ -925,8 +982,10 @@ import (
 								//
 								// Support: Core
 								namespace?: strings.MaxRunes(
-										63) & strings.MinRunes(
-										1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+									63,
+								) & strings.MinRunes(
+									1,
+								) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 							}] & [_, ...]
 
 							// FrontendValidationMode defines the mode for validating the client certificate.
@@ -965,23 +1024,27 @@ import (
 		// * a combination of specified and dynamic addresses are assigned
 		// * a specified address was unusable (e.g. already in use)
 		addresses?: list.MaxItems(16) & [...matchN(1, [{
-			type?: "IPAddress"
+			type?:  "IPAddress"
 			value?: matchN(>=1, [_, _])
 		}, {
 			type?: matchN(0, ["IPAddress"])
 		}]) & {
 			// Type of the address.
 			type?: strings.MaxRunes(
-				253) & strings.MinRunes(
-				1) & =~"^Hostname|IPAddress|NamedAddress|[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
+				253,
+			) & strings.MinRunes(
+				1,
+			) & =~"^Hostname|IPAddress|NamedAddress|[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
 
 			// Value of the address. The validity of the values will depend
 			// on the type and support by the controller.
 			//
 			// Examples: `1.2.3.4`, `128::1`, `my-ip-address`.
 			value!: strings.MaxRunes(
-				253) & strings.MinRunes(
-				1)
+				253,
+			) & strings.MinRunes(
+				1,
+			)
 		}]
 
 		// AttachedListenerSets represents the total number of ListenerSets that have been
@@ -1017,7 +1080,8 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message!: strings.MaxRunes(
-					32768)
+				32768,
+			)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -1032,15 +1096,18 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-					1024) & strings.MinRunes(
-					1) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+				1024,
+			) & strings.MinRunes(
+				1,
+			) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
-				316) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+				316,
+			) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 
 		// Listeners provide status for each unique listener port defined in the Spec.
@@ -1077,7 +1144,8 @@ import (
 				// message is a human readable message indicating details about the transition.
 				// This may be an empty string.
 				message!: strings.MaxRunes(
-						32768)
+					32768,
+				)
 
 				// observedGeneration represents the .metadata.generation that the condition was set based upon.
 				// For instance, if .metadata.generation is currently 12, but the
@@ -1092,21 +1160,26 @@ import (
 				// The value should be a CamelCase string.
 				// This field may not be empty.
 				reason!: strings.MaxRunes(
-						1024) & strings.MinRunes(
-						1) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+					1024,
+				) & strings.MinRunes(
+					1,
+				) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 				// status of the condition, one of True, False, Unknown.
 				status!: "True" | "False" | "Unknown"
 
 				// type of condition in CamelCase or in foo.example.com/CamelCase.
 				type!: strings.MaxRunes(
-					316) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+					316,
+				) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 			}]
 
 			// Name is the name of the Listener that this status corresponds to.
 			name!: strings.MaxRunes(
-				253) & strings.MinRunes(
-				1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				253,
+			) & strings.MinRunes(
+				1,
+			) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// SupportedKinds is the list indicating the Kinds supported by this
 			// listener. This MUST represent the kinds supported by an implementation for
@@ -1120,12 +1193,15 @@ import (
 			supportedKinds?: list.MaxItems(8) & [...{
 				// Group is the group of the Route.
 				group?: strings.MaxRunes(
-					253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					253,
+				) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// Kind is the kind of the Route.
 				kind!: strings.MaxRunes(
-					63) & strings.MinRunes(
-					1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+					63,
+				) & strings.MinRunes(
+					1,
+				) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 			}]
 		}]
 	}
@@ -1142,7 +1218,7 @@ import (
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

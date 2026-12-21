@@ -23,7 +23,7 @@ _#maxRawVolumeNameLength: int & 34
 //		schemaRoot: true
 //		schemaMeta: v1alpha1/RawVolumeConfig
 #RawVolumeConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//     Name of the volume.

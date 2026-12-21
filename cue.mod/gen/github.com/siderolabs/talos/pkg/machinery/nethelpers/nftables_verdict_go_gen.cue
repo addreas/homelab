@@ -9,7 +9,7 @@ package nethelpers
 
 #enumNfTablesVerdict:
 	#VerdictDrop |
-	#VerdictAccept
+		#VerdictAccept
 
 #values_NfTablesVerdict: {
 	VerdictDrop:   #VerdictDrop

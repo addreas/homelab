@@ -30,7 +30,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/SecurityProfileConfig
 #SecurityProfileConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//     Enable workload isolation (run the container plane inside the sandbox namespace).

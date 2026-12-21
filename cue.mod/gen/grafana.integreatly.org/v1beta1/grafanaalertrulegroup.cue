@@ -6,7 +6,10 @@ import (
 )
 
 #GrafanaAlertRuleGroup: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -21,7 +24,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// GrafanaAlertRuleGroupSpec defines the desired state of GrafanaAlertRuleGroup
@@ -132,7 +135,8 @@ import (
 
 				// Receiver is the name of the receiver to send notifications to.
 				receiver!: strings.MinRunes(
-						1)
+					1,
+				)
 
 				// RepeatInterval defines how long to wait before sending a notification again if it has already
 				// been sent successfully for an alert. (e.g. 4h)
@@ -148,13 +152,16 @@ import (
 				targetDatasourceUid?: string
 			}
 			title!: strings.MaxRunes(
-				190) & strings.MinRunes(
-				1)
+				190,
+			) & strings.MinRunes(
+				1,
+			)
 
 			// UID of the alert rule. Can be any string consisting of alphanumeric
 			// characters, - and _ with a maximum length of 40
 			uid!: strings.MaxRunes(
-				40) & =~"^[a-zA-Z0-9-_]+$"
+				40,
+			) & =~"^[a-zA-Z0-9-_]+$"
 		}] & [_, ...]
 
 		// Suspend pauses synchronizing attempts and tells the operator to ignore changes
@@ -173,7 +180,8 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message!: strings.MaxRunes(
-					32768)
+				32768,
+			)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -188,15 +196,18 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-					1024) & strings.MinRunes(
-					1) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+				1024,
+			) & strings.MinRunes(
+				1,
+			) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
-				316) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+				316,
+			) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 
 		// Last time the resource was synchronized with Grafana instances
@@ -215,7 +226,7 @@ import (
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

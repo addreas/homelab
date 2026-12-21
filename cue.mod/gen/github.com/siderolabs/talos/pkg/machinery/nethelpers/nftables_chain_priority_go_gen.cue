@@ -9,18 +9,18 @@ package nethelpers
 
 #enumNfTablesChainPriority:
 	#ChainPriorityFirst |
-	#ChainPriorityConntrackDefrag |
-	#ChainPriorityRaw |
-	#ChainPrioritySELinuxFirst |
-	#ChainPriorityConntrack |
-	#ChainPriorityMangle |
-	#ChainPriorityNATDest |
-	#ChainPriorityFilter |
-	#ChainPrioritySecurity |
-	#ChainPriorityNATSource |
-	#ChainPrioritySELinuxLast |
-	#ChainPriorityConntrackHelper |
-	#ChainPriorityLast
+		#ChainPriorityConntrackDefrag |
+		#ChainPriorityRaw |
+		#ChainPrioritySELinuxFirst |
+		#ChainPriorityConntrack |
+		#ChainPriorityMangle |
+		#ChainPriorityNATDest |
+		#ChainPriorityFilter |
+		#ChainPrioritySecurity |
+		#ChainPriorityNATSource |
+		#ChainPrioritySELinuxLast |
+		#ChainPriorityConntrackHelper |
+		#ChainPriorityLast
 
 #values_NfTablesChainPriority: {
 	ChainPriorityFirst:           #ChainPriorityFirst

@@ -19,7 +19,7 @@ import (
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/BondConfig
 #BondConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//     Name of the bond link (interface) to be created.
@@ -279,5 +279,5 @@ import (
 	//     The number of arpInterval monitor checks that must fail in order for an interface to be marked down by the ARP monitor.
 	missedMax?: null | uint8 @go(BondMissedMax,*uint8)
 
-	#CommonLinkConfig
+	#CommonLinkConfig...
 }

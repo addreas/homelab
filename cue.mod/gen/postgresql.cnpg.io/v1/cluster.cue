@@ -6,7 +6,10 @@ import (
 )
 
 #Cluster: {
-	_embeddedResource
+	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+	// if the value is a closed struct, or closes a nested struct at a path which
+	// the enclosing struct also declares.
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -21,7 +24,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata!: {}
 
 	// Specification of the desired behavior of the cluster.
@@ -714,7 +717,8 @@ import (
 				// this path, with different destination folders, will be used for WALs
 				// and for data
 				destinationPath!: strings.MinRunes(
-							1)
+					1,
+				)
 
 				// EndpointCA store the CA bundle of the barman endpoint.
 				// Useful when using self-signed certificates to avoid
@@ -1176,7 +1180,8 @@ import (
 
 				// The name of the server of which we need to take a physical backup
 				source!: strings.MinRunes(
-						1)
+					1,
+				)
 			}
 
 			// Bootstrap the cluster from a backup
@@ -1814,7 +1819,8 @@ import (
 				// this path, with different destination folders, will be used for WALs
 				// and for data
 				destinationPath!: strings.MinRunes(
-							1)
+					1,
+				)
 
 				// EndpointCA store the CA bundle of the barman endpoint.
 				// Useful when using self-signed certificates to avoid
@@ -2892,7 +2898,8 @@ import (
 			// Name is the identifier used to reference this selector in pg_hba rules
 			// via the ${podselector:NAME} syntax in the address field.
 			name!: strings.MinRunes(
-				1) & =~"^[a-z]([a-z0-9_-]*[a-z0-9])?$"
+				1,
+			) & =~"^[a-z]([a-z0-9_-]*[a-z0-9])?$"
 
 			// Selector is a label selector that identifies the pods whose IPs
 			// should be resolved. Only pods in the Cluster's namespace are considered.
@@ -2953,7 +2960,8 @@ import (
 					// Name of the environment variable to be injected into the
 					// PostgreSQL process.
 					name!: strings.MinRunes(
-						1) & =~"^[a-zA-Z_][a-zA-Z0-9_]*$"
+						1,
+					) & =~"^[a-zA-Z_][a-zA-Z0-9_]*$"
 
 					// Value of the environment variable. CloudNativePG performs a direct
 					// replacement of this value, with support for placeholder expansion.
@@ -2964,7 +2972,8 @@ import (
 					// Unrecognized placeholders are rejected. To include a literal ${...}
 					// in the value, escape it as $${...}.
 					value!: strings.MinRunes(
-						1)
+						1,
+					)
 				}]
 
 				// The list of directories inside the image which should be added to extension_control_path.
@@ -3002,8 +3011,10 @@ import (
 				// leaves room for the prefix the operator adds when deriving the
 				// extension's Kubernetes Volume name (capped at 63 characters).
 				name!: strings.MaxRunes(
-					59) & strings.MinRunes(
-					1) & =~"^[a-z0-9]([-a-z0-9_]*[a-z0-9])?$"
+					59,
+				) & strings.MinRunes(
+					1,
+				) & =~"^[a-z0-9]([-a-z0-9_]*[a-z0-9])?$"
 			}]
 
 			// Options to specify LDAP configuration
@@ -3718,7 +3729,8 @@ import (
 
 			// The name of the external cluster which is the replication origin
 			source!: strings.MinRunes(
-					1)
+				1,
+			)
 		}
 
 		// Replication slots management configuration
@@ -3976,7 +3988,8 @@ import (
 		// If not specified, a ServiceAccount will be created with the cluster name.
 		// Mutually exclusive with ServiceAccountTemplate.
 		serviceAccountName?: strings.MaxRunes(
-					253) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+			253,
+		) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 		// Configure the generation of the service account
 		serviceAccountTemplate?: {
@@ -4720,7 +4733,8 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message!: strings.MaxRunes(
-					32768)
+				32768,
+			)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -4735,15 +4749,18 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-					1024) & strings.MinRunes(
-					1) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+				1024,
+			) & strings.MinRunes(
+				1,
+			) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
-				316) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+				316,
+			) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 
 		// The list of resource versions of the configmaps,
@@ -4897,7 +4914,8 @@ import (
 					// Name of the environment variable to be injected into the
 					// PostgreSQL process.
 					name!: strings.MinRunes(
-						1) & =~"^[a-zA-Z_][a-zA-Z0-9_]*$"
+						1,
+					) & =~"^[a-zA-Z_][a-zA-Z0-9_]*$"
 
 					// Value of the environment variable. CloudNativePG performs a direct
 					// replacement of this value, with support for placeholder expansion.
@@ -4908,7 +4926,8 @@ import (
 					// Unrecognized placeholders are rejected. To include a literal ${...}
 					// in the value, escape it as $${...}.
 					value!: strings.MinRunes(
-						1)
+						1,
+					)
 				}]
 
 				// The list of directories inside the image which should be added to extension_control_path.
@@ -4946,8 +4965,10 @@ import (
 				// leaves room for the prefix the operator adds when deriving the
 				// extension's Kubernetes Volume name (capped at 63 characters).
 				name!: strings.MaxRunes(
-					59) & strings.MinRunes(
-					1) & =~"^[a-z0-9]([-a-z0-9_]*[a-z0-9])?$"
+					59,
+				) & strings.MinRunes(
+					1,
+				) & =~"^[a-z0-9]([-a-z0-9_]*[a-z0-9])?$"
 			}]
 
 			// Image is the image name
@@ -5125,7 +5146,8 @@ import (
 					// Name of the environment variable to be injected into the
 					// PostgreSQL process.
 					name!: strings.MinRunes(
-						1) & =~"^[a-zA-Z_][a-zA-Z0-9_]*$"
+						1,
+					) & =~"^[a-zA-Z_][a-zA-Z0-9_]*$"
 
 					// Value of the environment variable. CloudNativePG performs a direct
 					// replacement of this value, with support for placeholder expansion.
@@ -5136,7 +5158,8 @@ import (
 					// Unrecognized placeholders are rejected. To include a literal ${...}
 					// in the value, escape it as $${...}.
 					value!: strings.MinRunes(
-						1)
+						1,
+					)
 				}]
 
 				// The list of directories inside the image which should be added to extension_control_path.
@@ -5174,8 +5197,10 @@ import (
 				// leaves room for the prefix the operator adds when deriving the
 				// extension's Kubernetes Volume name (capped at 63 characters).
 				name!: strings.MaxRunes(
-					59) & strings.MinRunes(
-					1) & =~"^[a-z0-9]([-a-z0-9_]*[a-z0-9])?$"
+					59,
+				) & strings.MinRunes(
+					1,
+				) & =~"^[a-z0-9]([-a-z0-9_]*[a-z0-9])?$"
 			}]
 
 			// Image is the image name
@@ -5232,7 +5257,7 @@ import (
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

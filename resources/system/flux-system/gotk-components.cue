@@ -13,7 +13,7 @@ k: Kustomization: "flux-components": spec: {
 }
 
 k: GitRepository: "cue-controller": spec: {
-	ref: branch: "sops-again"
+	ref: branch: "main"
 	url: "https://github.com/addreas/cue-controller"
 }
 
@@ -22,7 +22,7 @@ k: Kustomization: "cue-controller": spec: {
 	prune: false // dont prune this either
 	images: [{
 		name:   "ghcr.io/addreas/cue-controller"
-		newTag: "v1.8.2"
+		newTag: "v1.10.3-cue"
 	}]
 	patches: [{
 		patch: yaml.Marshal({
@@ -45,14 +45,3 @@ k: Kustomization: "cue-controller": spec: {
 		})
 	}]
 }
-
-k: Ingress: "flux-webhook": spec: rules: [{
-	http: paths: [{
-		path:     "/"
-		pathType: "Prefix"
-		backend: service: {
-			name: "webhook-receiver"
-			port: name: "http"
-		}
-	}]
-}]

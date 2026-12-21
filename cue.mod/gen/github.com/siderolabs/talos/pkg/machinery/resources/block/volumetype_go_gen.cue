@@ -9,12 +9,12 @@ package block
 
 #enumVolumeType:
 	#VolumeTypePartition |
-	#VolumeTypeDisk |
-	#VolumeTypeTmpfs |
-	#VolumeTypeDirectory |
-	#VolumeTypeSymlink |
-	#VolumeTypeOverlay |
-	#VolumeTypeExternal
+		#VolumeTypeDisk |
+		#VolumeTypeTmpfs |
+		#VolumeTypeDirectory |
+		#VolumeTypeSymlink |
+		#VolumeTypeOverlay |
+		#VolumeTypeExternal
 
 #values_VolumeType: {
 	VolumeTypePartition: #VolumeTypePartition
