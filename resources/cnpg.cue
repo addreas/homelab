@@ -9,10 +9,7 @@ k: PostgresCluster: [string]~(Name,_): {
 			isWALArchiver: true
 			parameters: {
 				barmanObjectName: "nas-s3"
-				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-				// if the value is a closed struct, or closes a nested struct at a path which
-				// the enclosing struct also declares.
-				serverName: Name...
+				serverName:       Name...
 			}
 		}]
 	}
@@ -23,13 +20,7 @@ for Name, cluster in k.PostgresCluster if cluster._backup != _|_ {
 
 	if _secrets.CNPG_ACCESS_KEY_ID != _|_ {
 		k: Secret: "\(ns)/cnpg-s3": stringData: {
-			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-			// if the value is a closed struct, or closes a nested struct at a path which
-			// the enclosing struct also declares.
-			ACCESS_KEY_ID: _secrets.CNPG_ACCESS_KEY_ID...
-			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-			// if the value is a closed struct, or closes a nested struct at a path which
-			// the enclosing struct also declares.
+			ACCESS_KEY_ID:     _secrets.CNPG_ACCESS_KEY_ID...
 			ACCESS_SECRET_KEY: _secrets.CNPG_SECRET_ACCESS_KEY...
 		}
 	}
@@ -55,17 +46,11 @@ for Name, cluster in k.PostgresCluster if cluster._backup != _|_ {
 	}
 
 	k: PostgresScheduledBackup: "\(ns)/\(Name)-daily": spec: {
-		// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-		// if the value is a closed struct, or closes a nested struct at a path which
-		// the enclosing struct also declares.
 		schedule:             k.PostgresCluster[Name]._backup...
 		backupOwnerReference: "cluster"
 		method:               "plugin"
 		pluginConfiguration: name: "barman-cloud.cloudnative-pg.io"
 		cluster: {
-			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-			// if the value is a closed struct, or closes a nested struct at a path which
-			// the enclosing struct also declares.
 			name: Name...
 		}
 	}

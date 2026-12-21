@@ -13,12 +13,7 @@ k: Deployment: "nixery": spec: template: spec: {
 			NIXPKGS_ALLOW_INSECURE: value: "1"
 		}
 		env: [for key, value in _env {
-			// TODO(cue-fix): under the old semantics the embedding below closed the
-			// enclosing struct when the comprehension fired; it no longer does.
 			(value & {
-				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-				// if the value is a closed struct, or closes a nested struct at a path which
-				// the enclosing struct also declares.
 				name: key...
 			})...
 		}]

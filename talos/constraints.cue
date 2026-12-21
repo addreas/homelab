@@ -6,9 +6,7 @@ import (
 )
 
 #Role: =~strings.Join([for role, _ in t.Role {
-	// TODO(cue-fix): under the old semantics the embedding below closed the
-	// enclosing struct when the comprehension fired; it no longer does.
-	role...
+	role
 }], "|")
 
 #NodeSpec: {
@@ -32,9 +30,7 @@ t: Node: [string]~(name,_): #NodeSpec & {
 		for r in roles
 		if t.Role[r].patches != _|_
 		for p in t.Role[r].patches {
-			// TODO(cue-fix): under the old semantics the embedding below closed the
-			// enclosing struct when the comprehension fired; it no longer does.
-			p...
+			p
 		}, {
 			apiVersion: "v1alpha1"
 			kind:       "HostnameConfig"
@@ -47,9 +43,7 @@ t: Node: [string]~(name,_): #NodeSpec & {
 		in: [
 			for r in roles
 			if t.Role[r].schematic != _|_ {
-				// TODO(cue-fix): under the old semantics the embedding below closed the
-				// enclosing struct when the comprehension fired; it no longer does.
-				t.Role[r].schematic...
+				t.Role[r].schematic
 			}
 		]
 	}).out

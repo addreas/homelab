@@ -28,9 +28,6 @@ targetSchematics: {
 	for name, node in targetNodes {
 		let str = json.Marshal(node.spec.schematic)
 		(str): {
-			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-			// if the value is a closed struct, or closes a nested struct at a path which
-			// the enclosing struct also declares.
 			post: (http.Post & {
 				url: "https://\(factoryHost)/schematics"
 				request: body:   str
@@ -38,28 +35,19 @@ targetSchematics: {
 				response: value: json.Unmarshal(response.body) & {id: string}
 			})...
 
-			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-			// if the value is a closed struct, or closes a nested struct at a path which
-			// the enclosing struct also declares.
 			id: post.response.value.id...
 
 			installImage: "\(factoryHost)/metal-installer/\(id):\(talosVersion.value)"
 
 			factoryImageBase: "https://\(factoryHost)/image/\(id)/\(talosVersion.value)"
-			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-			// if the value is a closed struct, or closes a nested struct at a path which
-			// the enclosing struct also declares.
 			cmdlineGet: (http.Get & {
 				url: "\(factoryImageBase)/cmdline-metal-amd64"
 				response: body: string
 			})...
 
 			bootSpec: {
-				kernel: "\(factoryImageBase)/kernel-amd64"
-				initrd: ["\(factoryImageBase)/initramfs-amd64.xz"]
-				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-				// if the value is a closed struct, or closes a nested struct at a path which
-				// the enclosing struct also declares.
+				kernel:  "\(factoryImageBase)/kernel-amd64"
+				initrd:  ["\(factoryImageBase)/initramfs-amd64.xz"]
 				cmdline: cmdlineGet.response.body...
 				// let configEndpoint = "http://\(host)\(command.boot.configServer.listenAddr)\(command.boot.configServer.routing.path)"
 				// cmdline: #"\(cmdlineGet.response.body) talos.config={{ URL "\#(configEndpoint)" }}"#
@@ -119,9 +107,6 @@ if targetNodesRole != _|_ {
 }
 
 targetNodeByMAC: {for name, node in targetNodes {
-	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-	// if the value is a closed struct, or closes a nested struct at a path which
-	// the enclosing struct also declares.
 	(node.mac): node...
 }}
 
@@ -132,9 +117,7 @@ command: "talosctl": {
 	run: exec.Run & {
 		cmd: list.Concat([
 			["talosctl", "--nodes", strings.Join([for node in targetNodes {
-				// TODO(cue-fix): under the old semantics the embedding below closed the
-				// enclosing struct when the comprehension fired; it no longer does.
-				node.spec.ip...
+				node.spec.ip
 			}], ",")],
 			strings.Split(args, " "),
 		])
@@ -156,13 +139,7 @@ command: "talosconfig": exec.Run & {
 command: "adopt": {
 	for name, node in targetNodes {
 		apply: {
-			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-			// if the value is a closed struct, or closes a nested struct at a path which
-			// the enclosing struct also declares.
 			(name): (exec.Run & {
-				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-				// if the value is a closed struct, or closes a nested struct at a path which
-				// the enclosing struct also declares.
 				stdin: node.machineConfig.stdout...
 				cmd: ["talosctl", "apply-config",
 					"--context", clusterName,
@@ -197,13 +174,7 @@ command: "dump-config": cli.Print & {text: targetNodes[targetNodeName].machineCo
 command: "diff": {
 	for name, node in targetNodes {
 		(name): {
-			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-			// if the value is a closed struct, or closes a nested struct at a path which
-			// the enclosing struct also declares.
 			config: (exec.Run & {
-				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-				// if the value is a closed struct, or closes a nested struct at a path which
-				// the enclosing struct also declares.
 				stdin: node.machineConfig.stdout...
 				cmd: ["talosctl", "apply-config",
 					"--context", clusterName,
@@ -214,21 +185,12 @@ command: "diff": {
 			})...
 
 			runningVersion: (#runningVersion & {
-				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-				// if the value is a closed struct, or closes a nested struct at a path which
-				// the enclosing struct also declares.
 				node: name...
 			})...
 			runningSchematic: (#runningSchematic & {
-				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-				// if the value is a closed struct, or closes a nested struct at a path which
-				// the enclosing struct also declares.
 				node: name...
 			})...
 
-			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-			// if the value is a closed struct, or closes a nested struct at a path which
-			// the enclosing struct also declares.
 			upgrade: (exec.Run & {
 				$after: [config.stdout]
 				let runningImage = "\(factoryHost)/metal-installer/\(runningSchematic.parsed.spec.schematicId):\(runningVersion.parsed.spec.version)"
@@ -238,13 +200,8 @@ command: "diff": {
 					"false": ["echo", "\(name): already running \(runningImage)"]
 				}
 
-				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-				// if the value is a closed struct, or closes a nested struct at a path which
-				// the enclosing struct also declares.
 				cmd: [for upg in [needsUpgrade] {
-					// TODO(cue-fix): under the old semantics the embedding below closed the
-					// enclosing struct when the comprehension fired; it no longer does.
-					cmds["\(upg)"]...
+					cmds["\(upg)"]
 				}][0]...
 			})...
 		}
@@ -255,13 +212,7 @@ command: "diff": {
 command: "apply": {
 	for name, node in targetNodes {
 		(name): {
-			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-			// if the value is a closed struct, or closes a nested struct at a path which
-			// the enclosing struct also declares.
 			apply: (exec.Run & {
-				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-				// if the value is a closed struct, or closes a nested struct at a path which
-				// the enclosing struct also declares.
 				stdin: node.machineConfig.stdout...
 				cmd: ["talosctl", "apply-config",
 					"--context", clusterName,
@@ -272,21 +223,12 @@ command: "apply": {
 			})...
 
 			runningVersion: (#runningVersion & {
-				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-				// if the value is a closed struct, or closes a nested struct at a path which
-				// the enclosing struct also declares.
 				node: name...
 			})...
 			runningSchematic: (#runningSchematic & {
-				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-				// if the value is a closed struct, or closes a nested struct at a path which
-				// the enclosing struct also declares.
 				node: name...
 			})...
 
-			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-			// if the value is a closed struct, or closes a nested struct at a path which
-			// the enclosing struct also declares.
 			upgrade: (exec.Run & {
 				$after: [apply.success]
 				let runningImage = "\(factoryHost)/metal-installer/\(runningSchematic.parsed.spec.schematicId):\(runningVersion.parsed.spec.version)"
@@ -301,13 +243,8 @@ command: "apply": {
 					"false": ["echo", "\(name): already running \(runningImage)"]
 				}
 
-				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-				// if the value is a closed struct, or closes a nested struct at a path which
-				// the enclosing struct also declares.
 				cmd: [for upg in [needsUpgrade] {
-					// TODO(cue-fix): under the old semantics the embedding below closed the
-					// enclosing struct when the comprehension fired; it no longer does.
-					cmds["\(upg)"]...
+					cmds["\(upg)"]
 				}][0]...
 			})...
 		}
@@ -419,9 +356,7 @@ command: "defs": {
 	pkgs: [for line in strings.Split(fetch.response.body, "\n")
 	if strings.Contains(line, "pkg/machinery")
 	if strings.Contains(line, "\"") {
-		// TODO(cue-fix): under the old semantics the embedding below closed the
-		// enclosing struct when the comprehension fired; it no longer does.
-		strings.Split(line, "\"")[1]...
+		strings.Split(line, "\"")[1]
 	}]
 
 	pin: exec.Run & {

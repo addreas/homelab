@@ -6,15 +6,11 @@ import (
 )
 
 let _routes = [for kind, rs in k if kind == "HTTPRoute" for _, r in rs {
-	// TODO(cue-fix): under the old semantics the embedding below closed the
-	// enclosing struct when the comprehension fired; it no longer does.
-	r...
+	r
 }]
 
 let _grants = [for kind, rs in k if kind == "ReferenceGrant" for _, g in rs {
-	// TODO(cue-fix): under the old semantics the embedding below closed the
-	// enclosing struct when the comprehension fired; it no longer does.
-	g...
+	g
 }]
 
 let _authFilters = [
@@ -54,9 +50,7 @@ let _granted = [
 _violations: {
 	for a in _authFilters {
 		if len([for x in _granted if x == a {
-			// TODO(cue-fix): under the old semantics the embedding below closed the
-			// enclosing struct when the comprehension fired; it no longer does.
-			x...
+			x
 		}]) == 0 {
 			"\(a.key): ExternalAuth backend \(a.serviceNs)/\(a.serviceName) has no ReferenceGrant from HTTPRoute in \(a.routeNs)": true
 		}
@@ -66,9 +60,7 @@ _violations: {
 		if r._authproxy != _|_ {
 			if r._authproxy {
 				if len([for x in _authFilters if x.key == "\(r.metadata.namespace)/\(r.metadata.name)" {
-					// TODO(cue-fix): under the old semantics the embedding below closed the
-					// enclosing struct when the comprehension fired; it no longer does.
-					x...
+					x
 				}]) == 0 {
 					"\(r.metadata.namespace)/\(r.metadata.name): _authproxy: true but no ExternalAuth filter": true
 				}
@@ -85,9 +77,7 @@ _violations: {
 
 command: lintauthproxy: cli.Print & {
 	text: strings.Join([for m, _ in _violations {
-		// TODO(cue-fix): under the old semantics the embedding below closed the
-		// enclosing struct when the comprehension fired; it no longer does.
-		m...
+		m
 	}], "; ")
 
 	// "" unifies with "" and passes; any violation conflicts and the joined

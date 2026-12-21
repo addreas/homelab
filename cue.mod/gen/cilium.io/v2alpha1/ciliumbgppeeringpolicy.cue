@@ -3,9 +3,6 @@ package v2alpha1
 import "strings"
 
 #CiliumBGPPeeringPolicy: {
-	// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-	// if the value is a closed struct, or closes a nested struct at a path which
-	// the enclosing struct also declares.
 	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation

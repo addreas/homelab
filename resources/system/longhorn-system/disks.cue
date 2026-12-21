@@ -9,9 +9,6 @@ let nodes = {
 for nodeName, disks in nodes
 for diskName, disk in disks {
 	k: LonghornNode: (nodeName): spec: disks: {
-		// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-		// if the value is a closed struct, or closes a nested struct at a path which
-		// the enclosing struct also declares.
 		(diskName): (disk & {
 			allowScheduling: _ | *true
 			diskType:        _ | *"block"

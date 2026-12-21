@@ -10,9 +10,6 @@ _namespace: string
 
 if _namespace != _|_ {
 	k: [string]: [string]: metadata: {
-		// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-		// if the value is a closed struct, or closes a nested struct at a path which
-		// the enclosing struct also declares.
 		namespace: _namespace...
 	}
 	k: Namespace: (_namespace): {}
@@ -130,9 +127,6 @@ k: ["ServiceMonitor" | "PodMonitor" | "VMServiceScrape" | "VMPodScrape"]: [strin
 k: ServiceMonitor: [string]~(Name,_): spec: {
 	if k.Service[Name] != _|_ {
 		endpoints: _ | *[{
-			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-			// if the value is a closed struct, or closes a nested struct at a path which
-			// the enclosing struct also declares.
 			port: (*k.Service[Name].spec.ports[0].name | k.Service[Name].spec.ports[0].port)...
 		}]
 	}

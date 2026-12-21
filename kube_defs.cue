@@ -189,15 +189,9 @@ let metaName = {
 			if strings.Contains($name, "/") {
 				let splitName = strings.Split($name, "/")
 				namespace: _ | *splitName[0]
-				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-				// if the value is a closed struct, or closes a nested struct at a path which
-				// the enclosing struct also declares.
-				name: (_ | *splitName[1])...
+				name:      (_ | *splitName[1])...
 			}
 			if !strings.Contains($name, "/") {
-				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-				// if the value is a closed struct, or closes a nested struct at a path which
-				// the enclosing struct also declares.
 				name: (_ | *$name)...
 			}
 		}
@@ -208,13 +202,7 @@ let metaName = {
 k: close({
 	for resource in resourceSchemas {
 		(resource.kind): {
-			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-			// if the value is a closed struct, or closes a nested struct at a path which
-			// the enclosing struct also declares.
 			[string]~(name,_): (resource & (metaName & {
-				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-				// if the value is a closed struct, or closes a nested struct at a path which
-				// the enclosing struct also declares.
 				$name: name...
 			}).out)...
 		}
@@ -223,13 +211,7 @@ k: close({
 	for prefix, resources in prefixSchemas
 	for resource in resources {
 		(prefix + resource.kind): {
-			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-			// if the value is a closed struct, or closes a nested struct at a path which
-			// the enclosing struct also declares.
 			[string]~(name,_): (resource & (metaName & {
-				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
-				// if the value is a closed struct, or closes a nested struct at a path which
-				// the enclosing struct also declares.
 				$name: name...
 			}).out)...
 		}
@@ -245,9 +227,7 @@ _list: {
 	items: [
 		for kind, resources in k
 		for resource in resources if resource.kind =~ _kindfilter && resource.metadata.name =~ _namefilter {
-			// TODO(cue-fix): under the old semantics the embedding below closed the
-			// enclosing struct when the comprehension fired; it no longer does.
-			resource...
+			resource
 		},
 	]
 }
