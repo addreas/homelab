@@ -1,7 +1,7 @@
 package v2alpha1
 
 #CiliumCIDRGroup: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -20,15 +20,13 @@ package v2alpha1
 	metadata?: {}
 	spec!: {
 		// ExternalCIDRs is a list of CIDRs selecting peers outside the clusters.
-		externalCIDRs!: [...string] & [...]
+		externalCIDRs!: [...] & [...string]
 	}
 
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "cilium.io/v2alpha1"
 	kind:       "CiliumCIDRGroup"

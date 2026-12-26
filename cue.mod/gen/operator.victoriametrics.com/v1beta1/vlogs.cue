@@ -6,7 +6,7 @@ import (
 )
 
 #VLogs: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -74,9 +74,7 @@ import (
 				316,
 			)
 		}]
-		lastAppliedSpec?: null | bool | number | string | [...] | {
-			...
-		}
+		lastAppliedSpec?: null | bool | number | string | [...] | {...}
 
 		// ObservedGeneration defines current generation picked by operator for the
 		// reconcile
@@ -92,9 +90,7 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "operator.victoriametrics.com/v1beta1"
 	kind:       "VLogs"

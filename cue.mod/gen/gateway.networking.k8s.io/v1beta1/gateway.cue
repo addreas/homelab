@@ -8,7 +8,7 @@ import (
 )
 
 #Gateway: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -54,12 +54,25 @@ import (
 		}, {
 			type?: matchN(0, ["IPAddress"])
 		}]) & {
+			// Routability specifies the requested reachability scope of this address.
+			// Valid values are empty, `Cluster`, or a prefixed implementation-specific value.
+			// The `k8s.io` domain and all its subdomains are reserved.
+			// When unset or empty, this field uses the implementation's default
+			// routability behavior.
+			//
+			// Support: Extended
+			routability?: strings.MaxRunes(
+				253,
+			)
+
 			// Type of the address.
 			type?: strings.MaxRunes(
 				253,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				1,
-			) & =~"^Hostname|IPAddress|NamedAddress|[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
+			) &
+			=~"^Hostname|IPAddress|NamedAddress|[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
 
 			// When a value is unspecified, an implementation SHOULD automatically
 			// assign an address matching the requested type if possible.
@@ -189,9 +202,11 @@ import (
 			) & {
 				[string]: strings.MaxRunes(
 					63,
-				) & strings.MinRunes(
+				) &
+				strings.MinRunes(
 					0,
-				) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}
 
 			// ParametersRef is a reference to a resource that contains the configuration
@@ -215,14 +230,17 @@ import (
 				// Group is the group of the referent.
 				group!: strings.MaxRunes(
 					253,
-				) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				) &
+				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// Kind is kind of the referent.
 				kind!: strings.MaxRunes(
 					63,
-				) & strings.MinRunes(
+				) &
+				strings.MinRunes(
 					1,
-				) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+				) &
+				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 				// Name is the name of the referent.
 				name!: strings.MaxRunes(
@@ -400,7 +418,7 @@ import (
 		// In a future release the MinItems=1 requirement MAY be dropped.
 		//
 		// Support: Core
-		listeners!: list.MaxItems(64) & [...{
+		listeners!: list.MaxItems(64) & list.MinItems(1) & [...{
 			// AllowedRoutes defines the types of routes that MAY be attached to a
 			// Listener and the trusted namespaces where those Route resources MAY be
 			// present.
@@ -441,14 +459,17 @@ import (
 					// Group is the group of the Route.
 					group?: strings.MaxRunes(
 						253,
-					) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					) &
+					=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Kind is the kind of the Route.
 					kind!: strings.MaxRunes(
 						63,
-					) & strings.MinRunes(
+					) &
+					strings.MinRunes(
 						1,
-					) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+					) &
+					=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 				}]
 
 				// Namespaces indicates namespaces from which Routes may be attached to this
@@ -495,6 +516,275 @@ import (
 						matchLabels?: [string]: string
 					}
 				}
+			}
+
+			// Filters groups the pre-routing filter lists that run on every
+			// request accepted on this Listener, before route matching is
+			// performed. Filters is only valid when Protocol is `HTTP` or
+			// `HTTPS`; this constraint is enforced by CEL validation on the
+			// enclosing Listener struct.
+			//
+			// Support: Extended
+			filters?: {
+				// Implementations MUST execute the filters in the exact order they
+				// appear here and MUST NOT reorder them. If an implementation can
+				// not implement the filters in the order they are specified, the
+				// implementation MUST set the "Accepted" Listener condition to "false"
+				// with the "InvalidListenerFilterOrder" reason.
+				//
+				// Requests only apply to connections with a visible HTTP stream
+				// and metadata (Protocol=HTTP, or Protocol=HTTPS with TLS
+				// terminated at the Gateway).
+				//
+				// Requests may mutate inputs that route matching consumes
+				// (path, request headers, method, computed metadata), with the
+				// explicit exception of the `Host` and `:authority` headers. If a
+				// ListenerFilter attempts to modify either header, implementations
+				// MUST NOT allow that modification to take effect. Implementations
+				// SHOULD satisfy this by ignoring the mutation and continuing to
+				// process the request with the original value; they MAY instead
+				// fail the request with a 5xx response. Implementations MUST
+				// evaluate route matching exactly once after the last
+				// ListenerFilter has run.
+				//
+				// Requests MUST NOT be interpreted as changing which Listener
+				// handles the request. Listener selection is decided from inputs
+				// the client committed to before any pre-routing filter runs: TLS
+				// SNI (for HTTPS) or the request's initial Host header (for HTTP).
+				// Because filters cannot modify Host or :authority, the input to
+				// cleartext-HTTP Listener selection cannot change; Listener
+				// selection therefore does not need to be re-evaluated after
+				// pre-routing filters run, and MUST NOT be.
+				requests?: list.MaxItems(16) & [...{
+					// LocalObjectReference identifies an API object within the namespace of the
+					// referrer.
+					// The API object must be valid in the cluster; the Group and Kind must
+					// be registered in the cluster for this reference to be valid.
+					//
+					// References to objects with invalid Group and Kind are not valid, and must
+					// be rejected by the implementation, with appropriate Conditions set
+					// on the containing object.
+					extensionRef?: {
+						// Group is the group of the referent. For example, "gateway.networking.k8s.io".
+						// When unspecified or empty string, core API group is inferred.
+						group!: strings.MaxRunes(
+							253,
+						) &
+						=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+
+						// Kind is kind of the referent. For example "HTTPRoute" or "Service".
+						kind!: strings.MaxRunes(
+							63,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+
+						// Name is the name of the referent.
+						name!: strings.MaxRunes(
+							253,
+						) & strings.MinRunes(
+							1,
+						)
+					}
+
+					// HTTPExternalAuthFilter defines a filter that modifies requests by sending
+					// request details to an external authorization server.
+					//
+					// Support: Extended
+					// Feature Name: HTTPRouteExternalAuth
+					externalAuth?: {
+						// BackendRef is a reference to a backend to send authorization
+						// requests to.
+						//
+						// The backend must speak the selected protocol (GRPC or HTTP) on the
+						// referenced port.
+						//
+						// If the backend service requires TLS, use BackendTLSPolicy to tell the
+						// implementation to supply the TLS details to be used to connect to that
+						// backend.
+						backendRef!: {
+							// Group is the group of the referent. For example, "gateway.networking.k8s.io".
+							// When unspecified or empty string, core API group is inferred.
+							group?: strings.MaxRunes(
+								253,
+							) &
+							=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+
+							// Kind is the Kubernetes resource kind of the referent. For example
+							// "Service".
+							//
+							// Defaults to "Service" when not specified.
+							//
+							// ExternalName services can refer to CNAME DNS records that may live
+							// outside of the cluster and as such are difficult to reason about in
+							// terms of conformance. They also may not be safe to forward to (see
+							// CVE-2021-25740 for more information). Implementations SHOULD NOT
+							// support ExternalName Services.
+							//
+							// Support: Core (Services with a type other than ExternalName)
+							//
+							// Support: Implementation-specific (Services with type ExternalName)
+							kind?: strings.MaxRunes(
+								63,
+							) &
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+
+							// Name is the name of the referent.
+							name!: strings.MaxRunes(
+								253,
+							) & strings.MinRunes(
+								1,
+							)
+
+							// Namespace is the namespace of the backend. When unspecified, the local
+							// namespace is inferred.
+							//
+							// Note that when a namespace different than the local namespace is specified,
+							// a ReferenceGrant object is required in the referent namespace to allow that
+							// namespace's owner to accept the reference. See the ReferenceGrant
+							// documentation for details.
+							//
+							// Support: Core
+							namespace?: strings.MaxRunes(
+								63,
+							) &
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+
+							// Port specifies the destination port number to use for this resource.
+							// Port is required when the referent is a Kubernetes Service. In this
+							// case, the port number is the service port number, not the target port.
+							// For other resources, destination port might be derived from the referent
+							// resource or this field.
+							port?: int32 & int & <=65535 & >=1
+						}
+
+						// ForwardBody controls if requests to the authorization server should include
+						// the body of the client request; and if so, how big that body is allowed
+						// to be.
+						//
+						// It is expected that implementations will buffer the request body up to
+						// `forwardBody.maxSize` bytes. Bodies over that size must be rejected with a
+						// 4xx series error (413 or 403 are common examples), and fail processing
+						// of the filter.
+						//
+						// If unset, or `forwardBody.maxSize` is set to `0`, then the body will not
+						// be forwarded.
+						//
+						// Feature Name: HTTPRouteExternalAuthForwardBody
+						forwardBody?: {
+							// MaxSize specifies how large in bytes the largest body that will be buffered
+							// and sent to the authorization server. If the body size is larger than
+							// `maxSize`, then the body sent to the authorization server must be
+							// truncated to `maxSize` bytes.
+							//
+							// Experimental note: This behavior needs to be checked against
+							// various dataplanes; it may need to be changed.
+							// See https://github.com/kubernetes-sigs/gateway-api/pull/4001#discussion_r2291405746
+							// for more.
+							//
+							// If 0, the body will not be sent to the authorization server.
+							maxSize?: int32 & int & >=0
+						}
+
+						// GRPCAuthConfig contains configuration for communication with ext_authz
+						// protocol-speaking backends.
+						//
+						// If unset, implementations must assume the default behavior for each
+						// included field is intended.
+						grpc?: {
+							// AllowedRequestHeaders specifies what headers from the client request
+							// will be sent to the authorization server.
+							//
+							// If this list is empty, then all headers must be sent.
+							//
+							// If the list has entries, only those entries must be sent.
+							allowedHeaders?: list.MaxItems(64) & [...string]
+						}
+
+						// HTTPAuthConfig contains configuration for communication with HTTP-speaking
+						// backends.
+						//
+						// If unset, implementations must assume the default behavior for each
+						// included field is intended.
+						http?: {
+							// AllowedRequestHeaders specifies what additional headers from the client request
+							// will be sent to the authorization server.
+							//
+							// The following headers must always be sent to the authorization server,
+							// regardless of this setting:
+							//
+							// * `Host`
+							// * `Method`
+							// * `Path`
+							// * `Content-Length`
+							// * `Authorization`
+							//
+							// If this list is empty, then only those headers must be sent.
+							//
+							// Note that `Content-Length` has a special behavior, in that the length
+							// sent must be correct for the actual request to the external authorization
+							// server - that is, it must reflect the actual number of bytes sent in the
+							// body of the request to the authorization server.
+							//
+							// So if the `forwardBody` stanza is unset, or `forwardBody.maxSize` is set
+							// to `0`, then `Content-Length` must be `0`. If `forwardBody.maxSize` is set
+							// to anything other than `0`, then the `Content-Length` of the authorization
+							// request must be set to the actual number of bytes forwarded.
+							allowedHeaders?: list.MaxItems(64) & [...string]
+
+							// AllowedResponseHeaders specifies what headers from the authorization response
+							// will be copied into the request to the backend.
+							//
+							// If this list is empty, then all headers from the authorization server
+							// except Authority or Host must be copied.
+							allowedResponseHeaders?: list.MaxItems(64) & [...string]
+
+							// Path sets the prefix that paths from the client request will have added
+							// when forwarded to the authorization server.
+							//
+							// When empty or unspecified, no prefix is added.
+							//
+							// Valid values are the same as the "value" regex for path values in the `match`
+							// stanza, and the validation regex will screen out invalid paths in the same way.
+							// Even with the validation, implementations MUST sanitize this input before using it
+							// directly.
+							path?: strings.MaxRunes(
+								1024,
+							) &
+							=~"^(?:[-A-Za-z0-9/._~!$&'()*+,;=:@]|[%][0-9a-fA-F]{2})+$"
+						}
+
+						// ExternalAuthProtocol describes which protocol to use when communicating with an
+						// ext_authz authorization server.
+						//
+						// When this is set to GRPC, each backend must use the Envoy ext_authz protocol
+						// on the port specified in `backendRefs`. Requests and responses are defined
+						// in the protobufs explained at:
+						// https://www.envoyproxy.io/docs/envoy/latest/api-v3/service/auth/v3/external_auth.proto
+						//
+						// When this is set to HTTP, each backend must respond with a `200` status
+						// code in on a successful authorization. Any other code is considered
+						// an authorization failure.
+						//
+						// Feature Names:
+						// GRPC Support - HTTPRouteExternalAuthGRPC
+						// HTTP Support - HTTPRouteExternalAuthHTTP
+						protocol!: "HTTP" | "GRPC"
+					}
+
+					// Type identifies which variant of the discriminated union below is
+					// populated. Uses the same union-discriminator pattern as
+					// HTTPRouteFilter and GRPCRouteFilter.
+					type!: "ExternalAuth" | "ExtensionRef"
+				}]
 			}
 
 			// Hostname specifies the virtual hostname to match for protocol types that
@@ -546,9 +836,11 @@ import (
 			// Support: Core
 			hostname?: strings.MaxRunes(
 				253,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				1,
-			) & =~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+			) &
+			=~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Name is the name of the Listener. This name MUST be unique within a
 			// Gateway.
@@ -556,9 +848,11 @@ import (
 			// Support: Core
 			name!: strings.MaxRunes(
 				253,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				1,
-			) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+			) &
+			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Port is the network port. Multiple listeners may use the
 			// same port, subject to the Listener compatibility rules.
@@ -571,9 +865,11 @@ import (
 			// Support: Core
 			protocol!: strings.MaxRunes(
 				255,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				1,
-			) & =~"^[a-zA-Z0-9]([-a-zA-Z0-9]*[a-zA-Z0-9])?$|[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9]+$"
+			) &
+			=~"^[a-zA-Z0-9]([-a-zA-Z0-9]*[a-zA-Z0-9])?$|[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9]+$"
 
 			// TLS is the TLS configuration for the Listener. This field is required if
 			// the Protocol field is "HTTPS" or "TLS". It is invalid to set this field
@@ -616,14 +912,17 @@ import (
 					// When unspecified or empty string, core API group is inferred.
 					group?: strings.MaxRunes(
 						253,
-					) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					) &
+					=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Kind is kind of the referent. For example "Secret".
 					kind?: strings.MaxRunes(
 						63,
-					) & strings.MinRunes(
+					) &
+					strings.MinRunes(
 						1,
-					) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+					) &
+					=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 					// Name is the name of the referent.
 					name!: strings.MaxRunes(
@@ -643,9 +942,11 @@ import (
 					// Support: Core
 					namespace?: strings.MaxRunes(
 						63,
-					) & strings.MinRunes(
+					) &
+					strings.MinRunes(
 						1,
-					) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+					) &
+					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 				}]
 
 				// Mode defines the TLS behavior for the TLS session initiated by the client.
@@ -683,7 +984,7 @@ import (
 					)
 				}
 			}
-		}] & [_, ...]
+		}]
 
 		// TLS specifies frontend and backend tls configuration for entire gateway.
 		//
@@ -727,14 +1028,17 @@ import (
 					// When unspecified or empty string, core API group is inferred.
 					group?: strings.MaxRunes(
 						253,
-					) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					) &
+					=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Kind is kind of the referent. For example "Secret".
 					kind?: strings.MaxRunes(
 						63,
-					) & strings.MinRunes(
+					) &
+					strings.MinRunes(
 						1,
-					) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+					) &
+					=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 					// Name is the name of the referent.
 					name!: strings.MaxRunes(
@@ -754,9 +1058,11 @@ import (
 					// Support: Core
 					namespace?: strings.MaxRunes(
 						63,
-					) & strings.MinRunes(
+					) &
+					strings.MinRunes(
 						1,
-					) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+					) &
+					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 				}
 			}
 
@@ -801,6 +1107,12 @@ import (
 						// reference, the `ResolvedRefs` on all matching HTTPS listeners condition
 						// MUST be set with the Reason `RefNotPermitted`.
 						//
+						//
+						// For cluster-scoped resources (such as ClusterTrustBundle), the
+						// `namespace` field MUST be unset. The implementation resolves the scope
+						// based on the kind.
+						//
+						//
 						// Implementations MAY choose to perform further validation of the
 						// certificate content (e.g., checking expiry or enforcing specific formats).
 						// In such cases, an implementation-specific Reason and Message MUST be set.
@@ -818,21 +1130,29 @@ import (
 						// Support: Core - A single reference to a Kubernetes ConfigMap, with the
 						// CA certificate in a key named `ca.crt`.
 						//
+						//
+						// Support: Extended - References to ClusterTrustBundle
+						// (certificates.k8s.io), with `namespace` unset.
+						//
+						//
 						// Support: Implementation-specific - More than one reference, other kinds
 						// of resources, or a single reference that includes multiple certificates.
-						caCertificateRefs!: list.MaxItems(16) & [...{
+						caCertificateRefs!: list.MaxItems(16) & list.MinItems(1) & [...{
 							// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 							// When set to the empty string, core API group is inferred.
 							group!: strings.MaxRunes(
 								253,
-							) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							) &
+							=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Kind is kind of the referent. For example "ConfigMap" or "Service".
 							kind!: strings.MaxRunes(
 								63,
-							) & strings.MinRunes(
+							) &
+							strings.MinRunes(
 								1,
-							) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+							) &
+							=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 							// Name is the name of the referent.
 							name!: strings.MaxRunes(
@@ -852,10 +1172,12 @@ import (
 							// Support: Core
 							namespace?: strings.MaxRunes(
 								63,
-							) & strings.MinRunes(
+							) &
+							strings.MinRunes(
 								1,
-							) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
-						}] & [_, ...]
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+						}]
 
 						// FrontendValidationMode defines the mode for validating the client certificate.
 						// There are two possible modes:
@@ -929,6 +1251,12 @@ import (
 							// reference, the `ResolvedRefs` on all matching HTTPS listeners condition
 							// MUST be set with the Reason `RefNotPermitted`.
 							//
+							//
+							// For cluster-scoped resources (such as ClusterTrustBundle), the
+							// `namespace` field MUST be unset. The implementation resolves the scope
+							// based on the kind.
+							//
+							//
 							// Implementations MAY choose to perform further validation of the
 							// certificate content (e.g., checking expiry or enforcing specific formats).
 							// In such cases, an implementation-specific Reason and Message MUST be set.
@@ -946,21 +1274,29 @@ import (
 							// Support: Core - A single reference to a Kubernetes ConfigMap, with the
 							// CA certificate in a key named `ca.crt`.
 							//
+							//
+							// Support: Extended - References to ClusterTrustBundle
+							// (certificates.k8s.io), with `namespace` unset.
+							//
+							//
 							// Support: Implementation-specific - More than one reference, other kinds
 							// of resources, or a single reference that includes multiple certificates.
-							caCertificateRefs!: list.MaxItems(16) & [...{
+							caCertificateRefs!: list.MaxItems(16) & list.MinItems(1) & [...{
 								// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 								// When set to the empty string, core API group is inferred.
 								group!: strings.MaxRunes(
 									253,
-								) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								) &
+								=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// Kind is kind of the referent. For example "ConfigMap" or "Service".
 								kind!: strings.MaxRunes(
 									63,
-								) & strings.MinRunes(
+								) &
+								strings.MinRunes(
 									1,
-								) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+								) &
+								=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 								// Name is the name of the referent.
 								name!: strings.MaxRunes(
@@ -980,10 +1316,12 @@ import (
 								// Support: Core
 								namespace?: strings.MaxRunes(
 									63,
-								) & strings.MinRunes(
+								) &
+								strings.MinRunes(
 									1,
-								) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
-							}] & [_, ...]
+								) &
+								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							}]
 
 							// FrontendValidationMode defines the mode for validating the client certificate.
 							// There are two possible modes:
@@ -1026,12 +1364,21 @@ import (
 		}, {
 			type?: matchN(0, ["IPAddress"])
 		}]) & {
+			// Routability reports the reachability scope of this address. When empty or
+			// unset, this field uses the implementation's default routability behavior.
+			// The `k8s.io` domain and all its subdomains are reserved for well-known values.
+			routability?: strings.MaxRunes(
+				253,
+			)
+
 			// Type of the address.
 			type?: strings.MaxRunes(
 				253,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				1,
-			) & =~"^Hostname|IPAddress|NamedAddress|[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
+			) &
+			=~"^Hostname|IPAddress|NamedAddress|[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
 
 			// Value of the address. The validity of the values will depend
 			// on the type and support by the controller.
@@ -1068,6 +1415,7 @@ import (
 		// * "Accepted"
 		// * "Programmed"
 		// * "Ready"
+		// * "AddressesAssigned"
 		conditions?: list.MaxItems(8) & [...{
 			// lastTransitionTime is the last time the condition transitioned from one status to another.
 			// This should be when the underlying condition changed. If that is not known,
@@ -1094,9 +1442,11 @@ import (
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
 				1024,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				1,
-			) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+			) &
+			=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
@@ -1104,7 +1454,8 @@ import (
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
 				316,
-			) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+			) &
+			=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 
 		// Listeners provide status for each unique listener port defined in the Spec.
@@ -1158,9 +1509,11 @@ import (
 				// This field may not be empty.
 				reason!: strings.MaxRunes(
 					1024,
-				) & strings.MinRunes(
+				) &
+				strings.MinRunes(
 					1,
-				) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+				) &
+				=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 				// status of the condition, one of True, False, Unknown.
 				status!: "True" | "False" | "Unknown"
@@ -1168,15 +1521,18 @@ import (
 				// type of condition in CamelCase or in foo.example.com/CamelCase.
 				type!: strings.MaxRunes(
 					316,
-				) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+				) &
+				=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 			}]
 
 			// Name is the name of the Listener that this status corresponds to.
 			name!: strings.MaxRunes(
 				253,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				1,
-			) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+			) &
+			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// SupportedKinds is the list indicating the Kinds supported by this
 			// listener. This MUST represent the kinds supported by an implementation for
@@ -1191,14 +1547,17 @@ import (
 				// Group is the group of the Route.
 				group?: strings.MaxRunes(
 					253,
-				) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				) &
+				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// Kind is the kind of the Route.
 				kind!: strings.MaxRunes(
 					63,
-				) & strings.MinRunes(
+				) &
+				strings.MinRunes(
 					1,
-				) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+				) &
+				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 			}]
 		}]
 	}
@@ -1206,9 +1565,7 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "gateway.networking.k8s.io/v1beta1"
 	kind:       "Gateway"

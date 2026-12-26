@@ -1,7 +1,7 @@
 package v1beta2
 
 #RecurringJob: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -64,7 +64,14 @@ package v1beta2
 		// Can be "snapshot", "snapshot-force-create", "snapshot-cleanup",
 		// "snapshot-delete", "backup", "backup-force-create", "filesystem-trim" or
 		// "system-backup".
-		task?: "snapshot" | "snapshot-force-create" | "snapshot-cleanup" | "snapshot-delete" | "backup" | "backup-force-create" | "filesystem-trim" | "system-backup"
+		task?: "snapshot" |
+			"snapshot-force-create" |
+			"snapshot-cleanup" |
+			"snapshot-delete" |
+			"backup" |
+			"backup-force-create" |
+			"filesystem-trim" |
+			"system-backup"
 	}
 
 	// RecurringJobStatus defines the observed state of the Longhorn recurring job
@@ -79,9 +86,7 @@ package v1beta2
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "RecurringJob"

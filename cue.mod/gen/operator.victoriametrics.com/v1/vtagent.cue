@@ -2,11 +2,12 @@ package v1
 
 import (
 	"time"
+	"list"
 	"strings"
 )
 
 #VTAgent: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -27,9 +28,7 @@ import (
 	// VTAgentSpec defines the desired state of VTAgent
 	spec?: {
 		// Affinity If specified, the pod's scheduling constraints.
-		affinity?: {
-			...
-		}
+		affinity?: {...}
 
 		// ClaimTemplates allows adding additional VolumeClaimTemplates for VTAgent
 		claimTemplates?: [...{
@@ -51,9 +50,7 @@ import (
 			// Standard object's metadata.
 			// More info:
 			// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-			metadata?: {
-				...
-			}
+			metadata?: {...}
 
 			// spec defines the desired characteristics of a volume requested by a pod author.
 			// More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims
@@ -135,13 +132,17 @@ import (
 				resources?: {
 					// Limits describes the maximum amount of compute resources allowed.
 					// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-					limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					limits?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// Requests describes the minimum amount of compute resources required.
 					// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 					// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 					// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-					requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					requests?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 				}
 
 				// selector is a label query over volumes to consider for binding.
@@ -262,10 +263,14 @@ import (
 				// only is responsible for resizing capacity of the volume, should ignore PVC
 				// updates that change other valid
 				// resources associated with PVC.
-				allocatedResources?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				allocatedResources?: [string]: matchN(>=1, [int, string]) &
+				(int |
+					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 				// capacity represents the actual resources of the underlying volume.
-				capacity?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				capacity?: [string]: matchN(>=1, [int, string]) &
+				(int |
+					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 				// conditions is the current Condition of persistent volume claim. If underlying
 				// persistent volume is being
@@ -308,7 +313,7 @@ import (
 					// conditions is the set of adverse conditions reported by
 					// the CSI controller plugin. An empty list means no adverse condition.
 					// At most 16 conditions may be reported.
-					healthConditions?: [...{
+					healthConditions?: list.MaxItems(16) & [...{
 						// message is a human-readable description.
 						// Maximum permitted length of a message is 1024 bytes.
 						message?: string
@@ -316,14 +321,18 @@ import (
 						// reason is a brief CamelCase machine-parseable reason.
 						// Together with status it forms the unique identity of a condition entry.
 						// Maximum permitted length of a reason is 256 bytes.
-						reason!: string
+						reason!: strings.MinRunes(
+							1,
+						)
 
 						// status is the machine-parseable health category.
 						// Possible values:
 						// - "Inaccessible": the volume cannot be accessed.
 						// - "DataLoss": data loss has been detected on the volume.
 						// - "Degraded": the volume is functioning with reduced capability.
-						status!: "DataLoss" | "Degraded" | "Inaccessible"
+						status!: ("DataLoss" | "Degraded" | "Inaccessible") & strings.MinRunes(
+							1,
+						)
 					}]
 
 					// lastTransitionTime is when the current set of conditions first appeared.
@@ -391,9 +400,7 @@ import (
 		// Specifies the DNS parameters of a pod.
 		// Parameters specified here will be merged to the generated DNS
 		// configuration based on DNSPolicy.
-		dnsConfig?: {
-			...
-		}
+		dnsConfig?: {...}
 
 		// DNSPolicy sets DNS policy for the pod
 		dnsPolicy?: string
@@ -581,9 +588,7 @@ import (
 		}]
 
 		// LivenessProbe that will be added to CR pod
-		livenessProbe?: {
-			...
-		}
+		livenessProbe?: {...}
 
 		// LogFormat for VTAgent to be configured with.
 		logFormat?: "default" | "json"
@@ -914,13 +919,14 @@ import (
 		}]
 
 		// ReadinessProbe that will be added to CR pod
-		readinessProbe?: {
-			...
-		}
+		readinessProbe?: {...}
 
-		// RemoteWrite list of VictoriaTraces endpoints to replicate ingested trace spans to.
-		// The url must point to the `/insert/native` API of a VictoriaTraces instance, e.g.
-		// http://vtsingle-example:10428/insert/native
+		// RemoteWrite list of endpoints to replicate ingested trace spans to.
+		// Since v0.13.0, vtagent sends data in OTLP/HTTP protobuf format,
+		// so the url must point to an OTLP/HTTP traces endpoint, e.g.
+		// http://vtsingle-example:10428/insert/opentelemetry/v1/traces
+		// Older vtagent versions require a VictoriaTraces endpoint matching the
+		// selected format, such as `/insert/native` for `native`.
 		// See https://docs.victoriametrics.com/victoriatraces/vtagent/
 		remoteWrite!: [...{
 			// BasicAuth allow an endpoint to authenticate over basic authentication.
@@ -984,6 +990,9 @@ import (
 			}
 
 			// Format defines the wire format used to send data to the given url.
+			// This field is deprecated, as vtagent v0.13.0 removed the `-remoteWrite.format` flag
+			// and always sends data in OTLP/HTTP protobuf format.
+			// The operator ignores this field for vtagent v0.13.0 and newer.
 			format?: "native" | "jsonline"
 
 			// Headers allow configuring custom http headers
@@ -994,9 +1003,7 @@ import (
 
 			// MaxDiskUsage defines the maximum file-based buffer size in bytes for the given remoteWrite
 			// It overrides global configuration defined at remoteWriteSettings.maxDiskUsagePerURL
-			maxDiskUsage?: null | bool | number | string | [...] | {
-				...
-			}
+			maxDiskUsage?: null | bool | number | string | [...] | {...}
 
 			// OAuth2 defines auth configuration
 			oauth2?: {
@@ -1126,7 +1133,10 @@ import (
 				serverName?: string
 			}
 
-			// URL of the VictoriaTraces `/insert/native` endpoint to send trace spans to.
+			// URL of the OTLP/HTTP traces endpoint to send trace spans to,
+			// e.g. http://vtsingle-example:10428/insert/opentelemetry/v1/traces
+			// vtagent versions older than v0.13.0 require a VictoriaTraces endpoint
+			// matching the selected Format, such as `/insert/native` for `native`.
 			url!: string
 		}]
 
@@ -1136,14 +1146,10 @@ import (
 			flushInterval?: =~"[0-9]+(ms|s|m|h)"
 
 			// The maximum size of unpacked request to send to remote storage
-			maxBlockSize?: null | bool | number | string | [...] | {
-				...
-			}
+			maxBlockSize?: null | bool | number | string | [...] | {...}
 
 			// The maximum file-based buffer size in bytes at -remoteWrite.tmpDataPath
-			maxDiskUsagePerURL?: null | bool | number | string | [...] | {
-				...
-			}
+			maxDiskUsagePerURL?: null | bool | number | string | [...] | {...}
 
 			// The number of concurrent queues
 			queues?: int32 & int
@@ -1185,13 +1191,17 @@ import (
 
 			// Limits describes the maximum amount of compute resources allowed.
 			// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-			limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			limits?: [string]: matchN(>=1, [int, string]) &
+			(int |
+				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 			// Requests describes the minimum amount of compute resources required.
 			// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 			// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 			// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-			requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			requests?: [string]: matchN(>=1, [int, string]) &
+			(int |
+				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 		}
 
 		// The number of old ReplicaSets to retain to allow rollback in deployment or
@@ -1218,9 +1228,7 @@ import (
 
 		// SecurityContext holds pod-level security attributes and common container settings.
 		// This defaults to the default PodSecurityContext.
-		securityContext?: {
-			...
-		}
+		securityContext?: {...}
 
 		// ServiceAccountName is the name of the ServiceAccount to use to run the pods
 		serviceAccountName?: string
@@ -1330,21 +1338,20 @@ import (
 				// Secret to mount to read bearer token for scraping targets. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearerTokenSecret?:
-					null | {
-						// The key of the secret to select from. Must be a valid secret key.
-						key!: string
+				bearerTokenSecret?: null | {
+					// The key of the secret to select from. Must be a valid secret key.
+					key!: string
 
-						// Name of the referent.
-						// This field is effectively required, but due to backwards compatibility is
-						// allowed to be empty. Instances of this type with an empty value here are
-						// almost certainly wrong.
-						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-						name?: string
+					// Name of the referent.
+					// This field is effectively required, but due to backwards compatibility is
+					// allowed to be empty. Instances of this type with an empty value here are
+					// almost certainly wrong.
+					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+					name?: string
 
-						// Specify whether the Secret or its key must be defined
-						optional?: bool
-					}
+					// Specify whether the Secret or its key must be defined
+					optional?: bool
+				}
 
 				// FollowRedirects controls redirects for scraping.
 				follow_redirects?: bool
@@ -1368,9 +1375,7 @@ import (
 					action?: string
 
 					// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-					if?: null | bool | number | string | [...] | {
-						...
-					}
+					if?: null | bool | number | string | [...] | {...}
 
 					// Labels is used together with Match for `action: graphite`
 					labels?: [string]: string
@@ -1384,9 +1389,7 @@ import (
 					// Regular expression against which the extracted value is matched. Default is '(.*)'
 					// victoriaMetrics supports multiline regex joined with |
 					// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-					regex?: null | bool | number | string | [...] | {
-						...
-					}
+					regex?: null | bool | number | string | [...] | {...}
 
 					// Replacement value against which a regex replace is performed if the
 					// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -1486,9 +1489,7 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {
-						...
-					}
+					tls_config?: null | bool | number | string | [...] | {...}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
@@ -1514,9 +1515,7 @@ import (
 					action?: string
 
 					// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-					if?: null | bool | number | string | [...] | {
-						...
-					}
+					if?: null | bool | number | string | [...] | {...}
 
 					// Labels is used together with Match for `action: graphite`
 					labels?: [string]: string
@@ -1530,9 +1529,7 @@ import (
 					// Regular expression against which the extracted value is matched. Default is '(.*)'
 					// victoriaMetrics supports multiline regex joined with |
 					// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-					regex?: null | bool | number | string | [...] | {
-						...
-					}
+					regex?: null | bool | number | string | [...] | {...}
 
 					// Replacement value against which a regex replace is performed if the
 					// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -1782,21 +1779,20 @@ import (
 						// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 						// needs to be in the same namespace as the scrape object and accessible by
 						// the victoria-metrics operator.
-						bearer_token?:
-							null | {
-								// The key of the secret to select from. Must be a valid secret key.
-								key!: string
+						bearer_token?: null | {
+							// The key of the secret to select from. Must be a valid secret key.
+							key!: string
 
-								// Name of the referent.
-								// This field is effectively required, but due to backwards compatibility is
-								// allowed to be empty. Instances of this type with an empty value here are
-								// almost certainly wrong.
-								// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-								name?: string
+							// Name of the referent.
+							// This field is effectively required, but due to backwards compatibility is
+							// allowed to be empty. Instances of this type with an empty value here are
+							// almost certainly wrong.
+							// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+							name?: string
 
-								// Specify whether the Secret or its key must be defined
-								optional?: bool
-							}
+							// Specify whether the Secret or its key must be defined
+							optional?: bool
+						}
 
 						// BearerTokenFile defines file to read bearer token from for proxy auth.
 						bearer_token_file?: string
@@ -1870,9 +1866,7 @@ import (
 
 							// TLSConfig for token_url connection
 							// Is only supported by Scrape objects family
-							tls_config?: null | bool | number | string | [...] | {
-								...
-							}
+							tls_config?: null | bool | number | string | [...] | {...}
 
 							// The URL to fetch the token from
 							token_url!: strings.MinRunes(
@@ -1881,9 +1875,7 @@ import (
 						}
 
 						// TLSConfig configuration to use when scraping the endpoint
-						tls_config?: null | bool | number | string | [...] | {
-							...
-						}
+						tls_config?: null | bool | number | string | [...] | {...}
 					}
 					scrape_align_interval?: string
 					scrape_offset?:         string
@@ -1972,9 +1964,7 @@ import (
 
 			// ServiceSpec describes the attributes that a user creates on a service.
 			// More info: https://kubernetes.io/docs/concepts/services-networking/service/
-			spec!: {
-				...
-			}
+			spec!: {...}
 
 			// UseAsDefault applies changes from given service definition to the main object Service
 			// Changing from headless service to clusterIP or loadbalancer may break
@@ -1983,9 +1973,7 @@ import (
 		}
 
 		// StartupProbe that will be added to CR pod
-		startupProbe?: {
-			...
-		}
+		startupProbe?: {...}
 
 		// Storage configures storage for StatefulSet
 		storage?: {
@@ -2015,7 +2003,9 @@ import (
 				// the SizeLimit specified here and the sum of memory limits of all containers in a pod.
 				// The default is nil which means that the limit is undefined.
 				// More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir
-				sizeLimit?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				sizeLimit?: matchN(>=1, [int, string]) &
+				(int |
+					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 			}
 
 			// A PVC spec to be used by the StatefulSets/Deployments.
@@ -2138,13 +2128,17 @@ import (
 					resources?: {
 						// Limits describes the maximum amount of compute resources allowed.
 						// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-						limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						limits?: [string]: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// Requests describes the minimum amount of compute resources required.
 						// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 						// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 						// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-						requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						requests?: [string]: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 					}
 
 					// selector is a label query over volumes to consider for binding.
@@ -2265,10 +2259,14 @@ import (
 					// only is responsible for resizing capacity of the volume, should ignore PVC
 					// updates that change other valid
 					// resources associated with PVC.
-					allocatedResources?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					allocatedResources?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// capacity represents the actual resources of the underlying volume.
-					capacity?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					capacity?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// conditions is the current Condition of persistent volume claim. If underlying
 					// persistent volume is being
@@ -2311,7 +2309,7 @@ import (
 						// conditions is the set of adverse conditions reported by
 						// the CSI controller plugin. An empty list means no adverse condition.
 						// At most 16 conditions may be reported.
-						healthConditions?: [...{
+						healthConditions?: list.MaxItems(16) & [...{
 							// message is a human-readable description.
 							// Maximum permitted length of a message is 1024 bytes.
 							message?: string
@@ -2319,14 +2317,18 @@ import (
 							// reason is a brief CamelCase machine-parseable reason.
 							// Together with status it forms the unique identity of a condition entry.
 							// Maximum permitted length of a reason is 256 bytes.
-							reason!: string
+							reason!: strings.MinRunes(
+								1,
+							)
 
 							// status is the machine-parseable health category.
 							// Possible values:
 							// - "Inaccessible": the volume cannot be accessed.
 							// - "DataLoss": data loss has been detected on the volume.
 							// - "Degraded": the volume is functioning with reduced capability.
-							status!: "DataLoss" | "Degraded" | "Inaccessible"
+							status!: ("DataLoss" | "Degraded" | "Inaccessible") & strings.MinRunes(
+								1,
+							)
 						}]
 
 						// lastTransitionTime is when the current set of conditions first appeared.
@@ -2509,7 +2511,7 @@ import (
 
 					// Specifies the type of recommendations that will be computed
 					// (and possibly applied) by VPA.
-					// If not specified, the default of [ResourceCPU, ResourceMemory] will be used.
+					// If not specified, the default of [cpu, memory] will be used.
 					controlledResources?: [...string]
 
 					// Specifies which resource values should be controlled.
@@ -2518,7 +2520,9 @@ import (
 
 					// Specifies the maximum amount of resources that will be recommended
 					// for the container. The default is no maximum.
-					maxAllowed?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					maxAllowed?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// memoryAggregationIntervalCount is the number of consecutive
 					// memoryAggregationIntervals which make up the memory aggregation window.
@@ -2535,16 +2539,22 @@ import (
 
 					// Specifies the minimal amount of resources that will be recommended
 					// for the container. The default is no minimum.
-					minAllowed?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					minAllowed?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// Whether autoscaler is enabled for the container. The default is "Auto".
 					mode?: "Auto" | "Off"
 
 					// oomBumpUpRatio is the ratio to increase memory when OOM is detected.
-					oomBumpUpRatio?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					oomBumpUpRatio?: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// oomMinBumpUp is the minimum increase in memory when OOM is detected.
-					oomMinBumpUp?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					oomMinBumpUp?: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// startupBoost specifies the startup boost policy for the container.
 					// This overrides any pod-level startup boost policy.
@@ -2565,7 +2575,9 @@ import (
 							// quantity specifies the absolute resource quantity to be used as the
 							// resource request and limit during the boost phase.
 							// This field is required when Type is "Quantity".
-							quantity?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+							quantity?: matchN(>=1, [int, string]) &
+							(int |
+								=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 							// type specifies the kind of boost to apply.
 							// Supported values are: "Factor", "Quantity".
@@ -2653,9 +2665,7 @@ import (
 				316,
 			)
 		}]
-		lastAppliedSpec?: null | bool | number | string | [...] | {
-			...
-		}
+		lastAppliedSpec?: null | bool | number | string | [...] | {...}
 
 		// ObservedGeneration defines current generation picked by operator for the
 		// reconcile
@@ -2677,9 +2687,7 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "operator.victoriametrics.com/v1"
 	kind:       "VTAgent"

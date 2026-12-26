@@ -1,7 +1,7 @@
 package v1beta2
 
 #Engine: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -57,99 +57,88 @@ package v1beta2
 
 	// EngineStatus defines the observed state of the Longhorn engine
 	status?: {
-		backupStatus?:
-			null | {
-				[string]: {
-					backupURL?:      string
-					error?:          string
-					progress?:       int
-					replicaAddress?: string
-					snapshotName?:   string
-					state?:          string
-				}
+		backupStatus?: null | {
+			[string]: {
+				backupURL?:      string
+				error?:          string
+				progress?:       int
+				replicaAddress?: string
+				snapshotName?:   string
+				state?:          string
 			}
-		cloneStatus?:
-			null | {
-				[string]: {
-					error?:              string
-					fromReplicaAddress?: string
-					isCloning?:          bool
-					progress?:           int
-					snapshotName?:       string
-					state?:              string
-				}
+		}
+		cloneStatus?: null | {
+			[string]: {
+				error?:              string
+				fromReplicaAddress?: string
+				isCloning?:          bool
+				progress?:           int
+				snapshotName?:       string
+				state?:              string
 			}
-		conditions?:
-			null | [...{
-				// Last time we probed the condition.
-				lastProbeTime?: string
+		}
+		conditions?: null | [...{
+			// Last time we probed the condition.
+			lastProbeTime?: string
 
-				// Last time the condition transitioned from one status to another.
-				lastTransitionTime?: string
+			// Last time the condition transitioned from one status to another.
+			lastTransitionTime?: string
 
-				// Human-readable message indicating details about last transition.
-				message?: string
+			// Human-readable message indicating details about last transition.
+			message?: string
 
-				// Unique, one-word, CamelCase reason for the condition's last transition.
-				reason?: string
+			// Unique, one-word, CamelCase reason for the condition's last transition.
+			reason?: string
 
-				// Status is the status of the condition.
-				// Can be True, False, Unknown.
-				status?: string
+			// Status is the status of the condition.
+			// Can be True, False, Unknown.
+			status?: string
 
-				// Type is the type of the condition.
-				type?: string
-			}]
-		currentImage?: string
-		currentReplicaAddressMap?:
-			null | {
-				[string]: string
+			// Type is the type of the condition.
+			type?: string
+		}]
+		currentImage?:             string
+		currentReplicaAddressMap?: null | {[string]: string}
+		currentSize?:              string
+		currentState?:             string
+		endpoint?:                 string
+		instanceManagerName?:      string
+		ip?:                       string
+		isExpanding?:              bool
+		lastExpansionError?:       string
+		lastExpansionFailedAt?:    string
+		lastRestoredBackup?:       string
+		logFetched?:               bool
+		ownerID?:                  string
+		port?:                     int
+		purgeStatus?: null | {
+			[string]: {
+				error?:     string
+				isPurging?: bool
+				progress?:  int
+				state?:     string
 			}
-		currentSize?:           string
-		currentState?:          string
-		endpoint?:              string
-		instanceManagerName?:   string
-		ip?:                    string
-		isExpanding?:           bool
-		lastExpansionError?:    string
-		lastExpansionFailedAt?: string
-		lastRestoredBackup?:    string
-		logFetched?:            bool
-		ownerID?:               string
-		port?:                  int
-		purgeStatus?:
-			null | {
-				[string]: {
-					error?:     string
-					isPurging?: bool
-					progress?:  int
-					state?:     string
-				}
-			}
+		}
 
 		// RebuildConcurrentSyncLimit controls the maximum number of file
 		// synchronization operations that can run
 		// concurrently during a single replica rebuild.
 		// It is determined by the global setting or the volume spec field with the same name.
 		rebuildConcurrentSyncLimit?: int & >=0
-		rebuildStatus?:
-			null | {
-				[string]: {
-					appliedRebuildingMBps?: int64 & int
-					error?:                 string
+		rebuildStatus?: null | {
+			[string]: {
+				appliedRebuildingMBps?: int64 & int
+				error?:                 string
 
-					// Deprecated. We are now using FromReplicaAddressList to list all source replicas.
-					fromReplicaAddress?:     string
-					fromReplicaAddressList?: [...string]
-					isRebuilding?:           bool
-					progress?:               int
-					state?:                  string
-				}
+				// Deprecated. We are now using FromReplicaAddressList to list all source replicas.
+				fromReplicaAddress?:     string
+				fromReplicaAddressList?: [...string]
+				isRebuilding?:           bool
+				progress?:               int
+				state?:                  string
 			}
-		replicaModeMap?:
-			null | {
-				[string]: string
-			}
+		}
+		replicaModeMap?: null | {[string]: string}
 
 		// ReplicaTransitionTimeMap records the time a replica in ReplicaModeMap
 		// transitions from one mode to another (or
@@ -158,41 +147,33 @@ package v1beta2
 		// (e.g. the volume controller uses it to determine the correct value for
 		// replica.Spec.lastHealthyAt).
 		replicaTransitionTimeMap?: [string]: string
-		restoreStatus?:
-			null | {
-				[string]: {
-					backupURL?:              string
-					currentRestoringBackup?: string
-					error?:                  string
-					filename?:               string
-					isRestoring?:            bool
-					lastRestored?:           string
-					progress?:               int
-					state?:                  string
-				}
+		restoreStatus?: null | {
+			[string]: {
+				backupURL?:              string
+				currentRestoringBackup?: string
+				error?:                  string
+				filename?:               string
+				isRestoring?:            bool
+				lastRestored?:           string
+				progress?:               int
+				state?:                  string
 			}
+		}
 		salvageExecuted?:  bool
 		snapshotMaxCount?: int
 		snapshotMaxSize?:  string
-		snapshots?:
-			null | {
-				[string]: {
-					children?:
-						null | {
-							[string]: bool
-						}
-					created?: string
-					labels?:
-						null | {
-							[string]: string
-						}
-					name?:        string
-					parent?:      string
-					removed?:     bool
-					size?:        string
-					usercreated?: bool
-				}
+		snapshots?: null | {
+			[string]: {
+				children?:    null | {[string]: bool}
+				created?:     string
+				labels?:      null | {[string]: string}
+				name?:        string
+				parent?:      string
+				removed?:     bool
+				size?:        string
+				usercreated?: bool
 			}
+		}
 		snapshotsError?:                   string
 		started?:                          bool
 		starting?:                         bool
@@ -205,9 +186,7 @@ package v1beta2
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "Engine"

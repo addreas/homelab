@@ -7,7 +7,7 @@ import (
 )
 
 #TLSRoute: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -34,11 +34,32 @@ import (
 		// 1. IPs are not allowed in SNI hostnames per RFC 6066.
 		// 2. A hostname may be prefixed with a wildcard label (`*.`). The wildcard
 		// label must appear by itself as the first label.
-		hostnames!: list.MaxItems(1024) & [...strings.MaxRunes(
+		//
+		//
+		// In the event that multiple TLSRoutes specify intersecting hostnames (e.g.
+		// overlapping wildcard matching and exact matching hostnames), precedence must
+		// be given to rules from the TLSRoute with the largest number of:
+		//
+		// * Characters in a matching non-wildcard hostname.
+		// * Characters in a matching hostname.
+		//
+		// When multiple TLSRoutes attach to the same Listener and yield identical
+		// Listener/Route intersected hostnames, implementations SHOULD evaluate
+		// precedence using the original hostnames configured on the Route, not the
+		// calculated Listener/Route hostname intersection.
+		//
+		// Resolving Route precedence using original Route hostname specificity is an
+		// Extended feature. Implementations that support this behavior SHOULD claim
+		// support for the `GatewayRouteHostnameIntersectionPrecedence` feature.
+		// Implementations that do not support this feature MAY evaluate precedence
+		// using the calculated Listener/Route hostname intersection.
+		hostnames!: list.MaxItems(1024) & list.MinItems(1) & [...strings.MaxRunes(
 			253,
-		) & strings.MinRunes(
+		) &
+		strings.MinRunes(
 			1,
-		) & =~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"] & [_, ...]
+		) &
+		=~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"]
 
 		// ParentRefs references the resources (usually Gateways) that a Route wants
 		// to be attached to. Note that the referenced parent resource needs to
@@ -110,7 +131,8 @@ import (
 			// Support: Core
 			group?: strings.MaxRunes(
 				253,
-			) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+			) &
+			=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Kind is kind of the referent.
 			//
@@ -122,9 +144,11 @@ import (
 			// Support for other resources is Implementation-Specific.
 			kind?: strings.MaxRunes(
 				63,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				1,
-			) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+			) &
+			=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 			// Name is the name of the referent.
 			//
@@ -159,9 +183,11 @@ import (
 			// Support: Core
 			namespace?: strings.MaxRunes(
 				63,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				1,
-			) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+			) &
+			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 			// Port is the network port this Route targets. It can be interpreted
 			// differently based on the type of parent resource.
@@ -221,13 +247,15 @@ import (
 			// Support: Core
 			sectionName?: strings.MaxRunes(
 				253,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				1,
-			) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+			) &
+			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 		}]
 
 		// Rules are a list of actions.
-		rules!: list.MaxItems(1) & [...{
+		rules!: list.MaxItems(1) & list.MinItems(1) & [...{
 			// BackendRefs defines the backend(s) where matching requests should be
 			// sent. If unspecified or invalid (refers to a nonexistent resource or
 			// a Service with no endpoints), the rule performs no forwarding; if no
@@ -249,12 +277,13 @@ import (
 			// Support for weight: Extended
 			//
 			// Support for BackendTLSPolicy: Extended
-			backendRefs!: list.MaxItems(16) & [...{
+			backendRefs!: list.MaxItems(16) & list.MinItems(1) & [...{
 				// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 				// When unspecified or empty string, core API group is inferred.
 				group?: strings.MaxRunes(
 					253,
-				) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				) &
+				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// Kind is the Kubernetes resource kind of the referent. For example
 				// "Service".
@@ -272,9 +301,11 @@ import (
 				// Support: Implementation-specific (Services with type ExternalName)
 				kind?: strings.MaxRunes(
 					63,
-				) & strings.MinRunes(
+				) &
+				strings.MinRunes(
 					1,
-				) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+				) &
+				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 				// Name is the name of the referent.
 				name!: strings.MaxRunes(
@@ -294,9 +325,11 @@ import (
 				// Support: Core
 				namespace?: strings.MaxRunes(
 					63,
-				) & strings.MinRunes(
+				) &
+				strings.MinRunes(
 					1,
-				) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 				// Port specifies the destination port number to use for this resource.
 				// Port is required when the referent is a Kubernetes Service. In this
@@ -319,15 +352,17 @@ import (
 				//
 				// Support for this field varies based on the context where used.
 				weight?: int32 & int & <=1000000 & >=0
-			}] & [_, ...]
+			}]
 
 			// Name is the name of the route rule. This name MUST be unique within a Route if it is set.
 			name?: strings.MaxRunes(
 				253,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				1,
-			) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
-		}] & [_, ...]
+			) &
+			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+		}]
 
 		// UseDefaultGateways indicates the default Gateway scope to use for this
 		// Route. If unset (the default) or set to None, the Route will not be
@@ -380,7 +415,7 @@ import (
 			// * The Route refers to a nonexistent parent.
 			// * The Route is of a type that the controller does not support.
 			// * The Route is in a namespace to which the controller does not have access.
-			conditions!: list.MaxItems(8) & [...{
+			conditions!: list.MaxItems(8) & list.MinItems(1) & [...{
 				// lastTransitionTime is the last time the condition transitioned from one status to another.
 				// This should be when the underlying condition changed. If that is not known,
 				// then using the time when the API field changed is acceptable.
@@ -406,9 +441,11 @@ import (
 				// This field may not be empty.
 				reason!: strings.MaxRunes(
 					1024,
-				) & strings.MinRunes(
+				) &
+				strings.MinRunes(
 					1,
-				) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+				) &
+				=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 				// status of the condition, one of True, False, Unknown.
 				status!: "True" | "False" | "Unknown"
@@ -416,8 +453,9 @@ import (
 				// type of condition in CamelCase or in foo.example.com/CamelCase.
 				type!: strings.MaxRunes(
 					316,
-				) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
-			}] & [_, ...]
+				) &
+				=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+			}]
 
 			// ControllerName is a domain/path string that indicates the name of the
 			// controller that wrote this status. This corresponds with the
@@ -434,9 +472,11 @@ import (
 			// longer necessary.
 			controllerName!: strings.MaxRunes(
 				253,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				1,
-			) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
+			) &
+			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
 
 			// ParentRef corresponds with a ParentRef in the spec that this
 			// RouteParentStatus struct describes the status of.
@@ -449,7 +489,8 @@ import (
 				// Support: Core
 				group?: strings.MaxRunes(
 					253,
-				) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				) &
+				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// Kind is kind of the referent.
 				//
@@ -461,9 +502,11 @@ import (
 				// Support for other resources is Implementation-Specific.
 				kind?: strings.MaxRunes(
 					63,
-				) & strings.MinRunes(
+				) &
+				strings.MinRunes(
 					1,
-				) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+				) &
+				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 				// Name is the name of the referent.
 				//
@@ -498,9 +541,11 @@ import (
 				// Support: Core
 				namespace?: strings.MaxRunes(
 					63,
-				) & strings.MinRunes(
+				) &
+				strings.MinRunes(
 					1,
-				) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 				// Port is the network port this Route targets. It can be interpreted
 				// differently based on the type of parent resource.
@@ -560,9 +605,11 @@ import (
 				// Support: Core
 				sectionName?: strings.MaxRunes(
 					253,
-				) & strings.MinRunes(
+				) &
+				strings.MinRunes(
 					1,
-				) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 			}
 		}]
 	}
@@ -570,9 +617,7 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "gateway.networking.k8s.io/v1"
 	kind:       "TLSRoute"

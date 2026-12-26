@@ -3,7 +3,7 @@ package v1
 import "time"
 
 #Backup: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -284,6 +284,21 @@ import "time"
 				// Name of the referent.
 				name!: string
 			}
+
+			// Reference to the secret holding the key for Server-Side Encryption with
+			// Customer-provided keys (SSE-C): a base64-encoded 256-bit AES key.
+			// barman-cloud uses it to encrypt the objects it uploads and to read them
+			// back. Meant for S3-compatible providers that only support SSE-C
+			// (e.g. Hetzner Object Storage). Cannot be combined with `encryption`.
+			// Works with any authentication method. Changing the key makes the
+			// existing objects unreadable: use a new `destinationPath` or `serverName`.
+			sseCustomerKey?: {
+				// The key to select
+				key!: string
+
+				// Name of the referent.
+				name!: string
+			}
 		}
 
 		// The server name on S3, the cluster name is used if this
@@ -319,9 +334,7 @@ import "time"
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "postgresql.cnpg.io/v1"
 	kind:       "Backup"

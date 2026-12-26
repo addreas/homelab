@@ -6,7 +6,7 @@ import (
 )
 
 #VMAnomalyConfig: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -23,9 +23,7 @@ import (
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
 	kind?:     string
 	metadata?: {}
-	spec!: {
-		...
-	}
+	spec!:     {...}
 
 	// VMAnomalyConfigStatus defines the observed state of VMAnomalyConfig.
 	//
@@ -90,9 +88,7 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "operator.victoriametrics.com/v1"
 	kind:       "VMAnomalyConfig"

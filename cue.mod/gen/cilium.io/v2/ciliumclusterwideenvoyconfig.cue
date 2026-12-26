@@ -3,7 +3,7 @@ package v2
 import "strings"
 
 #CiliumClusterwideEnvoyConfig: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -67,7 +67,8 @@ import "strings"
 			// operator is "In", and the values array contains only "value". The requirements are ANDed.
 			matchLabels?: [string]: strings.MaxRunes(
 				63,
-			) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+			) &
+			=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 		}
 
 		// Envoy xDS resources, a list of the following Envoy resource types:
@@ -76,9 +77,7 @@ import "strings"
 		// type.googleapis.com/envoy.config.cluster.v3.Cluster,
 		// type.googleapis.com/envoy.config.endpoint.v3.ClusterLoadAssignment, and
 		// type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.Secret.
-		resources!: [...{
-			...
-		}]
+		resources!: [...{...}]
 
 		// Services specifies Kubernetes services for which traffic is
 		// forwarded to an Envoy listener for L7 load balancing. Backends
@@ -111,9 +110,7 @@ import "strings"
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "cilium.io/v2"
 	kind:       "CiliumClusterwideEnvoyConfig"

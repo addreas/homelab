@@ -6,7 +6,7 @@ import (
 )
 
 #GrafanaLibraryPanel: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -215,9 +215,11 @@ import (
 			// reproducible deployments.
 			reference!: strings.MaxRunes(
 				512,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				3,
-			) & =~"^[^:@]+(:[^:@/]+|@sha256:[a-fA-F0-9]{64})$"
+			) &
+			=~"^[^:@]+(:[^:@/]+|@sha256:[a-fA-F0-9]{64})$"
 		}
 
 		// plugins
@@ -225,7 +227,8 @@ import (
 			name!: strings.MinRunes(
 				1,
 			)
-			version!: =~"^((0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?|latest)$"
+			version!:
+				=~"^((0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?|latest)$"
 		}]
 
 		// How often the resource is synced, defaults to 10m0s if not set
@@ -238,7 +241,8 @@ import (
 		// Can be any string consisting of alphanumeric characters, - and _ with a maximum length of 40.
 		uid?: strings.MaxRunes(
 			40,
-		) & =~"^[a-zA-Z0-9-_]+$"
+		) &
+		=~"^[a-zA-Z0-9-_]+$"
 
 		// model url
 		url?: =~"^https?://.+$"
@@ -308,9 +312,11 @@ import (
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
 				1024,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				1,
-			) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+			) &
+			=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
@@ -318,7 +324,8 @@ import (
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
 				316,
-			) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+			) &
+			=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 		contentCache?:     string
 		contentTimestamp?: time.Time
@@ -333,9 +340,7 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "grafana.integreatly.org/v1beta1"
 	kind:       "GrafanaLibraryPanel"

@@ -6,7 +6,7 @@ import (
 )
 
 #VMSingle: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -47,9 +47,7 @@ import (
 		}
 
 		// Affinity If specified, the pod's scheduling constraints.
-		affinity?: {
-			...
-		}
+		affinity?: {...}
 
 		// APIServerConfig allows specifying a host and auth methods to access apiserver.
 		// If left empty, VMSingle is assumed to run inside of the cluster
@@ -306,13 +304,17 @@ import (
 
 			// Limits describes the maximum amount of compute resources allowed.
 			// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-			limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			limits?: [string]: matchN(>=1, [int, string]) &
+			(int |
+				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 			// Requests describes the minimum amount of compute resources required.
 			// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 			// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 			// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-			requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			requests?: [string]: matchN(>=1, [int, string]) &
+			(int |
+				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 		}
 
 		// Containers property allows to inject additions sidecars or to patch existing containers.
@@ -339,9 +341,7 @@ import (
 		// Specifies the DNS parameters of a pod.
 		// Parameters specified here will be merged to the generated DNS
 		// configuration based on DNSPolicy.
-		dnsConfig?: {
-			...
-		}
+		dnsConfig?: {...}
 
 		// DNSPolicy sets DNS policy for the pod
 		dnsPolicy?: string
@@ -469,9 +469,7 @@ import (
 			action?: string
 
 			// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-			if?: null | bool | number | string | [...] | {
-				...
-			}
+			if?: null | bool | number | string | [...] | {...}
 
 			// Labels is used together with Match for `action: graphite`
 			labels?: [string]: string
@@ -485,9 +483,7 @@ import (
 			// Regular expression against which the extracted value is matched. Default is '(.*)'
 			// victoriaMetrics supports multiline regex joined with |
 			// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-			regex?: null | bool | number | string | [...] | {
-				...
-			}
+			regex?: null | bool | number | string | [...] | {...}
 
 			// Replacement value against which a regex replace is performed if the
 			// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -525,9 +521,7 @@ import (
 			action?: string
 
 			// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-			if?: null | bool | number | string | [...] | {
-				...
-			}
+			if?: null | bool | number | string | [...] | {...}
 
 			// Labels is used together with Match for `action: graphite`
 			labels?: [string]: string
@@ -541,9 +535,7 @@ import (
 			// Regular expression against which the extracted value is matched. Default is '(.*)'
 			// victoriaMetrics supports multiline regex joined with |
 			// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-			regex?: null | bool | number | string | [...] | {
-				...
-			}
+			regex?: null | bool | number | string | [...] | {...}
 
 			// Replacement value against which a regex replace is performed if the
 			// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -652,9 +644,7 @@ import (
 			action?: string
 
 			// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-			if?: null | bool | number | string | [...] | {
-				...
-			}
+			if?: null | bool | number | string | [...] | {...}
 
 			// Labels is used together with Match for `action: graphite`
 			labels?: [string]: string
@@ -668,9 +658,7 @@ import (
 			// Regular expression against which the extracted value is matched. Default is '(.*)'
 			// victoriaMetrics supports multiline regex joined with |
 			// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-			regex?: null | bool | number | string | [...] | {
-				...
-			}
+			regex?: null | bool | number | string | [...] | {...}
 
 			// Replacement value against which a regex replace is performed if the
 			// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -732,15 +720,35 @@ import (
 		// Using license key is supported starting from VictoriaMetrics v1.94.0.
 		// See [here](https://docs.victoriametrics.com/victoriametrics/enterprise/)
 		license?: {
+			// AcceptEULA accepts the [ESA](https://victoriametrics.com/legal/esa/) and
+			// enables enterprise features without a license key.
+			// The operator passes it to the components as the `-eula` command-line flag.
+			// Requires VictoriaMetrics v1.156.0 (LTS v1.148.9 and v1.136.23), VictoriaLogs
+			// v1.54.0 or vmanomaly v1.33.0 and newer.
+			// Use key or keyRef for older versions.
+			acceptEULA?: bool
+
 			// Enforce offline verification of the license key.
+			// It has no effect starting from VictoriaMetrics v1.156.0 (LTS v1.148.9 and
+			// v1.136.23) and VictoriaLogs v1.54.0.
 			forceOffline?: bool
 
 			// Enterprise license key. This flag is available only in [VictoriaMetrics
 			// enterprise](https://docs.victoriametrics.com/victoriametrics/enterprise/).
 			// To request a trial license, [go to](https://victoriametrics.com/products/enterprise/trial)
+			// Starting from VictoriaMetrics v1.156.0 (LTS v1.148.9 and v1.136.23) and
+			// VictoriaLogs v1.54.0, license keys are no longer verified
+			// and the `-license` flag is treated as `-eula`, which accepts the
+			// [ESA](https://victoriametrics.com/legal/esa/).
+			// Use acceptEULA instead for these versions.
 			key?: string
 
 			// KeyRef is reference to secret with license key for enterprise features.
+			// Starting from VictoriaMetrics v1.156.0 (LTS v1.148.9 and v1.136.23) and
+			// VictoriaLogs v1.54.0, license keys are no longer verified
+			// and the `-licenseFile` flag is treated as `-eula`, which accepts the
+			// [ESA](https://victoriametrics.com/legal/esa/).
+			// Use acceptEULA instead for these versions.
 			keyRef?: {
 				// The key of the secret to select from. Must be a valid secret key.
 				key!: string
@@ -758,13 +766,13 @@ import (
 
 			// Interval to be used for checking for license key changes. Note that this is
 			// only applicable when using KeyRef.
+			// It has no effect starting from VictoriaMetrics v1.156.0 (LTS v1.148.9 and
+			// v1.136.23) and VictoriaLogs v1.54.0.
 			reloadInterval?: string
 		}
 
 		// LivenessProbe that will be added to CR pod
-		livenessProbe?: {
-			...
-		}
+		livenessProbe?: {...}
 
 		// LogFormat for VMSingle to be configured with.
 		logFormat?: "default" | "json"
@@ -1049,9 +1057,7 @@ import (
 			action?: string
 
 			// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-			if?: null | bool | number | string | [...] | {
-				...
-			}
+			if?: null | bool | number | string | [...] | {...}
 
 			// Labels is used together with Match for `action: graphite`
 			labels?: [string]: string
@@ -1065,9 +1071,7 @@ import (
 			// Regular expression against which the extracted value is matched. Default is '(.*)'
 			// victoriaMetrics supports multiline regex joined with |
 			// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-			regex?: null | bool | number | string | [...] | {
-				...
-			}
+			regex?: null | bool | number | string | [...] | {...}
 
 			// Replacement value against which a regex replace is performed if the
 			// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -1198,9 +1202,7 @@ import (
 			action?: string
 
 			// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-			if?: null | bool | number | string | [...] | {
-				...
-			}
+			if?: null | bool | number | string | [...] | {...}
 
 			// Labels is used together with Match for `action: graphite`
 			labels?: [string]: string
@@ -1214,9 +1216,7 @@ import (
 			// Regular expression against which the extracted value is matched. Default is '(.*)'
 			// victoriaMetrics supports multiline regex joined with |
 			// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-			regex?: null | bool | number | string | [...] | {
-				...
-			}
+			regex?: null | bool | number | string | [...] | {...}
 
 			// Replacement value against which a regex replace is performed if the
 			// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -1321,9 +1321,7 @@ import (
 			action?: string
 
 			// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-			if?: null | bool | number | string | [...] | {
-				...
-			}
+			if?: null | bool | number | string | [...] | {...}
 
 			// Labels is used together with Match for `action: graphite`
 			labels?: [string]: string
@@ -1337,9 +1335,7 @@ import (
 			// Regular expression against which the extracted value is matched. Default is '(.*)'
 			// victoriaMetrics supports multiline regex joined with |
 			// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-			regex?: null | bool | number | string | [...] | {
-				...
-			}
+			regex?: null | bool | number | string | [...] | {...}
 
 			// Replacement value against which a regex replace is performed if the
 			// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -1405,9 +1401,7 @@ import (
 		}]
 
 		// ReadinessProbe that will be added to CR pod
-		readinessProbe?: {
-			...
-		}
+		readinessProbe?: {...}
 
 		// RelabelConfig ConfigMap with global relabel config -remoteWrite.relabelConfig
 		// This relabeling is applied to all the collected metrics before sending them to remote storage.
@@ -1460,13 +1454,17 @@ import (
 
 			// Limits describes the maximum amount of compute resources allowed.
 			// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-			limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			limits?: [string]: matchN(>=1, [int, string]) &
+			(int |
+				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 			// Requests describes the minimum amount of compute resources required.
 			// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 			// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 			// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-			requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			requests?: [string]: matchN(>=1, [int, string]) &
+			(int |
+				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 		}
 
 		// RetentionFilters defines per-series retention filters for VMSingle.
@@ -1484,14 +1482,14 @@ import (
 		}]
 
 		// RetentionPeriod defines how long to retain stored metrics, specified as a
-		// duration (e.g., "1d", "1w", "1m").
+		// duration (e.g., "1d", "1w", "1M").
 		// Data with timestamps outside the RetentionPeriod is automatically deleted.
 		// The minimum allowed value is 1d, or 24h.
 		// The default value is 1 (one month).
 		// See
 		// [retention](https://docs.victoriametrics.com/victoriametrics/single-server-victoriametrics/#retention)
 		// docs for details.
-		retentionPeriod?: =~"^[0-9]+(h|d|w|y)?$"
+		retentionPeriod?: =~"^[0-9]+(h|d|w|y|M)?$"
 
 		// The number of old ReplicaSets to retain to allow rollback in deployment or
 		// maximum number of revisions that will be maintained in the Deployment revision history.
@@ -1597,21 +1595,20 @@ import (
 			// Secret to mount to read bearer token for scraping targets. The secret
 			// needs to be in the same namespace as the scrape object and accessible by
 			// the victoria-metrics operator.
-			bearerTokenSecret?:
-				null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+			bearerTokenSecret?: null | {
+				// The key of the secret to select from. Must be a valid secret key.
+				key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+				// Name of the referent.
+				// This field is effectively required, but due to backwards compatibility is
+				// allowed to be empty. Instances of this type with an empty value here are
+				// almost certainly wrong.
+				// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+				name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+				// Specify whether the Secret or its key must be defined
+				optional?: bool
+			}
 
 			// default defines that the scrape applies to all scrape objects that
 			// don't configure an explicit scrape class name.
@@ -1625,9 +1622,7 @@ import (
 				action?: string
 
 				// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-				if?: null | bool | number | string | [...] | {
-					...
-				}
+				if?: null | bool | number | string | [...] | {...}
 
 				// Labels is used together with Match for `action: graphite`
 				labels?: [string]: string
@@ -1641,9 +1636,7 @@ import (
 				// Regular expression against which the extracted value is matched. Default is '(.*)'
 				// victoriaMetrics supports multiline regex joined with |
 				// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-				regex?: null | bool | number | string | [...] | {
-					...
-				}
+				regex?: null | bool | number | string | [...] | {...}
 
 				// Replacement value against which a regex replace is performed if the
 				// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -1748,9 +1741,7 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {
-					...
-				}
+				tls_config?: null | bool | number | string | [...] | {...}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
@@ -1764,9 +1755,7 @@ import (
 				action?: string
 
 				// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-				if?: null | bool | number | string | [...] | {
-					...
-				}
+				if?: null | bool | number | string | [...] | {...}
 
 				// Labels is used together with Match for `action: graphite`
 				labels?: [string]: string
@@ -1780,9 +1769,7 @@ import (
 				// Regular expression against which the extracted value is matched. Default is '(.*)'
 				// victoriaMetrics supports multiline regex joined with |
 				// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-				regex?: null | bool | number | string | [...] | {
-					...
-				}
+				regex?: null | bool | number | string | [...] | {...}
 
 				// Replacement value against which a regex replace is performed if the
 				// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -1955,9 +1942,7 @@ import (
 			action?: string
 
 			// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-			if?: null | bool | number | string | [...] | {
-				...
-			}
+			if?: null | bool | number | string | [...] | {...}
 
 			// Labels is used together with Match for `action: graphite`
 			labels?: [string]: string
@@ -1971,9 +1956,7 @@ import (
 			// Regular expression against which the extracted value is matched. Default is '(.*)'
 			// victoriaMetrics supports multiline regex joined with |
 			// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-			regex?: null | bool | number | string | [...] | {
-				...
-			}
+			regex?: null | bool | number | string | [...] | {...}
 
 			// Replacement value against which a regex replace is performed if the
 			// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -2042,9 +2025,7 @@ import (
 
 		// SecurityContext holds pod-level security attributes and common container settings.
 		// This defaults to the default PodSecurityContext.
-		securityContext?: {
-			...
-		}
+		securityContext?: {...}
 
 		// SelectAllByDefault changes default behavior for empty CRD selectors, such ServiceScrapeSelector.
 		// with selectAllByDefault: true and empty serviceScrapeSelector and ServiceScrapeNamespaceSelector
@@ -2090,9 +2071,7 @@ import (
 			action?: string
 
 			// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-			if?: null | bool | number | string | [...] | {
-				...
-			}
+			if?: null | bool | number | string | [...] | {...}
 
 			// Labels is used together with Match for `action: graphite`
 			labels?: [string]: string
@@ -2106,9 +2085,7 @@ import (
 			// Regular expression against which the extracted value is matched. Default is '(.*)'
 			// victoriaMetrics supports multiline regex joined with |
 			// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-			regex?: null | bool | number | string | [...] | {
-				...
-			}
+			regex?: null | bool | number | string | [...] | {...}
 
 			// Replacement value against which a regex replace is performed if the
 			// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -2168,9 +2145,7 @@ import (
 		}
 
 		// ServiceScrapeSpec that will be added to vmsingle VMServiceScrape spec
-		serviceScrapeSpec?: {
-			...
-		}
+		serviceScrapeSpec?: {...}
 
 		// ServiceSpec that will be added to vmsingle service spec
 		serviceSpec?: {
@@ -2199,9 +2174,7 @@ import (
 
 			// ServiceSpec describes the attributes that a user creates on a service.
 			// More info: https://kubernetes.io/docs/concepts/services-networking/service/
-			spec!: {
-				...
-			}
+			spec!: {...}
 
 			// UseAsDefault applies changes from given service definition to the main object Service
 			// Changing from headless service to clusterIP or loadbalancer may break
@@ -2210,9 +2183,7 @@ import (
 		}
 
 		// StartupProbe that will be added to CR pod
-		startupProbe?: {
-			...
-		}
+		startupProbe?: {...}
 
 		// StaticScrapeNamespaceSelector defines Namespaces to be selected for VMStaticScrape discovery.
 		// Works in combination with NamespaceSelector.
@@ -2249,9 +2220,7 @@ import (
 			action?: string
 
 			// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-			if?: null | bool | number | string | [...] | {
-				...
-			}
+			if?: null | bool | number | string | [...] | {...}
 
 			// Labels is used together with Match for `action: graphite`
 			labels?: [string]: string
@@ -2265,9 +2234,7 @@ import (
 			// Regular expression against which the extracted value is matched. Default is '(.*)'
 			// victoriaMetrics supports multiline regex joined with |
 			// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-			regex?: null | bool | number | string | [...] | {
-				...
-			}
+			regex?: null | bool | number | string | [...] | {...}
 
 			// Replacement value against which a regex replace is performed if the
 			// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -2406,13 +2373,17 @@ import (
 			resources?: {
 				// Limits describes the maximum amount of compute resources allowed.
 				// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-				limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				limits?: [string]: matchN(>=1, [int, string]) &
+				(int |
+					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 				// Requests describes the minimum amount of compute resources required.
 				// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 				// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 				// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-				requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				requests?: [string]: matchN(>=1, [int, string]) &
+				(int |
+					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 			}
 
 			// selector is a label query over volumes to consider for binding.
@@ -2584,9 +2555,7 @@ import (
 					action?: string
 
 					// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-					if?: null | bool | number | string | [...] | {
-						...
-					}
+					if?: null | bool | number | string | [...] | {...}
 
 					// Labels is used together with Match for `action: graphite`
 					labels?: [string]: string
@@ -2600,9 +2569,7 @@ import (
 					// Regular expression against which the extracted value is matched. Default is '(.*)'
 					// victoriaMetrics supports multiline regex joined with |
 					// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-					regex?: null | bool | number | string | [...] | {
-						...
-					}
+					regex?: null | bool | number | string | [...] | {...}
 
 					// Replacement value against which a regex replace is performed if the
 					// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -2644,9 +2611,7 @@ import (
 				// series for the given selector.
 				//
 				// If the match isn't set, then all the input time series are processed.
-				match?: null | bool | number | string | [...] | {
-					...
-				}
+				match?: null | bool | number | string | [...] | {...}
 
 				// NoAlignFlushToInterval disables aligning of flushes to multiples of Interval.
 				// By default flushes are aligned to Interval.
@@ -2659,9 +2624,7 @@ import (
 					action?: string
 
 					// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-					if?: null | bool | number | string | [...] | {
-						...
-					}
+					if?: null | bool | number | string | [...] | {...}
 
 					// Labels is used together with Match for `action: graphite`
 					labels?: [string]: string
@@ -2675,9 +2638,7 @@ import (
 					// Regular expression against which the extracted value is matched. Default is '(.*)'
 					// victoriaMetrics supports multiline regex joined with |
 					// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-					regex?: null | bool | number | string | [...] | {
-						...
-					}
+					regex?: null | bool | number | string | [...] | {...}
 
 					// Replacement value against which a regex replace is performed if the
 					// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -2816,11 +2777,6 @@ import (
 
 		// VMBackup configuration for backup
 		vmBackup?: {
-			// AcceptEULA accepts enterprise feature usage, must be set to true.
-			// otherwise backupmanager cannot be added to single/cluster version.
-			// https://victoriametrics.com/legal/esa/
-			acceptEULA?: bool
-
 			// Defines number of concurrent workers. Higher concurrency may reduce backup duration (default 10)
 			concurrency?: int32 & int
 
@@ -2945,7 +2901,9 @@ import (
 						containerName?: string
 
 						// Specifies the output format of the exposed resources, defaults to "1"
-						divisor?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						divisor?: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// Required: resource to select
 						resource!: string
@@ -3053,13 +3011,17 @@ import (
 
 				// Limits describes the maximum amount of compute resources allowed.
 				// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-				limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				limits?: [string]: matchN(>=1, [int, string]) &
+				(int |
+					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 				// Requests describes the minimum amount of compute resources required.
 				// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 				// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 				// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-				requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				requests?: [string]: matchN(>=1, [int, string]) &
+				(int |
+					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 			}
 
 			// Restore Allows to enable restore options for pod
@@ -3228,7 +3190,7 @@ import (
 
 					// Specifies the type of recommendations that will be computed
 					// (and possibly applied) by VPA.
-					// If not specified, the default of [ResourceCPU, ResourceMemory] will be used.
+					// If not specified, the default of [cpu, memory] will be used.
 					controlledResources?: [...string]
 
 					// Specifies which resource values should be controlled.
@@ -3237,7 +3199,9 @@ import (
 
 					// Specifies the maximum amount of resources that will be recommended
 					// for the container. The default is no maximum.
-					maxAllowed?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					maxAllowed?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// memoryAggregationIntervalCount is the number of consecutive
 					// memoryAggregationIntervals which make up the memory aggregation window.
@@ -3254,16 +3218,22 @@ import (
 
 					// Specifies the minimal amount of resources that will be recommended
 					// for the container. The default is no minimum.
-					minAllowed?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					minAllowed?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// Whether autoscaler is enabled for the container. The default is "Auto".
 					mode?: "Auto" | "Off"
 
 					// oomBumpUpRatio is the ratio to increase memory when OOM is detected.
-					oomBumpUpRatio?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					oomBumpUpRatio?: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// oomMinBumpUp is the minimum increase in memory when OOM is detected.
-					oomMinBumpUp?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					oomMinBumpUp?: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// startupBoost specifies the startup boost policy for the container.
 					// This overrides any pod-level startup boost policy.
@@ -3284,7 +3254,9 @@ import (
 							// quantity specifies the absolute resource quantity to be used as the
 							// resource request and limit during the boost phase.
 							// This field is required when Type is "Quantity".
-							quantity?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+							quantity?: matchN(>=1, [int, string]) &
+							(int |
+								=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 							// type specifies the kind of boost to apply.
 							// Supported values are: "Factor", "Quantity".
@@ -3372,9 +3344,7 @@ import (
 				316,
 			)
 		}]
-		lastAppliedSpec?: null | bool | number | string | [...] | {
-			...
-		}
+		lastAppliedSpec?: null | bool | number | string | [...] | {...}
 
 		// ObservedGeneration defines current generation picked by operator for the
 		// reconcile
@@ -3390,9 +3360,7 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "operator.victoriametrics.com/v1beta1"
 	kind:       "VMSingle"

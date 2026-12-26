@@ -1,7 +1,7 @@
 package v1beta2
 
 #BackingImageManager: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -32,22 +32,21 @@ package v1beta2
 	status?: {
 		apiMinVersion?: int
 		apiVersion?:    int
-		backingImageFileMap?:
-			null | {
-				[string]: {
-					currentChecksum?:      string
-					message?:              string
-					name?:                 string
-					progress?:             int
-					realSize?:             int64 & int
-					senderManagerAddress?: string
-					sendingReference?:     int
-					size?:                 int64 & int
-					state?:                string
-					uuid?:                 string
-					virtualSize?:          int64 & int
-				}
+		backingImageFileMap?: null | {
+			[string]: {
+				currentChecksum?:      string
+				message?:              string
+				name?:                 string
+				progress?:             int
+				realSize?:             int64 & int
+				senderManagerAddress?: string
+				sendingReference?:     int
+				size?:                 int64 & int
+				state?:                string
+				uuid?:                 string
+				virtualSize?:          int64 & int
 			}
+		}
 		currentState?: string
 		ip?:           string
 		ownerID?:      string
@@ -57,9 +56,7 @@ package v1beta2
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "BackingImageManager"

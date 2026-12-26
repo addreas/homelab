@@ -6,7 +6,7 @@ import (
 )
 
 #VMRule: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -122,8 +122,11 @@ import (
 			// See more details [here](https://docs.victoriametrics.com/victoriametrics/vmalert/#multitenancy).
 			tenant?: string
 
-			// Type defines datasource type for enterprise version of vmalert
-			// possible values - prometheus,graphite,vlogs
+			// Type defines datasource type for vmalert
+			// possible values:
+			// - prometheus
+			// - graphite
+			// - vlogs
 			type?: string
 		}]
 	}
@@ -191,9 +194,7 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "operator.victoriametrics.com/v1beta1"
 	kind:       "VMRule"

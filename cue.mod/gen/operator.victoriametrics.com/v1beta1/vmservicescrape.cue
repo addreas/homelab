@@ -6,7 +6,7 @@ import (
 )
 
 #VMServiceScrape: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -129,21 +129,20 @@ import (
 			// Secret to mount to read bearer token for scraping targets. The secret
 			// needs to be in the same namespace as the scrape object and accessible by
 			// the victoria-metrics operator.
-			bearerTokenSecret?:
-				null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+			bearerTokenSecret?: null | {
+				// The key of the secret to select from. Must be a valid secret key.
+				key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+				// Name of the referent.
+				// This field is effectively required, but due to backwards compatibility is
+				// allowed to be empty. Instances of this type with an empty value here are
+				// almost certainly wrong.
+				// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+				name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+				// Specify whether the Secret or its key must be defined
+				optional?: bool
+			}
 
 			// FollowRedirects controls redirects for scraping.
 			follow_redirects?: bool
@@ -167,9 +166,7 @@ import (
 				action?: string
 
 				// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-				if?: null | bool | number | string | [...] | {
-					...
-				}
+				if?: null | bool | number | string | [...] | {...}
 
 				// Labels is used together with Match for `action: graphite`
 				labels?: [string]: string
@@ -183,9 +180,7 @@ import (
 				// Regular expression against which the extracted value is matched. Default is '(.*)'
 				// victoriaMetrics supports multiline regex joined with |
 				// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-				regex?: null | bool | number | string | [...] | {
-					...
-				}
+				regex?: null | bool | number | string | [...] | {...}
 
 				// Replacement value against which a regex replace is performed if the
 				// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -285,9 +280,7 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {
-					...
-				}
+				tls_config?: null | bool | number | string | [...] | {...}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
@@ -313,9 +306,7 @@ import (
 				action?: string
 
 				// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-				if?: null | bool | number | string | [...] | {
-					...
-				}
+				if?: null | bool | number | string | [...] | {...}
 
 				// Labels is used together with Match for `action: graphite`
 				labels?: [string]: string
@@ -329,9 +320,7 @@ import (
 				// Regular expression against which the extracted value is matched. Default is '(.*)'
 				// victoriaMetrics supports multiline regex joined with |
 				// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-				regex?: null | bool | number | string | [...] | {
-					...
-				}
+				regex?: null | bool | number | string | [...] | {...}
 
 				// Replacement value against which a regex replace is performed if the
 				// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -581,21 +570,20 @@ import (
 					// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 					// needs to be in the same namespace as the scrape object and accessible by
 					// the victoria-metrics operator.
-					bearer_token?:
-						null | {
-							// The key of the secret to select from. Must be a valid secret key.
-							key!: string
+					bearer_token?: null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-							// Name of the referent.
-							// This field is effectively required, but due to backwards compatibility is
-							// allowed to be empty. Instances of this type with an empty value here are
-							// almost certainly wrong.
-							// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-							name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-							// Specify whether the Secret or its key must be defined
-							optional?: bool
-						}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 					// BearerTokenFile defines file to read bearer token from for proxy auth.
 					bearer_token_file?: string
@@ -669,9 +657,7 @@ import (
 
 						// TLSConfig for token_url connection
 						// Is only supported by Scrape objects family
-						tls_config?: null | bool | number | string | [...] | {
-							...
-						}
+						tls_config?: null | bool | number | string | [...] | {...}
 
 						// The URL to fetch the token from
 						token_url!: strings.MinRunes(
@@ -680,9 +666,7 @@ import (
 					}
 
 					// TLSConfig configuration to use when scraping the endpoint
-					tls_config?: null | bool | number | string | [...] | {
-						...
-					}
+					tls_config?: null | bool | number | string | [...] | {...}
 				}
 				scrape_align_interval?: string
 				scrape_offset?:         string
@@ -807,9 +791,7 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "operator.victoriametrics.com/v1beta1"
 	kind:       "VMServiceScrape"

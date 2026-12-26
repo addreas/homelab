@@ -1,7 +1,7 @@
 package v1beta2
 
 #Volume: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -165,27 +165,26 @@ package v1beta2
 			sourceVolume?:         string
 			state?:                string
 		}
-		conditions?:
-			null | [...{
-				// Last time we probed the condition.
-				lastProbeTime?: string
+		conditions?: null | [...{
+			// Last time we probed the condition.
+			lastProbeTime?: string
 
-				// Last time the condition transitioned from one status to another.
-				lastTransitionTime?: string
+			// Last time the condition transitioned from one status to another.
+			lastTransitionTime?: string
 
-				// Human-readable message indicating details about last transition.
-				message?: string
+			// Human-readable message indicating details about last transition.
+			message?: string
 
-				// Unique, one-word, CamelCase reason for the condition's last transition.
-				reason?: string
+			// Unique, one-word, CamelCase reason for the condition's last transition.
+			reason?: string
 
-				// Status is the status of the condition.
-				// Can be True, False, Unknown.
-				status?: string
+			// Status is the status of the condition.
+			// Can be True, False, Unknown.
+			status?: string
 
-				// Type is the type of the condition.
-				type?: string
-			}]
+			// Type is the type of the condition.
+			type?: string
+		}]
 
 		// the node that the engine (target) is currently running on.
 		currentEngineNodeID?: string
@@ -208,13 +207,12 @@ package v1beta2
 			pvcName?:   string
 
 			// determine if Pod/Workload is history or not
-			workloadsStatus?:
-				null | [...{
-					podName?:      string
-					podStatus?:    string
-					workloadName?: string
-					workloadType?: string
-				}]
+			workloadsStatus?: null | [...{
+				podName?:      string
+				podStatus?:    string
+				workloadName?: string
+				workloadType?: string
+			}]
 		}
 		lastAutoSalvagedAt?: string
 		lastBackup?:         string
@@ -244,9 +242,7 @@ package v1beta2
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "Volume"

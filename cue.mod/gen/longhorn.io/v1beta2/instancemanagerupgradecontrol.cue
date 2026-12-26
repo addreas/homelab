@@ -1,7 +1,7 @@
 package v1beta2
 
 #InstanceManagerUpgradeControl: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -37,28 +37,27 @@ package v1beta2
 
 		// Nodes holds the upgrade status for nodes participating in the current or
 		// most recent upgrade cycle.
-		nodes?:
-			null | {
-				[string]: {
-					// CompletedAt is the RFC3339 timestamp when the upgrade finished on this node.
-					completedAt?: string
+		nodes?: null | {
+			[string]: {
+				// CompletedAt is the RFC3339 timestamp when the upgrade finished on this node.
+				completedAt?: string
 
-					// ErrorMsg records the last error encountered while upgrading this node.
-					errorMsg?: string
+				// ErrorMsg records the last error encountered while upgrading this node.
+				errorMsg?: string
 
-					// IMUName is the name of the InstanceManagerUpgrade CR created for this node.
-					imuName?: string
+				// IMUName is the name of the InstanceManagerUpgrade CR created for this node.
+				imuName?: string
 
-					// RetryCount tracks how many times the upgrade has been attempted for this node.
-					retryCount?: int
+				// RetryCount tracks how many times the upgrade has been attempted for this node.
+				retryCount?: int
 
-					// StartedAt is the RFC3339 timestamp when the upgrade began on this node.
-					startedAt?: string
+				// StartedAt is the RFC3339 timestamp when the upgrade began on this node.
+				startedAt?: string
 
-					// State is the current upgrade state for this node.
-					state!: string
-				}
+				// State is the current upgrade state for this node.
+				state!: string
 			}
+		}
 
 		// OwnerID is the ID of the Longhorn manager pod that currently owns this CR.
 		ownerID?: string
@@ -67,9 +66,7 @@ package v1beta2
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "InstanceManagerUpgradeControl"

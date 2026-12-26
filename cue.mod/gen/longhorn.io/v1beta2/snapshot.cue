@@ -1,7 +1,7 @@
 package v1beta2
 
 #Snapshot: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -25,10 +25,7 @@ package v1beta2
 		createSnapshot?: bool
 
 		// The labels of snapshot
-		labels?:
-			null | {
-				[string]: string
-			}
+		labels?: null | {[string]: string}
 
 		// the volume that this snapshot belongs to.
 		// This field is immutable after creation.
@@ -42,32 +39,24 @@ package v1beta2
 		// ChecksumCalculatedAt is the RFC3339 timestamp indicating when the checksum
 		// for this snapshot was last calculated or updated.
 		checksumCalculatedAt?: string
-		children?:
-			null | {
-				[string]: bool
-			}
-		creationTime?: string
-		error?:        string
-		labels?:
-			null | {
-				[string]: string
-			}
-		markRemoved?:   bool
-		ownerID?:       string
-		parent?:        string
-		readyToUse?:    bool
-		requestedTime?: string
-		restoreSize?:   int64 & int
-		size?:          int64 & int
-		userCreated?:   bool
+		children?:             null | {[string]: bool}
+		creationTime?:         string
+		error?:                string
+		labels?:               null | {[string]: string}
+		markRemoved?:          bool
+		ownerID?:              string
+		parent?:               string
+		readyToUse?:           bool
+		requestedTime?:        string
+		restoreSize?:          int64 & int
+		size?:                 int64 & int
+		userCreated?:          bool
 	}
 
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "Snapshot"

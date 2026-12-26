@@ -3,7 +3,7 @@ package v1beta2
 import "time"
 
 #Backup: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -38,8 +38,7 @@ import "time"
 		snapshotName?: string
 
 		// The time to request run sync the remote backup.
-		syncRequestedAt?:
-			null | time.Time
+		syncRequestedAt?: null | time.Time
 	}
 
 	// BackupStatus defines the observed state of the Longhorn backup
@@ -57,20 +56,13 @@ import "time"
 		error?: string
 
 		// The labels of snapshot backup.
-		labels?:
-			null | {
-				[string]: string
-			}
+		labels?: null | {[string]: string}
 
 		// The last time that the backup was synced with the remote backup target.
-		lastSyncedAt?:
-			null | time.Time
+		lastSyncedAt?: null | time.Time
 
 		// The error messages when calling longhorn engine on listing or inspecting backups.
-		messages?:
-			null | {
-				[string]: string
-			}
+		messages?: null | {[string]: string}
 
 		// Size in bytes of newly uploaded data
 		newlyUploadDataSize?: string
@@ -119,9 +111,7 @@ import "time"
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "Backup"

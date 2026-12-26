@@ -1,12 +1,13 @@
 package v1beta1
 
 import (
+	"list"
 	"strings"
 	"time"
 )
 
 #GrafanaAlertRuleGroup: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -69,7 +70,7 @@ import (
 
 		// How often the resource is synced, defaults to 10m0s if not set
 		resyncPeriod?: =~"^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$"
-		rules!: [...{
+		rules!: list.MinItems(1) & [...{
 			annotations?: [string]: string
 			condition!: string
 
@@ -81,9 +82,7 @@ import (
 				datasourceUid?: string
 
 				// JSON is the raw JSON query and includes the above properties as well as custom properties.
-				model?: null | bool | number | string | [...] | {
-					...
-				}
+				model?: null | bool | number | string | [...] | {...}
 
 				// QueryType is an optional identifier for the type of query.
 				// It can be used to distinguish different types of queries.
@@ -158,8 +157,9 @@ import (
 			// characters, - and _ with a maximum length of 40
 			uid!: strings.MaxRunes(
 				40,
-			) & =~"^[a-zA-Z0-9-_]+$"
-		}] & [_, ...]
+			) &
+			=~"^[a-zA-Z0-9-_]+$"
+		}]
 
 		// Suspend pauses synchronizing attempts and tells the operator to ignore changes
 		suspend?: bool
@@ -194,9 +194,11 @@ import (
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
 				1024,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				1,
-			) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+			) &
+			=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
@@ -204,7 +206,8 @@ import (
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
 				316,
-			) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+			) &
+			=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 
 		// Last time the resource was synchronized with Grafana instances
@@ -214,9 +217,7 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "grafana.integreatly.org/v1beta1"
 	kind:       "GrafanaAlertRuleGroup"

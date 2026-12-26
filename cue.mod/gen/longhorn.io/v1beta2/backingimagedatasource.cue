@@ -1,7 +1,7 @@
 package v1beta2
 
 #BackingImageDataSource: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -33,26 +33,21 @@ package v1beta2
 
 	// BackingImageDataSourceStatus defines the observed state of the Longhorn backing image data source
 	status?: {
-		checksum?:     string
-		currentState?: string
-		ip?:           string
-		message?:      string
-		ownerID?:      string
-		progress?:     int
-		runningParameters?:
-			null | {
-				[string]: string
-			}
-		size?:      int64 & int
-		storageIP?: string
+		checksum?:          string
+		currentState?:      string
+		ip?:                string
+		message?:           string
+		ownerID?:           string
+		progress?:          int
+		runningParameters?: null | {[string]: string}
+		size?:              int64 & int
+		storageIP?:         string
 	}
 
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "BackingImageDataSource"

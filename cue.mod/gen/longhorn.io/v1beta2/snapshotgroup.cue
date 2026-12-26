@@ -1,7 +1,7 @@
 package v1beta2
 
 #SnapshotGroup: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -33,19 +33,15 @@ package v1beta2
 		// Labels are engine snapshot labels applied to every member (Snapshot
 		// spec.labels). They are not visible to Kubernetes label selectors.
 		// Reserved recurring-job label keys are rejected at admission.
-		labels?:
-			null | {
-				[string]: string
-			}
+		labels?: null | {[string]: string}
 
 		// Members is the fixed member set, resolved from Volumes or VolumeSelector
 		// and stamped by the mutating webhook at admission. It may not be set by
 		// the user.
-		members?:
-			null | [...{
-				snapshotName!: string
-				volumeName!:   string
-			}]
+		members?: null | [...{
+			snapshotName!: string
+			volumeName!:   string
+		}]
 
 		// VolumeSelector selects the member volumes by their labels. Exactly one of
 		// Volumes or VolumeSelector may be set at creation.
@@ -75,35 +71,33 @@ package v1beta2
 		// Volumes explicitly lists the member volumes. Exactly one of Volumes or
 		// VolumeSelector may be set at creation; the mutating webhook resolves the
 		// selection into Members at admission.
-		volumes?:
-			null | [...string]
+		volumes?: null | [...string]
 	}
 
 	// SnapshotGroupStatus defines the observed state of the Longhorn SnapshotGroup
 	status?: {
 		// Conditions holds the latest observations of the SnapshotGroup's state,
 		// such as Degraded.
-		conditions?:
-			null | [...{
-				// Last time we probed the condition.
-				lastProbeTime?: string
+		conditions?: null | [...{
+			// Last time we probed the condition.
+			lastProbeTime?: string
 
-				// Last time the condition transitioned from one status to another.
-				lastTransitionTime?: string
+			// Last time the condition transitioned from one status to another.
+			lastTransitionTime?: string
 
-				// Human-readable message indicating details about last transition.
-				message?: string
+			// Human-readable message indicating details about last transition.
+			message?: string
 
-				// Unique, one-word, CamelCase reason for the condition's last transition.
-				reason?: string
+			// Unique, one-word, CamelCase reason for the condition's last transition.
+			reason?: string
 
-				// Status is the status of the condition.
-				// Can be True, False, Unknown.
-				status?: string
+			// Status is the status of the condition.
+			// Can be True, False, Unknown.
+			status?: string
 
-				// Type is the type of the condition.
-				type?: string
-			}]
+			// Type is the type of the condition.
+			type?: string
+		}]
 
 		// CreationTime is the latest member creation time, set when the group
 		// becomes Ready.
@@ -115,25 +109,24 @@ package v1beta2
 		// Members is the observed state of every member, one entry per spec
 		// member. It is the primary debugging signal: each entry carries the
 		// member's last error and creation time.
-		members?:
-			null | [...{
-				// CreationTime is the engine snapshot creation time, mirrored from the
-				// member Snapshot. It is kept when the member is later lost.
-				creationTime?: string
+		members?: null | [...{
+			// CreationTime is the engine snapshot creation time, mirrored from the
+			// member Snapshot. It is kept when the member is later lost.
+			creationTime?: string
 
-				// Error is the last member error. A member Snapshot CR that disappeared
-				// after the group became Ready is recorded with the synthetic error
-				// "member snapshot deleted"; an unusable member keeps its own mirrored
-				// error.
-				error?: string
+			// Error is the last member error. A member Snapshot CR that disappeared
+			// after the group became Ready is recorded with the synthetic error
+			// "member snapshot deleted"; an unusable member keeps its own mirrored
+			// error.
+			error?: string
 
-				// ReadyToUse mirrors the member Snapshot while the group is InProgress.
-				// After the group is Ready, a member later deleted or unusable is recorded
-				// here as false: member entries always tell the per-member truth.
-				readyToUse?:   bool
-				snapshotName!: string
-				volumeName!:   string
-			}]
+			// ReadyToUse mirrors the member Snapshot while the group is InProgress.
+			// After the group is Ready, a member later deleted or unusable is recorded
+			// here as false: member entries always tell the per-member truth.
+			readyToUse?:   bool
+			snapshotName!: string
+			volumeName!:   string
+		}]
 
 		// OwnerID is the ID of the node that owns this SnapshotGroup.
 		ownerID?: string
@@ -155,9 +148,7 @@ package v1beta2
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "SnapshotGroup"

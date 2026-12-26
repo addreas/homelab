@@ -2,11 +2,12 @@ package v1beta1
 
 import (
 	"time"
+	"list"
 	"strings"
 )
 
 #VMAlertmanager: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -32,9 +33,7 @@ import (
 		additionalPeers?: [...string]
 
 		// Affinity If specified, the pod's scheduling constraints.
-		affinity?: {
-			...
-		}
+		affinity?: {...}
 
 		// ArbitraryFSAccessThroughSMs configures whether configuration
 		// can contain paths to arbitrary files on the file system
@@ -61,9 +60,7 @@ import (
 			// Standard object's metadata.
 			// More info:
 			// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
-			metadata?: {
-				...
-			}
+			metadata?: {...}
 
 			// spec defines the desired characteristics of a volume requested by a pod author.
 			// More info: https://kubernetes.io/docs/concepts/storage/persistent-volumes#persistentvolumeclaims
@@ -145,13 +142,17 @@ import (
 				resources?: {
 					// Limits describes the maximum amount of compute resources allowed.
 					// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-					limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					limits?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// Requests describes the minimum amount of compute resources required.
 					// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 					// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 					// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-					requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					requests?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 				}
 
 				// selector is a label query over volumes to consider for binding.
@@ -272,10 +273,14 @@ import (
 				// only is responsible for resizing capacity of the volume, should ignore PVC
 				// updates that change other valid
 				// resources associated with PVC.
-				allocatedResources?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				allocatedResources?: [string]: matchN(>=1, [int, string]) &
+				(int |
+					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 				// capacity represents the actual resources of the underlying volume.
-				capacity?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				capacity?: [string]: matchN(>=1, [int, string]) &
+				(int |
+					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 				// conditions is the current Condition of persistent volume claim. If underlying
 				// persistent volume is being
@@ -318,7 +323,7 @@ import (
 					// conditions is the set of adverse conditions reported by
 					// the CSI controller plugin. An empty list means no adverse condition.
 					// At most 16 conditions may be reported.
-					healthConditions?: [...{
+					healthConditions?: list.MaxItems(16) & [...{
 						// message is a human-readable description.
 						// Maximum permitted length of a message is 1024 bytes.
 						message?: string
@@ -326,14 +331,18 @@ import (
 						// reason is a brief CamelCase machine-parseable reason.
 						// Together with status it forms the unique identity of a condition entry.
 						// Maximum permitted length of a reason is 256 bytes.
-						reason!: string
+						reason!: strings.MinRunes(
+							1,
+						)
 
 						// status is the machine-parseable health category.
 						// Possible values:
 						// - "Inaccessible": the volume cannot be accessed.
 						// - "DataLoss": data loss has been detected on the volume.
 						// - "Degraded": the volume is functioning with reduced capability.
-						status!: "DataLoss" | "Degraded" | "Inaccessible"
+						status!: ("DataLoss" | "Degraded" | "Inaccessible") & strings.MinRunes(
+							1,
+						)
 					}]
 
 					// lastTransitionTime is when the current set of conditions first appeared.
@@ -473,13 +482,17 @@ import (
 
 			// Limits describes the maximum amount of compute resources allowed.
 			// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-			limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			limits?: [string]: matchN(>=1, [int, string]) &
+			(int |
+				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 			// Requests describes the minimum amount of compute resources required.
 			// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 			// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 			// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-			requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			requests?: [string]: matchN(>=1, [int, string]) &
+			(int |
+				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 		}
 
 		// ConfigSecret is the name of a Kubernetes Secret in the same namespace as the
@@ -552,9 +565,7 @@ import (
 		// Specifies the DNS parameters of a pod.
 		// Parameters specified here will be merged to the generated DNS
 		// configuration based on DNSPolicy.
-		dnsConfig?: {
-			...
-		}
+		dnsConfig?: {...}
 
 		// DNSPolicy sets DNS policy for the pod
 		dnsPolicy?: string
@@ -574,6 +585,502 @@ import (
 		// It allows to make some set of labels required for alerts.
 		// https://prometheus.io/docs/alerting/latest/configuration/#matcher
 		enforcedTopRouteMatchers?: [...string]
+
+		// EventRecorder defines the event_recorder config section of Alertmanager,
+		// which records notification pipeline events to one or more outputs.
+		eventRecorder?: {
+			// FileOutputs defines JSONL file outputs to append recorded events to.
+			fileOutputs?: [...{
+				// Path is the JSONL file to append events to on the vmalertmanager container's
+				// filesystem. Created if absent.
+				path!: string
+			}]
+
+			// KafkaOutputs defines Kafka outputs to produce recorded events to.
+			kafkaOutputs?: [...{
+				// Acks controls the producer acknowledgement level. Defaults to "leader" when not set.
+				acks?: "none" | "leader" | "all"
+
+				// Brokers is the list of Kafka seed brokers in host:port form.
+				brokers!: [...string]
+
+				// BufferSize is the capacity of the local channel between the event recorder
+				// dispatcher and the Kafka producer. Defaults to 1024 when not set.
+				bufferSize?: int32 & int & >=0
+
+				// ClientID is reported to the Kafka brokers. Defaults to "alertmanager" when not set.
+				clientID?: string
+
+				// Compression selects the producer compression codec. Defaults to no compression when not set.
+				compression?: "none" | "gzip" | "snappy" | "lz4" | "zstd"
+
+				// Format selects the on-the-wire encoding of each event value. Defaults to "json" when not set.
+				format?: "json" | "protobuf"
+
+				// TLSConfig configures TLS for the Kafka broker connection. If unset, PLAINTEXT is used.
+				tlsConfig?: {
+					// CAFile defines path to the pre-mounted file with CA
+					// mutually exclusive with CASecretRef
+					ca_file?: string
+
+					// CA defines reference for secret with CA content under given key
+					// mutually exclusive with CAFile
+					ca_secret_ref?: {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
+
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
+
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
+
+					// CertFile defines path to the pre-mounted file with certificate
+					// mutually exclusive with CertSecretRef
+					cert_file?: string
+
+					// CertSecretRef defines reference for secret with certificate content under given key
+					// mutually exclusive with CertFile
+					cert_secret_ref?: {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
+
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
+
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
+
+					// Cert defines reference for secret with CA content under given key
+					// mutually exclusive with CertFile
+					insecure_skip_verify?: bool
+
+					// KeyFile defines path to the pre-mounted file with certificate key
+					// mutually exclusive with KeySecretRef
+					key_file?: string
+
+					// Key defines reference for secret with certificate key content under given key
+					// mutually exclusive with KeyFile
+					key_secret_ref?: {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
+
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
+
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
+
+					// ServerName indicates a name of a server
+					server_name?: string
+				}
+
+				// Topic is the Kafka topic to produce events to.
+				topic!: string
+			}]
+
+			// StdoutOutput enables writing recorded events as newline-delimited JSON to stdout.
+			// This is the recommended output for container deployments, where stdout is
+			// captured by the runtime log driver.
+			stdoutOutput?: bool
+
+			// WebhookOutputs defines HTTP webhook outputs to POST recorded events to.
+			webhookOutputs?: [...{
+				// Batch enables sending events as JSON arrays instead of individual objects.
+				// Requires Alertmanager v0.34.0+, as do the other batch settings.
+				batch?: bool
+
+				// BatchFlushInterval is the maximum time an incomplete batch waits. Defaults to 100ms when not set.
+				batchFlushInterval?: string
+
+				// BatchMaxBytes is the soft maximum encoded request size. Defaults to 1 MiB when not set.
+				batchMaxBytes?: int32 & int & >=0
+
+				// BatchMaxEvents is the maximum number of events in one request. Defaults to 100 when not set.
+				batchMaxEvents?: int32 & int & >=0
+
+				// HTTPConfig configures the HTTP client used for webhook delivery.
+				httpConfig?: {
+					// Authorization header configuration for the client.
+					// This is mutually exclusive with BasicAuth and is only available starting from
+					// Alertmanager v0.22+.
+					authorization?: {
+						// Reference to the secret with value for authorization
+						credentials?: {
+							// The key of the secret to select from. Must be a valid secret key.
+							key!: string
+
+							// Name of the referent.
+							// This field is effectively required, but due to backwards compatibility is
+							// allowed to be empty. Instances of this type with an empty value here are
+							// almost certainly wrong.
+							// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+							name?: string
+
+							// Specify whether the Secret or its key must be defined
+							optional?: bool
+						}
+
+						// File with value for authorization
+						credentialsFile?: string
+
+						// Type of authorization, default to bearer
+						type?: string
+					}
+
+					// BasicAuth for the client.
+					basic_auth?: {
+						// Password defines reference for secret with password value
+						// The secret needs to be in the same namespace as scrape object
+						password?: {
+							// The key of the secret to select from. Must be a valid secret key.
+							key!: string
+
+							// Name of the referent.
+							// This field is effectively required, but due to backwards compatibility is
+							// allowed to be empty. Instances of this type with an empty value here are
+							// almost certainly wrong.
+							// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+							name?: string
+
+							// Specify whether the Secret or its key must be defined
+							optional?: bool
+						}
+
+						// PasswordFile defines path to password file at disk
+						// must be pre-mounted
+						password_file?: string
+
+						// Username defines reference for secret with username value
+						// The secret needs to be in the same namespace as scrape object
+						username?: {
+							// The key of the secret to select from. Must be a valid secret key.
+							key!: string
+
+							// Name of the referent.
+							// This field is effectively required, but due to backwards compatibility is
+							// allowed to be empty. Instances of this type with an empty value here are
+							// almost certainly wrong.
+							// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+							name?: string
+
+							// Specify whether the Secret or its key must be defined
+							optional?: bool
+						}
+					}
+
+					// BearerTokenFile defines filename for bearer token, it must be mounted to pod.
+					bearer_token_file?: string
+
+					// The secret's key that contains the bearer token
+					// It must be at them same namespace as CRD
+					bearer_token_secret?: {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
+
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
+
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
+
+					// FollowRedirects controls redirects for scraping.
+					follow_redirects?: bool
+
+					// HTTPHeaders defines custom HTTP headers to be sent along with each request.
+					// Only supported starting from Alertmanager v0.28.0; ignored by older versions.
+					http_headers?: [string]: {
+						// Files are paths on the vmalertmanager container's filesystem to read header values from.
+						files?: [...string]
+
+						// Secrets are header values read from Kubernetes Secrets.
+						secrets?: [...{
+							// The key of the secret to select from. Must be a valid secret key.
+							key!: string
+
+							// Name of the referent.
+							// This field is effectively required, but due to backwards compatibility is
+							// allowed to be empty. Instances of this type with an empty value here are
+							// almost certainly wrong.
+							// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+							name?: string
+
+							// Specify whether the Secret or its key must be defined
+							optional?: bool
+						}]
+
+						// Values are literal header values to send as-is.
+						values?: [...string]
+					}
+
+					// NoProxy defines a comma-separated string that can contain IPs, CIDR notation,
+					// domain names that should be excluded from proxying.
+					// IP and domain names can contain port numbers.
+					noProxy?: string
+
+					// OAuth2 client credentials used to fetch a token for the targets.
+					oauth2?: {
+						// The secret or configmap containing the OAuth2 client id
+						client_id!: {
+							// ConfigMap containing data to use for the targets.
+							configMap?: {
+								// The key to select from the ConfigMap's Data field.
+								// Keys in the BinaryData field are not currently propagated to container env vars.
+								key!: string
+
+								// Name of the referent.
+								// This field is effectively required, but due to backwards compatibility is
+								// allowed to be empty. Instances of this type with an empty value here are
+								// almost certainly wrong.
+								// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+								name?: string
+
+								// Specify whether the ConfigMap or its key must be defined
+								optional?: bool
+							}
+
+							// Secret containing data to use for the targets.
+							secret?: {
+								// The key of the secret to select from. Must be a valid secret key.
+								key!: string
+
+								// Name of the referent.
+								// This field is effectively required, but due to backwards compatibility is
+								// allowed to be empty. Instances of this type with an empty value here are
+								// almost certainly wrong.
+								// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+								name?: string
+
+								// Specify whether the Secret or its key must be defined
+								optional?: bool
+							}
+						}
+
+						// The secret containing the OAuth2 client secret
+						client_secret?: {
+							// The key of the secret to select from. Must be a valid secret key.
+							key!: string
+
+							// Name of the referent.
+							// This field is effectively required, but due to backwards compatibility is
+							// allowed to be empty. Instances of this type with an empty value here are
+							// almost certainly wrong.
+							// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+							name?: string
+
+							// Specify whether the Secret or its key must be defined
+							optional?: bool
+						}
+
+						// ClientSecretFile defines path for client secret file.
+						client_secret_file?: string
+
+						// Parameters to append to the token URL
+						endpoint_params?: [string]: string
+
+						// The proxy URL for token_url connection
+						// Is only supported by Scrape objects family
+						proxy_url?: string
+
+						// OAuth2 scopes used for the token request
+						scopes?: [...string]
+
+						// TLSConfig for token_url connection
+						// Is only supported by Scrape objects family
+						tls_config?: null | bool | number | string | [...] | {...}
+
+						// The URL to fetch the token from
+						token_url!: strings.MinRunes(
+							1,
+						)
+					}
+
+					// ProxyConnectHeader optionally specifies headers to send to proxies during CONNECT requests.
+					proxyConnectHeader?: [string]: [...{
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
+
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
+
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}]
+
+					// ProxyFromEnvironment defines whether to use the proxy configuration defined
+					// by environment variables (HTTP_PROXY, HTTPS_PROXY, and NO_PROXY).
+					proxyFromEnvironment?: bool
+
+					// ProxyUrl defines the HTTP proxy server to use.
+					proxyURL?: =~"^(http|https|socks5)://.+$"
+
+					// TLS configuration for the client.
+					tls_config?: {
+						// Struct containing the CA cert to use for the targets.
+						ca?: {
+							// ConfigMap containing data to use for the targets.
+							configMap?: {
+								// The key to select from the ConfigMap's Data field.
+								// Keys in the BinaryData field are not currently propagated to container env vars.
+								key!: string
+
+								// Name of the referent.
+								// This field is effectively required, but due to backwards compatibility is
+								// allowed to be empty. Instances of this type with an empty value here are
+								// almost certainly wrong.
+								// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+								name?: string
+
+								// Specify whether the ConfigMap or its key must be defined
+								optional?: bool
+							}
+
+							// Secret containing data to use for the targets.
+							secret?: {
+								// The key of the secret to select from. Must be a valid secret key.
+								key!: string
+
+								// Name of the referent.
+								// This field is effectively required, but due to backwards compatibility is
+								// allowed to be empty. Instances of this type with an empty value here are
+								// almost certainly wrong.
+								// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+								name?: string
+
+								// Specify whether the Secret or its key must be defined
+								optional?: bool
+							}
+						}
+
+						// Path to the CA cert in the container to use for the targets.
+						caFile?: string
+
+						// Struct containing the client cert file for the targets.
+						cert?: {
+							// ConfigMap containing data to use for the targets.
+							configMap?: {
+								// The key to select from the ConfigMap's Data field.
+								// Keys in the BinaryData field are not currently propagated to container env vars.
+								key!: string
+
+								// Name of the referent.
+								// This field is effectively required, but due to backwards compatibility is
+								// allowed to be empty. Instances of this type with an empty value here are
+								// almost certainly wrong.
+								// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+								name?: string
+
+								// Specify whether the ConfigMap or its key must be defined
+								optional?: bool
+							}
+
+							// Secret containing data to use for the targets.
+							secret?: {
+								// The key of the secret to select from. Must be a valid secret key.
+								key!: string
+
+								// Name of the referent.
+								// This field is effectively required, but due to backwards compatibility is
+								// allowed to be empty. Instances of this type with an empty value here are
+								// almost certainly wrong.
+								// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+								name?: string
+
+								// Specify whether the Secret or its key must be defined
+								optional?: bool
+							}
+						}
+
+						// Path to the client cert file in the container for the targets.
+						certFile?: string
+
+						// Disable target certificate validation.
+						insecureSkipVerify?: bool
+
+						// Path to the client key file in the container for the targets.
+						keyFile?: string
+
+						// Secret containing the client key file for the targets.
+						keySecret?: {
+							// The key of the secret to select from. Must be a valid secret key.
+							key!: string
+
+							// Name of the referent.
+							// This field is effectively required, but due to backwards compatibility is
+							// allowed to be empty. Instances of this type with an empty value here are
+							// almost certainly wrong.
+							// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+							name?: string
+
+							// Specify whether the Secret or its key must be defined
+							optional?: bool
+						}
+
+						// Used to verify the hostname for the targets.
+						serverName?: string
+					}
+				}
+
+				// MaxRetries is the maximum number of delivery attempts per event. Defaults to 3 when not set or 0.
+				// Set to 1 to disable retries.
+				maxRetries?: int32 & int & >=0
+
+				// RetryBackoff is the base backoff between retry attempts. Defaults to 500ms when not set.
+				// Successive attempts use exponential backoff (base * 2^attempt).
+				retryBackoff?: string
+
+				// Timeout for webhook HTTP requests. Defaults to 10s when not set.
+				timeout?: string
+
+				// URL to POST each event to,
+				// one of `url` and `urlSecret` must be defined.
+				url?: string
+
+				// URLSecret defines secret name and key at the CRD namespace. It must contain the webhook URL.
+				// one of `url` and `urlSecret` must be defined.
+				urlSecret?: {
+					// The key of the secret to select from. Must be a valid secret key.
+					key!: string
+
+					// Name of the referent.
+					// This field is effectively required, but due to backwards compatibility is
+					// allowed to be empty. Instances of this type with an empty value here are
+					// almost certainly wrong.
+					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+					name?: string
+
+					// Specify whether the Secret or its key must be defined
+					optional?: bool
+				}
+
+				// Workers is the number of concurrent delivery goroutines. Defaults to 4 when not set.
+				workers?: int32 & int & >=0
+			}]
+		}
 
 		// ExternalURL the VMAlertmanager instances will be available under. This is
 		// necessary to generate correct URLs. This is necessary if VMAlertmanager is not
@@ -874,9 +1381,7 @@ import (
 		listenLocal?: bool
 
 		// LivenessProbe that will be added to CR pod
-		livenessProbe?: {
-			...
-		}
+		livenessProbe?: {...}
 
 		// LogFormat for VMAlertmanager to be configured with.
 		logFormat?: "logfmt" | "json"
@@ -1210,9 +1715,7 @@ import (
 		}]
 
 		// ReadinessProbe that will be added to CR pod
-		readinessProbe?: {
-			...
-		}
+		readinessProbe?: {...}
 
 		// ReplicaCount is the expected size of the Application.
 		replicaCount?: int32 & int
@@ -1242,13 +1745,17 @@ import (
 
 			// Limits describes the maximum amount of compute resources allowed.
 			// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-			limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			limits?: [string]: matchN(>=1, [int, string]) &
+			(int |
+				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 			// Requests describes the minimum amount of compute resources required.
 			// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 			// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 			// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-			requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			requests?: [string]: matchN(>=1, [int, string]) &
+			(int |
+				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 		}
 
 		// Retention Time duration VMAlertmanager shall retain data for. Default is '120h',
@@ -1286,9 +1793,7 @@ import (
 
 		// SecurityContext holds pod-level security attributes and common container settings.
 		// This defaults to the default PodSecurityContext.
-		securityContext?: {
-			...
-		}
+		securityContext?: {...}
 
 		// SelectAllByDefault changes default behavior for empty CRD selectors, such ConfigSelector.
 		// with selectAllByDefault: true and undefined ConfigSelector and ConfigNamespaceSelector
@@ -1300,9 +1805,7 @@ import (
 		serviceAccountName?: string
 
 		// ServiceScrapeSpec that will be added to vmalertmanager VMServiceScrape spec
-		serviceScrapeSpec?: {
-			...
-		}
+		serviceScrapeSpec?: {...}
 
 		// ServiceSpec that will be added to vmalertmanager service spec
 		serviceSpec?: {
@@ -1331,9 +1834,7 @@ import (
 
 			// ServiceSpec describes the attributes that a user creates on a service.
 			// More info: https://kubernetes.io/docs/concepts/services-networking/service/
-			spec!: {
-				...
-			}
+			spec!: {...}
 
 			// UseAsDefault applies changes from given service definition to the main object Service
 			// Changing from headless service to clusterIP or loadbalancer may break
@@ -1342,9 +1843,7 @@ import (
 		}
 
 		// StartupProbe that will be added to CR pod
-		startupProbe?: {
-			...
-		}
+		startupProbe?: {...}
 
 		// Storage is the definition of how storage will be used by the VMAlertmanager
 		// instances.
@@ -1375,7 +1874,9 @@ import (
 				// the SizeLimit specified here and the sum of memory limits of all containers in a pod.
 				// The default is nil which means that the limit is undefined.
 				// More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir
-				sizeLimit?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				sizeLimit?: matchN(>=1, [int, string]) &
+				(int |
+					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 			}
 
 			// A PVC spec to be used by the StatefulSets/Deployments.
@@ -1498,13 +1999,17 @@ import (
 					resources?: {
 						// Limits describes the maximum amount of compute resources allowed.
 						// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-						limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						limits?: [string]: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// Requests describes the minimum amount of compute resources required.
 						// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 						// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 						// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-						requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						requests?: [string]: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 					}
 
 					// selector is a label query over volumes to consider for binding.
@@ -1625,10 +2130,14 @@ import (
 					// only is responsible for resizing capacity of the volume, should ignore PVC
 					// updates that change other valid
 					// resources associated with PVC.
-					allocatedResources?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					allocatedResources?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// capacity represents the actual resources of the underlying volume.
-					capacity?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					capacity?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// conditions is the current Condition of persistent volume claim. If underlying
 					// persistent volume is being
@@ -1671,7 +2180,7 @@ import (
 						// conditions is the set of adverse conditions reported by
 						// the CSI controller plugin. An empty list means no adverse condition.
 						// At most 16 conditions may be reported.
-						healthConditions?: [...{
+						healthConditions?: list.MaxItems(16) & [...{
 							// message is a human-readable description.
 							// Maximum permitted length of a message is 1024 bytes.
 							message?: string
@@ -1679,14 +2188,18 @@ import (
 							// reason is a brief CamelCase machine-parseable reason.
 							// Together with status it forms the unique identity of a condition entry.
 							// Maximum permitted length of a reason is 256 bytes.
-							reason!: string
+							reason!: strings.MinRunes(
+								1,
+							)
 
 							// status is the machine-parseable health category.
 							// Possible values:
 							// - "Inaccessible": the volume cannot be accessed.
 							// - "DataLoss": data loss has been detected on the volume.
 							// - "Degraded": the volume is functioning with reduced capability.
-							status!: "DataLoss" | "Degraded" | "Inaccessible"
+							status!: ("DataLoss" | "Degraded" | "Inaccessible") & strings.MinRunes(
+								1,
+							)
 						}]
 
 						// lastTransitionTime is when the current set of conditions first appeared.
@@ -1985,7 +2498,7 @@ import (
 
 					// Specifies the type of recommendations that will be computed
 					// (and possibly applied) by VPA.
-					// If not specified, the default of [ResourceCPU, ResourceMemory] will be used.
+					// If not specified, the default of [cpu, memory] will be used.
 					controlledResources?: [...string]
 
 					// Specifies which resource values should be controlled.
@@ -1994,7 +2507,9 @@ import (
 
 					// Specifies the maximum amount of resources that will be recommended
 					// for the container. The default is no maximum.
-					maxAllowed?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					maxAllowed?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// memoryAggregationIntervalCount is the number of consecutive
 					// memoryAggregationIntervals which make up the memory aggregation window.
@@ -2011,16 +2526,22 @@ import (
 
 					// Specifies the minimal amount of resources that will be recommended
 					// for the container. The default is no minimum.
-					minAllowed?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					minAllowed?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// Whether autoscaler is enabled for the container. The default is "Auto".
 					mode?: "Auto" | "Off"
 
 					// oomBumpUpRatio is the ratio to increase memory when OOM is detected.
-					oomBumpUpRatio?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					oomBumpUpRatio?: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// oomMinBumpUp is the minimum increase in memory when OOM is detected.
-					oomMinBumpUp?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					oomMinBumpUp?: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// startupBoost specifies the startup boost policy for the container.
 					// This overrides any pod-level startup boost policy.
@@ -2041,7 +2562,9 @@ import (
 							// quantity specifies the absolute resource quantity to be used as the
 							// resource request and limit during the boost phase.
 							// This field is required when Type is "Quantity".
-							quantity?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+							quantity?: matchN(>=1, [int, string]) &
+							(int |
+								=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 							// type specifies the kind of boost to apply.
 							// Supported values are: "Factor", "Quantity".
@@ -2242,9 +2765,7 @@ import (
 				316,
 			)
 		}]
-		lastAppliedSpec?: null | bool | number | string | [...] | {
-			...
-		}
+		lastAppliedSpec?: null | bool | number | string | [...] | {...}
 
 		// ObservedGeneration defines current generation picked by operator for the
 		// reconcile
@@ -2260,9 +2781,7 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "operator.victoriametrics.com/v1beta1"
 	kind:       "VMAlertmanager"

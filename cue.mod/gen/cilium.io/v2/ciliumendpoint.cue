@@ -1,7 +1,7 @@
 package v2
 
 #CiliumEndpoint: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -253,15 +253,22 @@ package v2
 		"service-account"?: string
 
 		// State is the state of the endpoint.
-		state?: "creating" | "waiting-for-identity" | "not-ready" | "waiting-to-regenerate" | "regenerating" | "restoring" | "ready" | "disconnecting" | "disconnected" | "invalid"
+		state?: "creating" |
+			"waiting-for-identity" |
+			"not-ready" |
+			"waiting-to-regenerate" |
+			"regenerating" |
+			"restoring" |
+			"ready" |
+			"disconnecting" |
+			"disconnected" |
+			"invalid"
 	}
 
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "cilium.io/v2"
 	kind:       "CiliumEndpoint"

@@ -8,7 +8,7 @@ import (
 )
 
 #CiliumGatewayClassConfig: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -90,7 +90,7 @@ import (
 		telemetry?: {
 			// AccessLogs configures Envoy access logging for generated Gateway
 			// listeners.
-			accessLogs?: list.MaxItems(8) & [...{
+			accessLogs?: list.MaxItems(8) & list.MinItems(1) & [...{
 				// Format specifies the access log output format.
 				format!: "JSON" | "Text"
 
@@ -102,19 +102,17 @@ import (
 				// The following Cilium-specific formatters are also supported:
 				// - %CILIUM_GATEWAY_NAME% -- replaced with the Gateway resource name.
 				// - %CILIUM_GATEWAY_NAMESPACE% -- replaced with the Gateway resource namespace.
-				json?: struct.MinFields(
-					1,
-				) & struct.MaxFields(
+				json?: struct.MaxFields(
 					64,
-				) & {
-					[string]: string
-				}
+				) & struct.MinFields(
+					1,
+				) & {[string]: string}
 
 				// Targets specifies the generated Envoy proxy components where access logs
 				// are emitted. If omitted, access logs are emitted for HTTP traffic only.
 				// HTTP targets Envoy HTTP connection managers. TCP targets Envoy TCP proxies,
 				// including TLS passthrough.
-				targets?: [..."HTTP" | "TCP"] & [_, ...]
+				targets?: list.MinItems(1) & [..."HTTP" | "TCP"]
 
 				// Text specifies the Envoy access log format string.
 				// It is used when Format is "Text".
@@ -129,7 +127,7 @@ import (
 				) & strings.MinRunes(
 					1,
 				)
-			}] & [_, ...]
+			}]
 		}
 	}
 
@@ -162,9 +160,11 @@ import (
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
 				1024,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				1,
-			) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+			) &
+			=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
@@ -172,16 +172,15 @@ import (
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
 				316,
-			) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+			) &
+			=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 	}
 
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "cilium.io/v2alpha1"
 	kind:       "CiliumGatewayClassConfig"

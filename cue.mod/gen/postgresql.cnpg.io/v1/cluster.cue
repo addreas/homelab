@@ -6,7 +6,7 @@ import (
 )
 
 #Cluster: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation of an object.
 	// Servers should convert recognized schemas to the latest internal value, and
@@ -673,8 +673,8 @@ import (
 
 					// Compress a backup file (a tar file per tablespace) while streaming it
 					// to the object store. Available options are empty string (no
-					// compression, default), `gzip`, `bzip2`, `lz4`, and `snappy`.
-					compression?: "bzip2" | "gzip" | "lz4" | "snappy"
+					// compression, default), `gzip`, `bzip2`, `lz4`, `snappy`, and `zstd`.
+					compression?: "bzip2" | "gzip" | "lz4" | "snappy" | "zstd"
 
 					// Whenever to force the encryption of files (if the bucket is
 					// not already configured for that).
@@ -752,6 +752,11 @@ import (
 				// Barman --history-tags option.
 				historyTags?: [string]: string
 
+				// How bucket names appear in S3 requests: `virtual` (bucket.endpoint/key),
+				// `path` (endpoint/bucket/key) or `auto` (boto3 decides, same as unset).
+				// Requires s3Credentials and Barman 3.18 or later.
+				s3AddressingStyle?: "auto" | "virtual" | "path"
+
 				// The credentials to use to upload data to S3
 				s3Credentials?: {
 					// The reference to the access key id
@@ -786,6 +791,21 @@ import (
 
 					// The references to the session key
 					sessionToken?: {
+						// The key to select
+						key!: string
+
+						// Name of the referent.
+						name!: string
+					}
+
+					// Reference to the secret holding the key for Server-Side Encryption with
+					// Customer-provided keys (SSE-C): a base64-encoded 256-bit AES key.
+					// barman-cloud uses it to encrypt the objects it uploads and to read them
+					// back. Meant for S3-compatible providers that only support SSE-C
+					// (e.g. Hetzner Object Storage). Cannot be combined with `encryption`.
+					// Works with any authentication method. Changing the key makes the
+					// existing objects unreadable: use a new `destinationPath` or `serverName`.
+					sseCustomerKey?: {
 						// The key to select
 						key!: string
 
@@ -926,6 +946,13 @@ import (
 		bootstrap?: {
 			// Bootstrap the cluster via initdb
 			initdb?: {
+				// Allows the `PUBLIC` pseudo-role to keep the `CONNECT` privilege on the
+				// `postgres` database, as PostgreSQL grants it by default. When `false`
+				// (the default), the operator revokes it when the cluster is bootstrapped.
+				// It only applies when the cluster is bootstrapped with `initdb`: the
+				// privileges of existing databases are never changed.
+				allowPublicConnectToPostgres?: bool
+
 				// Specifies the locale name when the builtin provider is used.
 				// This option requires `localeProvider` to be set to `builtin`.
 				// Available from PostgreSQL 17.
@@ -1160,6 +1187,16 @@ import (
 			// Bootstrap the cluster taking a physical backup of another compatible
 			// PostgreSQL instance
 			pg_basebackup?: {
+				// List of custom options to pass to the `pg_basebackup` command.
+				//
+				// IMPORTANT: Use with caution. The operator rejects the options it relies on,
+				// as listed in the bootstrap documentation, but it does not validate the
+				// others, and some of them may still interfere with its intended
+				// functionality or design.
+				// You are responsible for ensuring that the provided options are compatible
+				// with your environment and PostgreSQL version.
+				additionalArgs?: [...string]
+
 				// Name of the database used by the application. Default: `app`.
 				database?: string
 
@@ -1179,6 +1216,21 @@ import (
 				source!: strings.MinRunes(
 					1,
 				)
+
+				// Maps each tablespace declared in `spec.tablespaces` to its location
+				// in the source instance.
+				tablespaceMapping?: [...{
+					// Name of the tablespace, as declared in `spec.tablespaces`.
+					name!: strings.MinRunes(
+						1,
+					)
+
+					// Absolute path of the tablespace in the source instance. It must not
+					// contain the `=` or `\` characters and must be unique among the entries.
+					sourceLocation!: strings.MinRunes(
+						1,
+					)
+				}]
 			}
 
 			// Bootstrap the cluster from a backup
@@ -1460,7 +1512,9 @@ import (
 					containerName?: string
 
 					// Specifies the output format of the exposed resources, defaults to "1"
-					divisor?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					divisor?: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// Required: resource to select
 					resource!: string
@@ -1629,13 +1683,17 @@ import (
 					resources?: {
 						// Limits describes the maximum amount of compute resources allowed.
 						// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-						limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						limits?: [string]: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// Requests describes the minimum amount of compute resources required.
 						// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 						// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 						// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-						requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						requests?: [string]: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 					}
 
 					// selector is a label query over volumes to consider for binding.
@@ -1694,10 +1752,14 @@ import (
 		// volumes
 		ephemeralVolumesSizeLimit?: {
 			// Shm is the size limit of the shared memory volume
-			shm?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			shm?: matchN(>=1, [int, string]) &
+			(int |
+				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 			// TemporaryData is the size limit of the temporary data volume
-			temporaryData?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			temporaryData?: matchN(>=1, [int, string]) &
+			(int |
+				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 		}
 
 		// The list of external clusters which are used in the configuration
@@ -1775,8 +1837,8 @@ import (
 
 					// Compress a backup file (a tar file per tablespace) while streaming it
 					// to the object store. Available options are empty string (no
-					// compression, default), `gzip`, `bzip2`, `lz4`, and `snappy`.
-					compression?: "bzip2" | "gzip" | "lz4" | "snappy"
+					// compression, default), `gzip`, `bzip2`, `lz4`, `snappy`, and `zstd`.
+					compression?: "bzip2" | "gzip" | "lz4" | "snappy" | "zstd"
 
 					// Whenever to force the encryption of files (if the bucket is
 					// not already configured for that).
@@ -1854,6 +1916,11 @@ import (
 				// Barman --history-tags option.
 				historyTags?: [string]: string
 
+				// How bucket names appear in S3 requests: `virtual` (bucket.endpoint/key),
+				// `path` (endpoint/bucket/key) or `auto` (boto3 decides, same as unset).
+				// Requires s3Credentials and Barman 3.18 or later.
+				s3AddressingStyle?: "auto" | "virtual" | "path"
+
 				// The credentials to use to upload data to S3
 				s3Credentials?: {
 					// The reference to the access key id
@@ -1888,6 +1955,21 @@ import (
 
 					// The references to the session key
 					sessionToken?: {
+						// The key to select
+						key!: string
+
+						// Name of the referent.
+						name!: string
+					}
+
+					// Reference to the secret holding the key for Server-Side Encryption with
+					// Customer-provided keys (SSE-C): a base64-encoded 256-bit AES key.
+					// barman-cloud uses it to encrypt the objects it uploads and to read them
+					// back. Meant for S3-compatible providers that only support SSE-C
+					// (e.g. Hetzner Object Storage). Cannot be combined with `encryption`.
+					// Works with any authentication method. Changing the key makes the
+					// existing objects unreadable: use a new `destinationPath` or `serverName`.
+					sseCustomerKey?: {
 						// The key to select
 						key!: string
 
@@ -2097,6 +2179,13 @@ import (
 			name!: string
 		}]
 
+		// The time in seconds that is allowed for a PostgreSQL instance to stop
+		// after an immediate shutdown request (used, for example, when a primary
+		// must step down and cannot wait for a graceful shutdown). Once this time
+		// has passed with PostgreSQL still running, the instance is considered
+		// unresponsive. Default value is 30 seconds.
+		immediateShutdownTimeout?: int32 & int
+
 		// Metadata that will be inherited by all objects related to the Cluster
 		inheritedMetadata?: {
 			annotations?: [string]: string
@@ -2193,6 +2282,10 @@ import (
 
 				// Date and time after which the role's password is no longer valid.
 				// When omitted, the password will never expire (default).
+				// On a `DatabaseRole` whose password the operator generates with a
+				// `password.duration`, this is controlled by the operator instead: the role
+				// is valid until the generated password expires, and setting `validUntil`
+				// explicitly is rejected.
 				validUntil?: time.Time
 			}]
 
@@ -2528,11 +2621,17 @@ import (
 		// The target value for the synchronous replication quorum, that can be
 		// decreased if the number of ready standbys is lower than this.
 		// Undefined or 0 disable synchronous replication.
+		//
+		// Deprecated: this field will be removed in CloudNativePG 1.33.0.
+		// Use `.spec.postgresql.synchronous` instead.
 		maxSyncReplicas?: int & >=0
 
 		// Minimum number of instances required in synchronous replication with the
 		// primary. Undefined or 0 allow writes to complete when no standby is
 		// available.
+		//
+		// Deprecated: this field will be removed in CloudNativePG 1.33.0.
+		// Use `.spec.postgresql.synchronous` instead.
 		minSyncReplicas?: int & >=0
 
 		// The configuration of the monitoring infrastructure of this cluster
@@ -2585,7 +2684,28 @@ import (
 				// `DropEqual` and `KeepEqual` actions require Prometheus >= v2.41.0.
 				//
 				// Default: "Replace"
-				action?: "replace" | "Replace" | "keep" | "Keep" | "drop" | "Drop" | "hashmod" | "HashMod" | "labelmap" | "LabelMap" | "labeldrop" | "LabelDrop" | "labelkeep" | "LabelKeep" | "lowercase" | "Lowercase" | "uppercase" | "Uppercase" | "keepequal" | "KeepEqual" | "dropequal" | "DropEqual"
+				action?: "replace" |
+					"Replace" |
+					"keep" |
+					"Keep" |
+					"drop" |
+					"Drop" |
+					"hashmod" |
+					"HashMod" |
+					"labelmap" |
+					"LabelMap" |
+					"labeldrop" |
+					"LabelDrop" |
+					"labelkeep" |
+					"LabelKeep" |
+					"lowercase" |
+					"Lowercase" |
+					"uppercase" |
+					"Uppercase" |
+					"keepequal" |
+					"KeepEqual" |
+					"dropequal" |
+					"DropEqual"
 
 				// modulus to take of the hash of the source label values.
 				//
@@ -2629,7 +2749,28 @@ import (
 				// `DropEqual` and `KeepEqual` actions require Prometheus >= v2.41.0.
 				//
 				// Default: "Replace"
-				action?: "replace" | "Replace" | "keep" | "Keep" | "drop" | "Drop" | "hashmod" | "HashMod" | "labelmap" | "LabelMap" | "labeldrop" | "LabelDrop" | "labelkeep" | "LabelKeep" | "lowercase" | "Lowercase" | "uppercase" | "Uppercase" | "keepequal" | "KeepEqual" | "dropequal" | "DropEqual"
+				action?: "replace" |
+					"Replace" |
+					"keep" |
+					"Keep" |
+					"drop" |
+					"Drop" |
+					"hashmod" |
+					"HashMod" |
+					"labelmap" |
+					"LabelMap" |
+					"labeldrop" |
+					"LabelDrop" |
+					"labelkeep" |
+					"LabelKeep" |
+					"lowercase" |
+					"Lowercase" |
+					"uppercase" |
+					"Uppercase" |
+					"keepequal" |
+					"KeepEqual" |
+					"dropequal" |
+					"DropEqual"
 
 				// modulus to take of the hash of the source label values.
 				//
@@ -2896,7 +3037,8 @@ import (
 			// via the ${podselector:NAME} syntax in the address field.
 			name!: strings.MinRunes(
 				1,
-			) & =~"^[a-z]([a-z0-9_-]*[a-z0-9])?$"
+			) &
+			=~"^[a-z]([a-z0-9_-]*[a-z0-9])?$"
 
 			// Selector is a label selector that identifies the pods whose IPs
 			// should be resolved. Only pods in the Cluster's namespace are considered.
@@ -2958,7 +3100,8 @@ import (
 					// PostgreSQL process.
 					name!: strings.MinRunes(
 						1,
-					) & =~"^[a-zA-Z_][a-zA-Z0-9_]*$"
+					) &
+					=~"^[a-zA-Z_][a-zA-Z0-9_]*$"
 
 					// Value of the environment variable. CloudNativePG performs a direct
 					// replacement of this value, with support for placeholder expansion.
@@ -3009,9 +3152,11 @@ import (
 				// extension's Kubernetes Volume name (capped at 63 characters).
 				name!: strings.MaxRunes(
 					59,
-				) & strings.MinRunes(
+				) &
+				strings.MinRunes(
 					1,
-				) & =~"^[a-z0-9]([-a-z0-9_]*[a-z0-9])?$"
+				) &
+				=~"^[a-z0-9]([-a-z0-9_]*[a-z0-9])?$"
 			}]
 
 			// Options to specify LDAP configuration
@@ -3093,6 +3238,12 @@ import (
 			// Requirements to be met by sync replicas. This will affect how the
 			// "synchronous_standby_names" parameter will be
 			// set up.
+			//
+			// This field only applies to the legacy synchronous replication method.
+			//
+			// Deprecated: this field will be removed in CloudNativePG 1.33.0, along
+			// with the method. Use the failure domain options of
+			// `.spec.postgresql.synchronous` instead.
 			syncReplicaElectionConstraint?: {
 				// This flag enables the constraints for sync replicas
 				enabled!: bool
@@ -3129,9 +3280,44 @@ import (
 				// 'first' (priority-based synchronous replication) as values.
 				method!: "any" | "first"
 
+				// NodeFailureDomainKeys is a list of Node label keys used to define
+				// failure domains. The values are read exclusively from the labels of the
+				// Node hosting each instance Pod: when a Node cannot be found (for
+				// example, drained or deleted after the Pod was scheduled), the whole
+				// topology extraction fails and the constraint is not applied. When set,
+				// the operator selects synchronous replicas from instances running on
+				// nodes whose label values differ from the primary's node for all the
+				// specified keys, so that synchronous replication spans failure domains
+				// such as availability zones or regions.
+				// When the replicas in failure domains different from the primary's are
+				// not enough to satisfy the configured number of synchronous standbys,
+				// the constraint is not applied and synchronous replicas are selected as
+				// if this field were not set.
+				// Mutually exclusive with `podFailureDomainKeys`.
+				nodeFailureDomainKeys?: [...string]
+
 				// Specifies the number of synchronous standby servers that
 				// transactions must wait for responses from.
 				number!: int
+
+				// PodFailureDomainKeys is a list of Pod label keys used to define failure
+				// domains. The values are read exclusively from the labels of each
+				// instance Pod: a listed label that is not present on the Pod makes the
+				// whole topology extraction fail, so that the constraint is not applied,
+				// and the Node hosting the Pod is never consulted. When
+				// set, the operator selects synchronous replicas from instances whose
+				// label values differ from the primary's for all the specified keys, so
+				// that synchronous replication spans failure domains such as availability
+				// zones or regions. Starting from Kubernetes 1.35, the
+				// `topology.kubernetes.io/zone` and `topology.kubernetes.io/region`
+				// labels are automatically copied from the Node onto each Pod at
+				// scheduling time.
+				// When the replicas in failure domains different from the primary's are
+				// not enough to satisfy the configured number of synchronous standbys,
+				// the constraint is not applied and synchronous replicas are selected as
+				// if this field were not set.
+				// Mutually exclusive with `nodeFailureDomainKeys`.
+				podFailureDomainKeys?: [...string]
 
 				// A user-defined list of application names to be added to
 				// `synchronous_standby_names` after local cluster pods (the order is
@@ -3206,18 +3392,20 @@ import (
 				// More info: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle#container-probes
 				initialDelaySeconds?: int32 & int
 
-				// Configure the feature that extends the liveness probe for a primary
-				// instance. In addition to the basic checks, this reports whether the
-				// primary is isolated from the Kubernetes API server and from its
-				// replicas, so the kubelet restarts it through the normal
-				// container-termination path (a smart shutdown, bounded by
-				// `.spec.smartShutdownTimeout`) when a network partition or API
-				// unavailability is detected. Enabled by default.
+				// Configure the primary isolation check, which stops a primary whose
+				// primary lease has gone past its renew deadline without a successful
+				// renewal, when at least one other instance is unreachable or names a
+				// different target primary, so that it stops accepting writes it can no
+				// longer safely serve. Its reaction time is set by the `primaryLease`
+				// timings and by `requestTimeout`, not by the liveness probe settings this
+				// stanza lives under. Enabled by default.
 				isolationCheck?: {
 					// Timeout in milliseconds for connections during the primary isolation check
 					connectionTimeout?: int
 
-					// Whether primary isolation checking is enabled for the liveness probe
+					// Whether primary isolation checking is enabled. When disabled, an
+					// isolated primary is not stopped, but a primary that reaches a peer
+					// reporting a different target primary still is.
 					enabled?: bool
 
 					// Timeout in milliseconds for requests during the primary isolation check
@@ -3261,7 +3449,9 @@ import (
 				initialDelaySeconds?: int32 & int
 
 				// Lag limit. Used only for `streaming` strategy
-				maximumLag?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				maximumLag?: matchN(>=1, [int, string]) &
+				(int |
+					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 				// How often (in seconds) to perform the probe.
 				// Default to 10 seconds. Minimum value is 1.
@@ -3303,7 +3493,9 @@ import (
 				initialDelaySeconds?: int32 & int
 
 				// Lag limit. Used only for `streaming` strategy
-				maximumLag?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				maximumLag?: matchN(>=1, [int, string]) &
+				(int |
+					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 				// How often (in seconds) to perform the probe.
 				// Default to 10 seconds. Minimum value is 1.
@@ -3498,7 +3690,9 @@ import (
 							containerName?: string
 
 							// Specifies the output format of the exposed resources, defaults to "1"
-							divisor?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+							divisor?: matchN(>=1, [int, string]) &
+							(int |
+								=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 							// Required: resource to select
 							resource!: string
@@ -3797,14 +3991,23 @@ import (
 
 			// Limits describes the maximum amount of compute resources allowed.
 			// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-			limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			limits?: [string]: matchN(>=1, [int, string]) &
+			(int |
+				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 			// Requests describes the minimum amount of compute resources required.
 			// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 			// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 			// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-			requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			requests?: [string]: matchN(>=1, [int, string]) &
+			(int |
+				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 		}
+
+		// How changes to `resources` reach running instances: `recreate`
+		// (default) rolls the Pods, `inPlace` resizes them when possible and
+		// rolls them otherwise. `inPlace` requires Kubernetes 1.33 or later.
+		resourcesUpdateStrategy?: "recreate" | "inPlace"
 
 		// If specified, the pod will be dispatched by specified Kubernetes
 		// scheduler. If not specified, the pod will be dispatched by the default
@@ -3986,7 +4189,8 @@ import (
 		// Mutually exclusive with ServiceAccountTemplate.
 		serviceAccountName?: strings.MaxRunes(
 			253,
-		) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+		) &
+		=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 		// Configure the generation of the service account
 		serviceAccountTemplate?: {
@@ -4013,7 +4217,9 @@ import (
 		// The time in seconds that controls the window of time reserved for the smart
 		// shutdown of Postgres to complete.
 		// Make sure you reserve enough time for the operator to request a fast shutdown of Postgres
-		// (that is: `stopDelay` - `smartShutdownTimeout`). Default is 180 seconds.
+		// (that is: `stopDelay` - `smartShutdownTimeout`). The default is 0 seconds, which
+		// skips the smart shutdown and requests a fast shutdown right away.
+		// Before version 1.31, the default was 180 seconds.
 		smartShutdownTimeout?: int32 & int
 
 		// The time in seconds that is allowed for a PostgreSQL instance to
@@ -4107,13 +4313,17 @@ import (
 				resources?: {
 					// Limits describes the maximum amount of compute resources allowed.
 					// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-					limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					limits?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// Requests describes the minimum amount of compute resources required.
 					// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 					// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 					// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-					requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					requests?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 				}
 
 				// selector is a label query over volumes to consider for binding.
@@ -4282,13 +4492,17 @@ import (
 					resources?: {
 						// Limits describes the maximum amount of compute resources allowed.
 						// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-						limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						limits?: [string]: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// Requests describes the minimum amount of compute resources required.
 						// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 						// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 						// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-						requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						requests?: [string]: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 					}
 
 					// selector is a label query over volumes to consider for binding.
@@ -4580,13 +4794,17 @@ import (
 				resources?: {
 					// Limits describes the maximum amount of compute resources allowed.
 					// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-					limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					limits?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// Requests describes the minimum amount of compute resources required.
 					// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 					// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 					// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-					requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					requests?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 				}
 
 				// selector is a label query over volumes to consider for binding.
@@ -4747,9 +4965,11 @@ import (
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
 				1024,
-			) & strings.MinRunes(
+			) &
+			strings.MinRunes(
 				1,
-			) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+			) &
+			=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
@@ -4757,7 +4977,8 @@ import (
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
 				316,
-			) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+			) &
+			=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 
 		// The list of resource versions of the configmaps,
@@ -4789,6 +5010,46 @@ import (
 		// TimeLineID, Latest checkpoint's REDO location, Latest checkpoint's REDO
 		// WAL file, and Time of latest checkpoint
 		demotionToken?: string
+
+		// DivergedInstances reports the non-primary instances that replayed WAL
+		// past the point where the current primary's timeline forked away from
+		// theirs, so they can never follow it again. Each instance detects this
+		// from its own pg_wal. The operator fences it and drops its replication
+		// slot on the primary. The entry is removed when the instance stops
+		// reporting a divergence or, once parked, when its PGDATA PVC is replaced
+		// or removed.
+		divergedInstances?: [string]: {
+			// DetectedAt is when the divergence was first reported.
+			detectedAt!: string
+
+			// ForkLSN is where PrimaryTimeLineID forked away from TimeLineID. Empty
+			// when TimeLineID is not an ancestor of PrimaryTimeLineID at all.
+			forkLSN?: string
+
+			// Parked is true once the operator has recorded the PGDATA PVC of the
+			// instance and keeps the instance fenced.
+			parked?: bool
+
+			// PrimaryTimeLineID is the newest timeline the instance had learned
+			// about from the primary, and could not switch to, when the divergence
+			// was first reported.
+			primaryTimeLineID!: int & >=1
+
+			// PVCUID is the UID of the instance's PGDATA PersistentVolumeClaim when
+			// it was parked. A different UID means the data was rebuilt, for example
+			// by `kubectl cnpg destroy`. A Pod recreated over the same PVC stays
+			// contained.
+			pvcUID?: string
+
+			// ReplayLSN is how far the instance had replayed when the divergence
+			// was first reported. Together with ForkLSN it bounds the WAL
+			// (ForkLSN, ReplayLSN] the instance held that the primary did not.
+			replayLSN!: string
+
+			// TimeLineID is the timeline of the WAL the instance held when the
+			// divergence was first reported.
+			timeLineID!: int & >=1
+		}
 
 		// The first recoverability point, stored as a date in RFC3339 format.
 		// This field is calculated from the content of FirstRecoverabilityPointByMethod.
@@ -4912,7 +5173,8 @@ import (
 					// PostgreSQL process.
 					name!: strings.MinRunes(
 						1,
-					) & =~"^[a-zA-Z_][a-zA-Z0-9_]*$"
+					) &
+					=~"^[a-zA-Z_][a-zA-Z0-9_]*$"
 
 					// Value of the environment variable. CloudNativePG performs a direct
 					// replacement of this value, with support for placeholder expansion.
@@ -4963,9 +5225,11 @@ import (
 				// extension's Kubernetes Volume name (capped at 63 characters).
 				name!: strings.MaxRunes(
 					59,
-				) & strings.MinRunes(
+				) &
+				strings.MinRunes(
 					1,
-				) & =~"^[a-z0-9]([-a-z0-9_]*[a-z0-9])?$"
+				) &
+				=~"^[a-z0-9]([-a-z0-9_]*[a-z0-9])?$"
 			}]
 
 			// Image is the image name
@@ -5144,7 +5408,8 @@ import (
 					// PostgreSQL process.
 					name!: strings.MinRunes(
 						1,
-					) & =~"^[a-zA-Z_][a-zA-Z0-9_]*$"
+					) &
+					=~"^[a-zA-Z_][a-zA-Z0-9_]*$"
 
 					// Value of the environment variable. CloudNativePG performs a direct
 					// replacement of this value, with support for placeholder expansion.
@@ -5195,9 +5460,11 @@ import (
 				// extension's Kubernetes Volume name (capped at 63 characters).
 				name!: strings.MaxRunes(
 					59,
-				) & strings.MinRunes(
+				) &
+				strings.MinRunes(
 					1,
-				) & =~"^[a-z0-9]([-a-z0-9_]*[a-z0-9])?$"
+				) &
+				=~"^[a-z0-9]([-a-z0-9_]*[a-z0-9])?$"
 			}]
 
 			// Image is the image name
@@ -5245,9 +5512,7 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "postgresql.cnpg.io/v1"
 	kind:       "Cluster"
