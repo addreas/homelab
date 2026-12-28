@@ -23,7 +23,7 @@ import (
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/ResolverConfig
 #ResolverConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//     A list of nameservers (DNS servers) to use for resolving domain names.

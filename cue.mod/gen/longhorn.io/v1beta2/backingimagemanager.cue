@@ -16,7 +16,7 @@ package v1beta2
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// BackingImageManagerSpec defines the desired state of the Longhorn backing image manager
@@ -32,22 +32,21 @@ package v1beta2
 	status?: {
 		apiMinVersion?: int
 		apiVersion?:    int
-		backingImageFileMap?:
-			null | {
-				[string]: {
-					currentChecksum?:      string
-					message?:              string
-					name?:                 string
-					progress?:             int
-					realSize?:             int64 & int
-					senderManagerAddress?: string
-					sendingReference?:     int
-					size?:                 int64 & int
-					state?:                string
-					uuid?:                 string
-					virtualSize?:          int64 & int
-				}
+		backingImageFileMap?: null | {
+			[string]: {
+				currentChecksum?:      string
+				message?:              string
+				name?:                 string
+				progress?:             int
+				realSize?:             int64 & int
+				senderManagerAddress?: string
+				sendingReference?:     int
+				size?:                 int64 & int
+				state?:                string
+				uuid?:                 string
+				virtualSize?:          int64 & int
 			}
+		}
 		currentState?: string
 		ip?:           string
 		ownerID?:      string
@@ -57,16 +56,14 @@ package v1beta2
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "BackingImageManager"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

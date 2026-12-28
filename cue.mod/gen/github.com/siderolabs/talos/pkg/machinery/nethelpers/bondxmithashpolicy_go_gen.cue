@@ -9,10 +9,10 @@ package nethelpers
 
 #enumBondXmitHashPolicy:
 	#BondXmitPolicyLayer2 |
-	#BondXmitPolicyLayer34 |
-	#BondXmitPolicyLayer23 |
-	#BondXmitPolicyEncap23 |
-	#BondXmitPolicyEncap34
+		#BondXmitPolicyLayer34 |
+		#BondXmitPolicyLayer23 |
+		#BondXmitPolicyEncap23 |
+		#BondXmitPolicyEncap34
 
 #values_BondXmitHashPolicy: {
 	BondXmitPolicyLayer2:  #BondXmitPolicyLayer2

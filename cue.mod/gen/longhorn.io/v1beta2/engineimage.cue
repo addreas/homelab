@@ -18,39 +18,39 @@ import "strings"
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// EngineImageSpec defines the desired state of the Longhorn engine image
 	spec?: image!: strings.MinRunes(
-			1)
+		1,
+	)
 
 	// EngineImageStatus defines the observed state of the Longhorn engine image
 	status?: {
 		buildDate?:        string
 		cliAPIMinVersion?: int
 		cliAPIVersion?:    int
-		conditions?:
-			null | [...{
-				// Last time we probed the condition.
-				lastProbeTime?: string
+		conditions?: null | [...{
+			// Last time we probed the condition.
+			lastProbeTime?: string
 
-				// Last time the condition transitioned from one status to another.
-				lastTransitionTime?: string
+			// Last time the condition transitioned from one status to another.
+			lastTransitionTime?: string
 
-				// Human-readable message indicating details about last transition.
-				message?: string
+			// Human-readable message indicating details about last transition.
+			message?: string
 
-				// Unique, one-word, CamelCase reason for the condition's last transition.
-				reason?: string
+			// Unique, one-word, CamelCase reason for the condition's last transition.
+			reason?: string
 
-				// Status is the status of the condition.
-				// Can be True, False, Unknown.
-				status?: string
+			// Status is the status of the condition.
+			// Can be True, False, Unknown.
+			status?: string
 
-				// Type is the type of the condition.
-				type?: string
-			}]
+			// Type is the type of the condition.
+			type?: string
+		}]
 		controllerAPIMinVersion?: int
 		controllerAPIVersion?:    int
 		dataFormatMinVersion?:    int
@@ -58,29 +58,24 @@ import "strings"
 		gitCommit?:               string
 		incompatible?:            bool
 		noRefSince?:              string
-		nodeDeploymentMap?:
-			null | {
-				[string]: bool
-			}
-		ownerID?:  string
-		refCount?: int
-		state?:    string
-		version?:  string
+		nodeDeploymentMap?:       null | {[string]: bool}
+		ownerID?:                 string
+		refCount?:                int
+		state?:                   string
+		version?:                 string
 	}
 
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "EngineImage"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

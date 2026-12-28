@@ -28,7 +28,7 @@ _#maxExternalVolumeNameLength: int & 34
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/ExternalVolumeConfig
 #ExternalVolumeConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//     Name of the mount.

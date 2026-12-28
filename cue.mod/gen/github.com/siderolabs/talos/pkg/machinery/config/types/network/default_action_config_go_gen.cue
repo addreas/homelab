@@ -19,7 +19,7 @@ import (
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/NetworkDefaultActionConfig
 #DefaultActionConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//     Default action for all not explicitly configured ingress traffic: accept or block.

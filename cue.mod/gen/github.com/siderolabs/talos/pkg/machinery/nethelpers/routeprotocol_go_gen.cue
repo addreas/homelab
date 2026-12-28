@@ -9,27 +9,27 @@ package nethelpers
 
 #enumRouteProtocol:
 	#ProtocolUnspec |
-	#ProtocolRedirect |
-	#ProtocolKernel |
-	#ProtocolBoot |
-	#ProtocolStatic |
-	#ProtocolRA |
-	#ProtocolMRT |
-	#ProtocolZebra |
-	#ProtocolBird |
-	#ProtocolDnrouted |
-	#ProtocolXorp |
-	#ProtocolNTK |
-	#ProtocolDHCP |
-	#ProtocolMRTD |
-	#ProtocolKeepalived |
-	#ProtocolBabel |
-	#ProtocolOpenr |
-	#ProtocolBGP |
-	#ProtocolISIS |
-	#ProtocolOSPF |
-	#ProtocolRIP |
-	#ProtocolEIGRP
+		#ProtocolRedirect |
+		#ProtocolKernel |
+		#ProtocolBoot |
+		#ProtocolStatic |
+		#ProtocolRA |
+		#ProtocolMRT |
+		#ProtocolZebra |
+		#ProtocolBird |
+		#ProtocolDnrouted |
+		#ProtocolXorp |
+		#ProtocolNTK |
+		#ProtocolDHCP |
+		#ProtocolMRTD |
+		#ProtocolKeepalived |
+		#ProtocolBabel |
+		#ProtocolOpenr |
+		#ProtocolBGP |
+		#ProtocolISIS |
+		#ProtocolOSPF |
+		#ProtocolRIP |
+		#ProtocolEIGRP
 
 #values_RouteProtocol: {
 	ProtocolUnspec:     #ProtocolUnspec

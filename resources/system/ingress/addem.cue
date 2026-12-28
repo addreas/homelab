@@ -21,7 +21,7 @@ k: Gateway: addem: {
 			protocol: "HTTPS"
 			allowedRoutes: namespaces: from: "All"
 			tls: {
-				mode: "Terminate"
+				mode:            "Terminate"
 				certificateRefs: [{name: "addem-se-tls"}]
 			}
 		}]

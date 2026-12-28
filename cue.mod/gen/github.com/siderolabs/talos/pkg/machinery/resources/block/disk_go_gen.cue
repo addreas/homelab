@@ -33,7 +33,7 @@ package block
 	// E.g. if the blockdevice secondary is vda5, the secondary disk will be set as vda.
 	// This allows to map secondaries between disks ignoring the partitions.
 	secondary_disks?: [...string] @go(SecondaryDisks,[]string) @protobuf(16)
-	symlinks?: [...string] @go(Symlinks,[]string) @protobuf(18)
+	symlinks?:        [...string] @go(Symlinks,[]string) @protobuf(18)
 }
 
 // DiskExtension is auxiliary resource data for BlockDisk.

@@ -22,14 +22,14 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata!: {}
 
 	// Spec defines the desired cluster configuration of the BGP control plane.
 	spec!: {
 		// A list of CiliumBGPInstance(s) which instructs
 		// the BGP control plane how to instantiate virtual BGP routers.
-		bgpInstances!: list.MaxItems(16) & [...{
+		bgpInstances!: list.MaxItems(16) & list.MinItems(1) & [...{
 			// LocalASN is the ASN of this BGP instance.
 			// Supports extended 32bit ASNs.
 			localASN?: int64 & int & <=4294967295 & >=1
@@ -42,8 +42,10 @@ import (
 			// Name is the name of the BGP instance. It is a unique identifier for the BGP instance
 			// within the cluster configuration.
 			name!: strings.MaxRunes(
-				255) & strings.MinRunes(
-				1)
+				255,
+			) & strings.MinRunes(
+				1,
+			)
 
 			// Peers is a list of neighboring BGP peers for this virtual router
 			peers?: [...{
@@ -61,8 +63,10 @@ import (
 
 				// Name is the name of the BGP peer. It is a unique identifier for the peer within the BGP instance.
 				name!: strings.MaxRunes(
-					255) & strings.MinRunes(
-					1)
+					255,
+				) & strings.MinRunes(
+					1,
+				)
 
 				// PeerASN is the ASN of the peer BGP router.
 				// Supports extended 32bit ASNs.
@@ -73,7 +77,8 @@ import (
 
 				// PeerAddress is the IP address of the neighbor.
 				// Supports IPv4 and IPv6 addresses.
-				peerAddress?: =~"((^\\s*((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))\\s*$)|(^\\s*((([0-9A-Fa-f]{1,4}:){7}([0-9A-Fa-f]{1,4}|:))|(([0-9A-Fa-f]{1,4}:){6}(:[0-9A-Fa-f]{1,4}|((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3})|:))|(([0-9A-Fa-f]{1,4}:){5}(((:[0-9A-Fa-f]{1,4}){1,2})|:((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3})|:))|(([0-9A-Fa-f]{1,4}:){4}(((:[0-9A-Fa-f]{1,4}){1,3})|((:[0-9A-Fa-f]{1,4})?:((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3}))|:))|(([0-9A-Fa-f]{1,4}:){3}(((:[0-9A-Fa-f]{1,4}){1,4})|((:[0-9A-Fa-f]{1,4}){0,2}:((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3}))|:))|(([0-9A-Fa-f]{1,4}:){2}(((:[0-9A-Fa-f]{1,4}){1,5})|((:[0-9A-Fa-f]{1,4}){0,3}:((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3}))|:))|(([0-9A-Fa-f]{1,4}:){1}(((:[0-9A-Fa-f]{1,4}){1,6})|((:[0-9A-Fa-f]{1,4}){0,4}:((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3}))|:))|(:(((:[0-9A-Fa-f]{1,4}){1,7})|((:[0-9A-Fa-f]{1,4}){0,5}:((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3}))|:)))(%.+)?\\s*$))"
+				peerAddress?:
+					=~"((^\\s*((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))\\s*$)|(^\\s*((([0-9A-Fa-f]{1,4}:){7}([0-9A-Fa-f]{1,4}|:))|(([0-9A-Fa-f]{1,4}:){6}(:[0-9A-Fa-f]{1,4}|((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3})|:))|(([0-9A-Fa-f]{1,4}:){5}(((:[0-9A-Fa-f]{1,4}){1,2})|:((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3})|:))|(([0-9A-Fa-f]{1,4}:){4}(((:[0-9A-Fa-f]{1,4}){1,3})|((:[0-9A-Fa-f]{1,4})?:((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3}))|:))|(([0-9A-Fa-f]{1,4}:){3}(((:[0-9A-Fa-f]{1,4}){1,4})|((:[0-9A-Fa-f]{1,4}){0,2}:((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3}))|:))|(([0-9A-Fa-f]{1,4}:){2}(((:[0-9A-Fa-f]{1,4}){1,5})|((:[0-9A-Fa-f]{1,4}){0,3}:((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3}))|:))|(([0-9A-Fa-f]{1,4}:){1}(((:[0-9A-Fa-f]{1,4}){1,6})|((:[0-9A-Fa-f]{1,4}){0,4}:((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3}))|:))|(:(((:[0-9A-Fa-f]{1,4}){1,7})|((:[0-9A-Fa-f]{1,4}){0,5}:((25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)(\\.(25[0-5]|2[0-4]\\d|1\\d\\d|[1-9]?\\d)){3}))|:)))(%.+)?\\s*$))"
 
 				// PeerConfigRef is a reference to a peer configuration resource.
 				// If not specified, the default BGP configuration is used for this peer.
@@ -83,7 +88,7 @@ import (
 					name!: string
 				}
 			}]
-		}] & [_, ...]
+		}]
 
 		// NodeSelector selects a group of nodes where this BGP Cluster
 		// config applies.
@@ -109,7 +114,9 @@ import (
 			// map is equivalent to an element of matchExpressions, whose key field is "key", the
 			// operator is "In", and the values array contains only "value". The requirements are ANDed.
 			matchLabels?: [string]: strings.MaxRunes(
-						63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+				63,
+			) &
+			=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 		}
 	}
 
@@ -125,7 +132,8 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message!: strings.MaxRunes(
-					32768)
+				32768,
+			)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -140,31 +148,35 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-					1024) & strings.MinRunes(
-					1) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+				1024,
+			) &
+			strings.MinRunes(
+				1,
+			) &
+			=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
-				316) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+				316,
+			) &
+			=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 	}
 
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "cilium.io/v2"
 	kind:       "CiliumBGPClusterConfig"
 	metadata!: {
 		name!:      string
 		namespace?: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

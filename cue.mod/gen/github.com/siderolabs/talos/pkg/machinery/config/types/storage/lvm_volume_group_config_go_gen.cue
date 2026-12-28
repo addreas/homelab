@@ -23,7 +23,7 @@ _#maxLVMVolumeGroupNameLength: 63
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/LVMVolumeGroupConfig
 #LVMVolumeGroupConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//     Volume group name.

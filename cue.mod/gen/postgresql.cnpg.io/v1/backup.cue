@@ -18,7 +18,7 @@ import "time"
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata!: {}
 
 	// Specification of the desired behavior of the backup.
@@ -284,6 +284,21 @@ import "time"
 				// Name of the referent.
 				name!: string
 			}
+
+			// Reference to the secret holding the key for Server-Side Encryption with
+			// Customer-provided keys (SSE-C): a base64-encoded 256-bit AES key.
+			// barman-cloud uses it to encrypt the objects it uploads and to read them
+			// back. Meant for S3-compatible providers that only support SSE-C
+			// (e.g. Hetzner Object Storage). Cannot be combined with `encryption`.
+			// Works with any authentication method. Changing the key makes the
+			// existing objects unreadable: use a new `destinationPath` or `serverName`.
+			sseCustomerKey?: {
+				// The key to select
+				key!: string
+
+				// Name of the referent.
+				name!: string
+			}
 		}
 
 		// The server name on S3, the cluster name is used if this
@@ -319,16 +334,14 @@ import "time"
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "postgresql.cnpg.io/v1"
 	kind:       "Backup"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

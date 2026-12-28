@@ -16,26 +16,24 @@ package v2alpha1
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 	spec!: {
 		// ExternalCIDRs is a list of CIDRs selecting peers outside the clusters.
-		externalCIDRs!: [...string] & [...]
+		externalCIDRs!: [...] & [...string]
 	}
 
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "cilium.io/v2alpha1"
 	kind:       "CiliumCIDRGroup"
 	metadata!: {
 		name!:      string
 		namespace?: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

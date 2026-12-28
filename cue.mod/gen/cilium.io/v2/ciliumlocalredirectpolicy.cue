@@ -3,7 +3,7 @@ package v2
 import "strings"
 
 #CiliumLocalRedirectPolicy: {
-	_embeddedResource
+	_embeddedResource...
 
 	// APIVersion defines the versioned schema of this representation
 	// of an object. Servers should convert recognized schemas to the
@@ -17,7 +17,7 @@ import "strings"
 	// the client submits requests to. Cannot be updated. In
 	// CamelCase. More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata!: {}
 
 	// Spec is the desired behavior of the local redirect policy.
@@ -55,7 +55,8 @@ import "strings"
 				// "In", and the values array contains only "value". The
 				// requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}
 
 			// ToPorts is a list of L4 ports with protocol of node local
@@ -169,7 +170,7 @@ import "strings"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

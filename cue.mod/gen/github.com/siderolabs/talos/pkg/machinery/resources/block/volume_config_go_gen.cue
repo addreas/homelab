@@ -137,13 +137,13 @@ import (
 //
 //gotagsrewrite:gen
 #EncryptionSpec: {
-	provider: #EncryptionProviderType @go(Provider) @protobuf(1)
-	keys: [...#EncryptionKey] @go(Keys,[]EncryptionKey) @protobuf(2)
-	cipher?:    string @go(Cipher) @protobuf(3)
-	keySize?:   uint   @go(KeySize) @protobuf(4)
-	blockSize?: uint64 @go(BlockSize) @protobuf(5)
-	perfOptions?: [...string] @go(PerfOptions,[]string) @protobuf(6)
-	allowDiscards?: bool @go(AllowDiscards) @protobuf(7)
+	provider:       #EncryptionProviderType @go(Provider) @protobuf(1)
+	keys:           [...#EncryptionKey]     @go(Keys,[]EncryptionKey) @protobuf(2)
+	cipher?:        string                  @go(Cipher) @protobuf(3)
+	keySize?:       uint                    @go(KeySize) @protobuf(4)
+	blockSize?:     uint64                  @go(BlockSize) @protobuf(5)
+	perfOptions?:   [...string]             @go(PerfOptions,[]string) @protobuf(6)
+	allowDiscards?: bool                    @go(AllowDiscards) @protobuf(7)
 }
 
 // EncryptionKey is the spec for volume encryption key.

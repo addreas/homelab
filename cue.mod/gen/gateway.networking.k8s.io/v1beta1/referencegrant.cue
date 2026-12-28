@@ -21,7 +21,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// Spec defines the desired state of ReferenceGrant.
@@ -32,13 +32,15 @@ import (
 		// this another way, entries MUST be combined using OR.
 		//
 		// Support: Core
-		from!: list.MaxItems(16) & [...{
+		from!: list.MaxItems(16) & list.MinItems(1) & [...{
 			// Group is the group of the referent.
 			// When empty, the Kubernetes core API group is inferred.
 			//
 			// Support: Core
 			group!: strings.MaxRunes(
-				253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				253,
+			) &
+			=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Kind is the kind of the referent. Although implementations may support
 			// additional resources, the following types are part of the "Core"
@@ -56,16 +58,24 @@ import (
 			// * TLSRoute
 			// * UDPRoute
 			kind!: strings.MaxRunes(
-				63) & strings.MinRunes(
-				1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+				63,
+			) &
+			strings.MinRunes(
+				1,
+			) &
+			=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 			// Namespace is the namespace of the referent.
 			//
 			// Support: Core
 			namespace!: strings.MaxRunes(
-					63) & strings.MinRunes(
-					1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
-		}] & [_, ...]
+				63,
+			) &
+			strings.MinRunes(
+				1,
+			) &
+			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+		}]
 
 		// To describes the resources that may be referenced by the resources
 		// described in "From". Each entry in this list MUST be considered to be an
@@ -73,13 +83,15 @@ import (
 		// way, entries MUST be combined using OR.
 		//
 		// Support: Core
-		to!: list.MaxItems(16) & [...{
+		to!: list.MaxItems(16) & list.MinItems(1) & [...{
 			// Group is the group of the referent.
 			// When empty, the Kubernetes core API group is inferred.
 			//
 			// Support: Core
 			group!: strings.MaxRunes(
-				253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				253,
+			) &
+			=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Kind is the kind of the referent. Although implementations may support
 			// additional resources, the following types are part of the "Core"
@@ -88,31 +100,35 @@ import (
 			// * Secret when used to permit a SecretObjectReference
 			// * Service when used to permit a BackendObjectReference
 			kind!: strings.MaxRunes(
-				63) & strings.MinRunes(
-				1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+				63,
+			) &
+			strings.MinRunes(
+				1,
+			) &
+			=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 			// Name is the name of the referent. When unspecified, this policy
 			// refers to all resources of the specified Group and Kind in the local
 			// namespace.
 			name?: strings.MaxRunes(
-				253) & strings.MinRunes(
-				1)
-		}] & [_, ...]
+				253,
+			) & strings.MinRunes(
+				1,
+			)
+		}]
 	}
 
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "gateway.networking.k8s.io/v1beta1"
 	kind:       "ReferenceGrant"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

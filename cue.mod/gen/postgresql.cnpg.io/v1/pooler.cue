@@ -1,6 +1,9 @@
 package v1
 
-import "strings"
+import (
+	"strings"
+	"list"
+)
 
 #Pooler: {
 	_embeddedResource
@@ -18,7 +21,7 @@ import "strings"
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata!: {}
 
 	// Specification of the desired behavior of the Pooler.
@@ -89,7 +92,28 @@ import "strings"
 				// `DropEqual` and `KeepEqual` actions require Prometheus >= v2.41.0.
 				//
 				// Default: "Replace"
-				action?: "replace" | "Replace" | "keep" | "Keep" | "drop" | "Drop" | "hashmod" | "HashMod" | "labelmap" | "LabelMap" | "labeldrop" | "LabelDrop" | "labelkeep" | "LabelKeep" | "lowercase" | "Lowercase" | "uppercase" | "Uppercase" | "keepequal" | "KeepEqual" | "dropequal" | "DropEqual"
+				action?: "replace" |
+					"Replace" |
+					"keep" |
+					"Keep" |
+					"drop" |
+					"Drop" |
+					"hashmod" |
+					"HashMod" |
+					"labelmap" |
+					"LabelMap" |
+					"labeldrop" |
+					"LabelDrop" |
+					"labelkeep" |
+					"LabelKeep" |
+					"lowercase" |
+					"Lowercase" |
+					"uppercase" |
+					"Uppercase" |
+					"keepequal" |
+					"KeepEqual" |
+					"dropequal" |
+					"DropEqual"
 
 				// modulus to take of the hash of the source label values.
 				//
@@ -133,7 +157,28 @@ import "strings"
 				// `DropEqual` and `KeepEqual` actions require Prometheus >= v2.41.0.
 				//
 				// Default: "Replace"
-				action?: "replace" | "Replace" | "keep" | "Keep" | "drop" | "Drop" | "hashmod" | "HashMod" | "labelmap" | "LabelMap" | "labeldrop" | "LabelDrop" | "labelkeep" | "LabelKeep" | "lowercase" | "Lowercase" | "uppercase" | "Uppercase" | "keepequal" | "KeepEqual" | "dropequal" | "DropEqual"
+				action?: "replace" |
+					"Replace" |
+					"keep" |
+					"Keep" |
+					"drop" |
+					"Drop" |
+					"hashmod" |
+					"HashMod" |
+					"labelmap" |
+					"LabelMap" |
+					"labeldrop" |
+					"LabelDrop" |
+					"labelkeep" |
+					"LabelKeep" |
+					"lowercase" |
+					"Lowercase" |
+					"uppercase" |
+					"Uppercase" |
+					"keepequal" |
+					"KeepEqual" |
+					"dropequal" |
+					"DropEqual"
 
 				// modulus to take of the hash of the source label values.
 				//
@@ -223,7 +268,9 @@ import "strings"
 
 				// Key identifies the entry within the catalog's componentImages list.
 				key!: strings.MaxRunes(
-					63) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+					63,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 				// Kind is the type of resource being referenced
 				kind!: string
@@ -271,7 +318,9 @@ import "strings"
 		// ServiceAccount across multiple poolers (e.g., for cloud IAM configurations).
 		// If not specified, a ServiceAccount will be created with the pooler name.
 		serviceAccountName?: strings.MaxRunes(
-					253) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+			253,
+		) &
+		=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 		// Template for the Service to be created
 		serviceTemplate?: {
@@ -1238,7 +1287,9 @@ import "strings"
 								containerName?: string
 
 								// Specifies the output format of the exposed resources, defaults to "1"
-								divisor?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+								divisor?: matchN(>=1, [int, string]) &
+								(int |
+									=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 								// Required: resource to select
 								resource!: string
@@ -1765,13 +1816,17 @@ import "strings"
 
 						// Limits describes the maximum amount of compute resources allowed.
 						// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-						limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						limits?: [string]: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// Requests describes the minimum amount of compute resources required.
 						// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 						// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 						// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-						requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						requests?: [string]: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 					}
 
 					// RestartPolicy defines the restart behavior of individual containers in a pod.
@@ -2349,7 +2404,9 @@ import "strings"
 								containerName?: string
 
 								// Specifies the output format of the exposed resources, defaults to "1"
-								divisor?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+								divisor?: matchN(>=1, [int, string]) &
+								(int |
+									=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 								// Required: resource to select
 								resource!: string
@@ -2858,13 +2915,17 @@ import "strings"
 
 						// Limits describes the maximum amount of compute resources allowed.
 						// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-						limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						limits?: [string]: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// Requests describes the minimum amount of compute resources required.
 						// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 						// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 						// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-						requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						requests?: [string]: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 					}
 
 					// Restart policy for the container to manage the restart behavior of each
@@ -3291,14 +3352,16 @@ import "strings"
 				// The maximum length of the responders list is 10.
 				// Responders are not supported when the pod is part of a PodGroup (.spec.schedulingGroup is set).
 				// This field can only be set on creation and is immutable afterwards.
-				evictionResponders?: [...{
+				evictionResponders?: list.MaxItems(10) & [...{
 					// name allows you to identify the responder responding to the Eviction.
 					//
 					// It must be a valid domain-prefixed key (such as "acme.io/foo").
 					// Domain names *.k8s.io and *.kubernetes.io are reserved.
 					// This field must be unique for each responder.
 					// This field is required.
-					name!: string
+					name!: strings.MinRunes(
+						1,
+					)
 
 					// priority for this responder. Higher priorities are selected first by the
 					// evictionrequest-controller.
@@ -3315,7 +3378,7 @@ import "strings"
 					// The minimum value is 0 and the maximum value is 100000.
 					// The interval 0-999 is reserved for responders with *.k8s.io suffix.
 					// This field is required.
-					priority!: int32 & int
+					priority!: int32 & int & <=100000 & >=0
 				}]
 
 				// HostAliases is an optional list of hosts and IPs that will be injected into the pod's hosts
@@ -3502,7 +3565,9 @@ import "strings"
 								containerName?: string
 
 								// Specifies the output format of the exposed resources, defaults to "1"
-								divisor?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+								divisor?: matchN(>=1, [int, string]) &
+								(int |
+									=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 								// Required: resource to select
 								resource!: string
@@ -4029,13 +4094,17 @@ import "strings"
 
 						// Limits describes the maximum amount of compute resources allowed.
 						// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-						limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						limits?: [string]: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// Requests describes the minimum amount of compute resources required.
 						// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 						// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 						// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-						requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						requests?: [string]: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 					}
 
 					// RestartPolicy defines the restart behavior of individual containers in a pod.
@@ -4527,7 +4596,9 @@ import "strings"
 				// set. If RuntimeClass is configured and selected in the PodSpec, Overhead will be set to the value
 				// defined in the corresponding RuntimeClass, otherwise it will remain unset and treated as zero.
 				// More info: https://git.k8s.io/enhancements/keps/sig-node/688-pod-overhead/README.md
-				overhead?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				overhead?: [string]: matchN(>=1, [int, string]) &
+				(int |
+					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 				// PreemptionPolicy is the Policy for preempting pods with lower priority.
 				// One of Never, PreemptLowerPriority.
@@ -4640,13 +4711,17 @@ import "strings"
 
 					// Limits describes the maximum amount of compute resources allowed.
 					// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-					limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					limits?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// Requests describes the minimum amount of compute resources required.
 					// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 					// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 					// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-					requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					requests?: [string]: matchN(>=1, [int, string]) &
+					(int |
+						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 				}
 
 				// Restart policy for all containers within the pod.
@@ -5375,7 +5450,9 @@ import "strings"
 								containerName?: string
 
 								// Specifies the output format of the exposed resources, defaults to "1"
-								divisor?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+								divisor?: matchN(>=1, [int, string]) &
+								(int |
+									=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 								// Required: resource to select
 								resource!: string
@@ -5413,7 +5490,9 @@ import "strings"
 						// the SizeLimit specified here and the sum of memory limits of all containers in a pod.
 						// The default is nil which means that the limit is undefined.
 						// More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir
-						sizeLimit?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						sizeLimit?: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 					}
 
 					// ephemeral represents a volume that is handled by a cluster storage driver.
@@ -5551,13 +5630,17 @@ import "strings"
 								resources?: {
 									// Limits describes the maximum amount of compute resources allowed.
 									// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-									limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+									limits?: [string]: matchN(>=1, [int, string]) &
+									(int |
+										=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 									// Requests describes the minimum amount of compute resources required.
 									// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 									// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 									// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-									requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+									requests?: [string]: matchN(>=1, [int, string]) &
+									(int |
+										=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 								}
 
 								// selector is a label query over volumes to consider for binding.
@@ -6095,7 +6178,9 @@ import "strings"
 										containerName?: string
 
 										// Specifies the output format of the exposed resources, defaults to "1"
-										divisor?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+										divisor?: matchN(>=1, [int, string]) &
+										(int |
+											=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 										// Required: resource to select
 										resource!: string
@@ -6620,16 +6705,14 @@ import "strings"
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "postgresql.cnpg.io/v1"
 	kind:       "Pooler"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

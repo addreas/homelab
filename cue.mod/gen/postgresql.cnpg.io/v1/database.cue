@@ -16,7 +16,7 @@ package v1
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata!: {}
 
 	// Specification of the desired Database.
@@ -123,10 +123,10 @@ package v1
 
 			// List of roles for which `USAGE` privileges on the FDW are granted or revoked.
 			usage?: [...{
-				// Name of the usage
+				// Name of the role, or `public` to target all roles
 				name!: string
 
-				// The type of usage
+				// Whether the privilege is granted to or revoked from the role
 				type?: "grant" | "revoke"
 			}]
 
@@ -179,6 +179,53 @@ package v1
 		// The role name of the user who owns the database inside PostgreSQL.
 		owner!: string
 
+		// Permissions defines the privileges to grant or revoke on the database
+		// itself, keyed by privilege. Each entry carries a role name and a type of
+		// `grant` (default) or `revoke`, mirroring the existing usage model.
+		permissions?: {
+			// List of roles for which every database privilege (`CONNECT`, `CREATE`
+			// and `TEMPORARY`) is granted or revoked. This is only a shortcut: it is
+			// expanded into the three individual privileges before reconciliation, and
+			// the status reports the expanded entries.
+			all?: [...{
+				// Name of the role, or `public` to target all roles
+				name!: string
+
+				// Whether the privilege is granted to or revoked from the role
+				type?: "grant" | "revoke"
+			}]
+
+			// List of roles for which the `CONNECT` privilege on the database is granted or revoked.
+			// Maps to `GRANT CONNECT ON DATABASE ... TO ...` / `REVOKE CONNECT ON DATABASE ... FROM ...`.
+			connect?: [...{
+				// Name of the role, or `public` to target all roles
+				name!: string
+
+				// Whether the privilege is granted to or revoked from the role
+				type?: "grant" | "revoke"
+			}]
+
+			// List of roles for which the `CREATE` privilege on the database is granted or revoked.
+			// Maps to `GRANT CREATE ON DATABASE ... TO ...` / `REVOKE CREATE ON DATABASE ... FROM ...`.
+			create?: [...{
+				// Name of the role, or `public` to target all roles
+				name!: string
+
+				// Whether the privilege is granted to or revoked from the role
+				type?: "grant" | "revoke"
+			}]
+
+			// List of roles for which the `TEMPORARY` privilege on the database is granted or revoked.
+			// Maps to `GRANT TEMPORARY ON DATABASE ... TO ...` / `REVOKE TEMPORARY ON DATABASE ... FROM ...`.
+			temporary?: [...{
+				// Name of the role, or `public` to target all roles
+				name!: string
+
+				// Whether the privilege is granted to or revoked from the role
+				type?: "grant" | "revoke"
+			}]
+		}
+
 		// The list of schemas to be managed in the database
 		schemas?: [...{
 			// Specifies whether an object (e.g schema) should be present or absent
@@ -192,8 +239,35 @@ package v1
 
 			// The role name of the user who owns the schema inside PostgreSQL.
 			// It maps to the `AUTHORIZATION` parameter of `CREATE SCHEMA` and the
-			// `OWNER TO` command of `ALTER SCHEMA`.
+			// `OWNER TO` command of `ALTER SCHEMA`. If left empty, the schema is
+			// owned by `postgres`, the role CloudNativePG uses to connect to the
+			// database.
 			owner?: string
+
+			// Permissions defines the privileges to grant or revoke on the schema,
+			// keyed by privilege. Each entry carries a role name and a type of
+			// `grant` (default) or `revoke`, mirroring the existing usage model.
+			permissions?: {
+				// List of roles for which the `CREATE` privilege on the schema is granted or revoked.
+				// Maps to `GRANT CREATE ON SCHEMA ... TO ...` / `REVOKE CREATE ON SCHEMA ... FROM ...`.
+				create?: [...{
+					// Name of the role, or `public` to target all roles
+					name!: string
+
+					// Whether the privilege is granted to or revoked from the role
+					type?: "grant" | "revoke"
+				}]
+
+				// List of roles for which the `USAGE` privilege on the schema is granted or revoked.
+				// Maps to `GRANT USAGE ON SCHEMA ... TO ...` / `REVOKE USAGE ON SCHEMA ... FROM ...`.
+				usage?: [...{
+					// Name of the role, or `public` to target all roles
+					name!: string
+
+					// Whether the privilege is granted to or revoked from the role
+					type?: "grant" | "revoke"
+				}]
+			}
 		}]
 
 		// The list of foreign servers to be managed in the database
@@ -228,10 +302,10 @@ package v1
 
 			// List of roles for which `USAGE` privileges on the server are granted or revoked.
 			usage?: [...{
-				// Name of the usage
+				// Name of the role, or `public` to target all roles
 				name!: string
 
-				// The type of usage
+				// Whether the privilege is granted to or revoked from the role
 				type?: "grant" | "revoke"
 			}]
 		}]
@@ -290,6 +364,26 @@ package v1
 		// desired state that was synchronized
 		observedGeneration?: int64 & int
 
+		// Permissions is the status of the managed database permissions, with
+		// one entry per privilege and role (`all` is reported expanded)
+		permissions?: [...{
+			// True if the privilege granted by the database owner to the role
+			// matches the requested change
+			applied!: bool
+
+			// Message is the reconciliation message of this entry
+			message?: string
+
+			// The name of the role
+			name!: string
+
+			// The privilege: `CONNECT`, `CREATE` or `TEMPORARY`
+			privilege!: string
+
+			// The requested change
+			type!: string
+		}]
+
 		// Schemas is the status of the managed schemas
 		schemas?: [...{
 			// True of the object has been installed successfully in
@@ -320,16 +414,14 @@ package v1
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "postgresql.cnpg.io/v1"
 	kind:       "Database"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

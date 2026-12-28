@@ -9,7 +9,7 @@ package storage
 
 #enumMDMetadata:
 	#MDMetadata10 |
-	#MDMetadata12
+		#MDMetadata12
 
 #values_MDMetadata: {
 	MDMetadata10: #MDMetadata10

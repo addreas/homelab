@@ -9,7 +9,7 @@ package nethelpers
 
 #enumARPAllTargets:
 	#ARPAllTargetsAny |
-	#ARPAllTargetsAll
+		#ARPAllTargetsAll
 
 #values_ARPAllTargets: {
 	ARPAllTargetsAny: #ARPAllTargetsAny

@@ -9,7 +9,9 @@ _secrets: {...}
 _namespace: string
 
 if _namespace != _|_ {
-	k: [string]: [string]: metadata: namespace: _namespace
+	k: [string]: [string]: metadata: {
+		namespace: _namespace...
+	}
 	k: Namespace: (_namespace): {}
 }
 
@@ -28,7 +30,7 @@ let podTemplate = {
 				runAsUser:                *1000 | int
 				runAsGroup:               *1000 | int
 				allowPrivilegeEscalation: *false | bool
-				capabilities: drop: ["ALL"]
+				capabilities: drop:   ["ALL"]
 				seccompProfile: type: "RuntimeDefault"
 			}
 			ports: [...{protocol: *"TCP" | "UDP"}]
@@ -36,7 +38,7 @@ let podTemplate = {
 	}
 }
 
-k: ["Deployment" | "StatefulSet" | "DaemonSet"]: [Name=string]: {
+k: ["Deployment" | "StatefulSet" | "DaemonSet"]: [string]~(Name,_): {
 	_selector: _ | *{app: Name}
 	metadata: labels: _selector
 	spec: {
@@ -54,7 +56,7 @@ k: Job: [string]: spec: {
 	}
 }
 
-k: CronJob: [Name=string]: spec: {
+k: CronJob: [string]~(Name,_): spec: {
 	successfulJobsHistoryLimit: _ | *1
 	jobTemplate: spec: {
 		template: podTemplate & {
@@ -65,7 +67,7 @@ k: CronJob: [Name=string]: spec: {
 
 k: ["Deployment" | "StatefulSet"]: [string]: spec: replicas: *1 | int
 
-k: StatefulSet: [Name=string]: spec: {
+k: StatefulSet: [string]~(Name,_): spec: {
 	serviceName: _ | *Name
 
 	volumeClaimTemplates: [...{
@@ -73,11 +75,11 @@ k: StatefulSet: [Name=string]: spec: {
 	}]
 }
 
-k: ["Deployment" | "StatefulSet" | "DaemonSet" | "Job"]: [Name=string]: spec: template: spec: containers: [{
+k: ["Deployment" | "StatefulSet" | "DaemonSet" | "Job"]: [string]~(Name,_): spec: template: spec: containers: [{
 	name: _ | *Name
 }, ...]
 
-k: CronJob: [Name=string]: spec: jobTemplate: spec: template: spec: containers: [{
+k: CronJob: [string]~(Name,_): spec: jobTemplate: spec: template: spec: containers: [{
 	name: _ | *Name
 }, ...]
 
@@ -91,12 +93,12 @@ k: ["Deployment" | "StatefulSet" | "DaemonSet" | "Job"]: [string]: spec: templat
 	}]
 }
 
-k: Service: [Name=string]: {
+k: Service: [string]~(Name,_): {
 	_selector: _ | *close({app: Name})
 	metadata: labels: _selector
 	spec: {
 		selector: _selector
-		ports: [...{protocol: *"TCP" | "UDP"}]
+		ports:    [...{protocol: *"TCP" | "UDP"}]
 
 		let workload = k.Deployment[Name] | k.StatefulSet[Name] | k.DaemonSet[Name]
 
@@ -114,7 +116,7 @@ k: Service: [Name=string]: {
 	}
 }
 
-k: ["ServiceMonitor" | "PodMonitor" | "VMServiceScrape" | "VMPodScrape"]: [Name=string]: {
+k: ["ServiceMonitor" | "PodMonitor" | "VMServiceScrape" | "VMPodScrape"]: [string]~(Name,_): {
 	_selector: _ | *close({app: Name})
 	metadata: labels: _selector
 	spec: selector: _ | *close({
@@ -122,49 +124,30 @@ k: ["ServiceMonitor" | "PodMonitor" | "VMServiceScrape" | "VMPodScrape"]: [Name=
 	})
 }
 
-k: ServiceMonitor: [Name=string]: spec: {
+k: ServiceMonitor: [string]~(Name,_): spec: {
 	if k.Service[Name] != _|_ {
 		endpoints: _ | *[{
-			port: *k.Service[Name].spec.ports[0].name | k.Service[Name].spec.ports[0].port
+			port: (*k.Service[Name].spec.ports[0].name | k.Service[Name].spec.ports[0].port)...
 		}]
 	}
 }
 
-k: Ingress: [Name=string]: {
-	spec: rules: _ | *[{
-		host:             _ | *"\(Name).addem.se"
-		ingressClassName: _ | *"cilium"
-		http: paths: _ | *[{
-			path:     _ | *"/"
-			pathType: _ | *"Prefix"
-			backend: service: _ | *{
-				name: "\(Name)"
-				port: *close({
-					number: k.Service[Name].spec.ports[0].port
-				}) | close({
-					name: k.Service[Name].spec.ports[0].name
-				})
-			}
-		}, ...]
-	}, ...]
-}
-
-k: HTTPRoute: [Name=string]: {
+k: HTTPRoute: [string]~(Name,_): {
 	_authproxy: true | *false
 	_defaultBackendRef: _ | *{
 		name: Name
 		port: k.Service[Name].spec.ports[0].port
 	}
 	spec: {
-		hostnames: _ | *["\(Name).addem.se"]
+		hostnames:  _ | *["\(Name).addem.se"]
 		parentRefs: _ | *[{name: "addem", namespace: "ingress"}]
-		rules: _ | *[{backendRefs: [_defaultBackendRef]}, ...]
+		rules:      _ | *[{backendRefs: [_defaultBackendRef]}, ...]
 	}
 
 	if _authproxy {
 		spec: rules: [{
-			matches: [util.#TunnelMatch]
-			filters: [util.#AuthProxy]
+			matches:     [util.#TunnelMatch]
+			filters:     [util.#AuthProxy]
 			backendRefs: [_defaultBackendRef]
 		}, {
 			backendRefs: [_defaultBackendRef]
@@ -172,7 +155,7 @@ k: HTTPRoute: [Name=string]: {
 	}
 }
 
-k: Probe: [Name=string]: {
+k: Probe: [string]~(Name,_): {
 	_path: _ | *"/"
 	spec: {
 		jobName:  _ | *Name
@@ -193,7 +176,7 @@ k: SealedSecret: [string]: {
 	spec: template: "metadata": _ | *metadata
 }
 
-k: RoleBinding: [Name=string]: {
+k: RoleBinding: [string]~(Name,_): {
 	roleRef: {
 		apiGroup: "rbac.authorization.k8s.io"
 		kind:     _ | *"Role"
@@ -214,9 +197,9 @@ k: ["PersistentVolume" | "PersistentVolumeClaim" | "CustomResourceDefinition"]: 
 	"kustomize.toolkit.fluxcd.io/prune": "true" | *"false"
 }
 
-k: OAuth2Client: [name=string]: spec: {
-	clientName: _ | *name
-	grantTypes: _ | *["client_credentials", "authorization_code", "refresh_token"]
-	scopeArray: _ | *["openid", "email", "profile"]
+k: OAuth2Client: [string]~(name,_): spec: {
+	clientName:  _ | *name
+	grantTypes:  _ | *["client_credentials", "authorization_code", "refresh_token"]
+	scopeArray:  _ | *["openid", "email", "profile"]
 	skipConsent: _ | *true
 }

@@ -18,18 +18,16 @@ import "time"
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// BackupVolumeSpec defines the desired state of the Longhorn backup volume
 	spec?: {
 		// The backup target name that the backup volume was synced.
-		backupTargetName?:
-			null | string
+		backupTargetName?: null | string
 
 		// The time to request run sync the remote backup volume.
-		syncRequestedAt?:
-			null | time.Time
+		syncRequestedAt?: null | time.Time
 
 		// The volume name that the backup volume was used to backup.
 		volumeName?: string
@@ -50,10 +48,7 @@ import "time"
 		dataStored?: string
 
 		// The backup volume labels.
-		labels?:
-			null | {
-				[string]: string
-			}
+		labels?: null | {[string]: string}
 
 		// The latest volume backup time.
 		lastBackupAt?: string
@@ -62,12 +57,10 @@ import "time"
 		lastBackupName?: string
 
 		// The backup volume config last modification time.
-		lastModificationTime?:
-			null | time.Time
+		lastModificationTime?: null | time.Time
 
 		// The last time that the backup volume was synced into the cluster.
-		lastSyncedAt?:
-			null | time.Time
+		lastSyncedAt?: null | time.Time
 
 		// The source snapshot of the backed up volume, set only when it was a linked clone.
 		linkedCloneSourceSnapshot?: string
@@ -76,10 +69,7 @@ import "time"
 		linkedCloneSourceVolume?: string
 
 		// The error messages when call longhorn engine on list or inspect backup volumes.
-		messages?:
-			null | {
-				[string]: string
-			}
+		messages?: null | {[string]: string}
 
 		// The node ID on which the controller is responsible to reconcile this backup volume CR.
 		ownerID?: string
@@ -94,16 +84,14 @@ import "time"
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "BackupVolume"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

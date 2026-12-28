@@ -22,7 +22,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// GrafanaDatasourceSpec defines the desired state of GrafanaDatasource
@@ -38,17 +38,13 @@ import (
 			// Whether to enable/disable editing of the datasource in Grafana UI
 			editable?:  bool
 			isDefault?: bool
-			jsonData?: {
-				...
-			}
-			name?: string
+			jsonData?:  {...}
+			name?:      string
 
 			// Deprecated field, it has no effect
-			orgId?: int64 & int
-			secureJsonData?: {
-				...
-			}
-			type?: string
+			orgId?:          int64 & int
+			secureJsonData?: {...}
+			type?:           string
 
 			// Deprecated field, use spec.uid instead
 			uid?:  string
@@ -82,9 +78,11 @@ import (
 
 		// plugins
 		plugins?: [...{
-			name!:    strings.MinRunes(
-					1)
-			version!: =~"^((0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?|latest)$"
+			name!: strings.MinRunes(
+				1,
+			)
+			version!:
+				=~"^((0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-((?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\\+([0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*))?|latest)$"
 		}]
 
 		// How often the resource is synced, defaults to 10m0s if not set
@@ -97,7 +95,9 @@ import (
 		// and metadata.uid. Can be any string consisting of alphanumeric characters,
 		// - and _ with a maximum length of 40 +optional
 		uid?: strings.MaxRunes(
-			40) & =~"^[a-zA-Z0-9-_]+$"
+			40,
+		) &
+		=~"^[a-zA-Z0-9-_]+$"
 
 		// environments variables from secrets or config maps
 		valuesFrom?: list.MaxItems(99) & [...{
@@ -153,7 +153,8 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message!: strings.MaxRunes(
-					32768)
+				32768,
+			)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -168,15 +169,21 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-					1024) & strings.MinRunes(
-					1) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+				1024,
+			) &
+			strings.MinRunes(
+				1,
+			) &
+			=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
-				316) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+				316,
+			) &
+			=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 		hash?: string
 
@@ -191,16 +198,14 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "grafana.integreatly.org/v1beta1"
 	kind:       "GrafanaDatasource"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

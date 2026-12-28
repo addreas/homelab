@@ -20,7 +20,7 @@ _#minSubnetHostBits: 4
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/KubeNetworkConfig
 #KubeNetworkConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//     The domain used by Kubernetes DNS.

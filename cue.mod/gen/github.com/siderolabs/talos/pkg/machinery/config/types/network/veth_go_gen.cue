@@ -16,7 +16,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/VethConfig
 #VethConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//     Name of this end of the veth pair.
@@ -34,7 +34,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 	//   schemaRequired: true
 	peer: #VethPeerConfig @go(VethPeer)
 
-	#CommonLinkConfig
+	#CommonLinkConfig...
 }
 
 // VethPeerConfig is the configuration for the peer end of a veth pair.
@@ -53,7 +53,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 	//   schemaRequired: true
 	name: string @go(VethPeerName)
 
-	#CommonLinkConfig
+	#CommonLinkConfig...
 }
 
 //docgen:nodoc

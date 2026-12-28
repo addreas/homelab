@@ -24,7 +24,7 @@ _#maxLVMLogicalVolumeNameLength: 63
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/LVMLogicalVolumeConfig
 #LVMLogicalVolumeConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//     Logical volume name.

@@ -2,8 +2,8 @@ package kube
 
 k: StatefulSet: "kratos-courier": spec: template: spec: {
 	containers: [{
-		image: _images.kratos
-		args: ["courier", "watch", "--config", "/etc/config/kratos.yaml"]
+		image:   _images.kratos
+		args:    ["courier", "watch", "--config", "/etc/config/kratos.yaml"]
 		envFrom: [{secretRef: name: "kratos"}]
 		env: [{
 			name:  "LOG_FORMAT"

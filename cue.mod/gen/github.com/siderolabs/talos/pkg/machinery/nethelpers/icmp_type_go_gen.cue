@@ -9,9 +9,9 @@ package nethelpers
 
 #enumICMPType:
 	#ICMPTypeTimestampRequest |
-	#ICMPTypeTimestampReply |
-	#ICMPTypeAddressMaskRequest |
-	#ICMPTypeAddressMaskReply
+		#ICMPTypeTimestampReply |
+		#ICMPTypeAddressMaskRequest |
+		#ICMPTypeAddressMaskReply
 
 #values_ICMPType: {
 	ICMPTypeTimestampRequest:   #ICMPTypeTimestampRequest

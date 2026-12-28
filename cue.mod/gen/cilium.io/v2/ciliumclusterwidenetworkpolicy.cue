@@ -22,23 +22,13 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata!: {}
 
 	// Spec is the desired Cilium specific rule specification.
-	spec?: matchN(>=1, [{
-		ingress!: _
-	}, {
-		ingressDeny!: _
-	}, {
-		egress!: _
-	}, {
-		egressDeny!: _
-	}]) & matchN(1, [{
-		endpointSelector!: _
-	}, {
-		nodeSelector!: _
-	}]) & {
+	spec?: matchN(>=1, [{ingress!: _}, {ingressDeny!: _}, {egress!: _}, {egressDeny!: _}]) & matchN(1, [
+		{endpointSelector!: _}, {nodeSelector!: _},
+	]) & {
 		// Description is a free form string, it can be used by the creator of
 		// the rule to store human readable explanation of the purpose of this
 		// rule. Rules cannot be identified by comment.
@@ -83,7 +73,9 @@ import (
 					// MobilePrefixAdvertisement | DuplicateAddressRequestCodeSuffix |
 					// DuplicateAddressConfirmationCodeSuffix |
 					// ExtendedEchoRequest | ExtendedEchoReply
-					type!: matchN(>=1, [int, string]) & (int | =~"^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]|EchoReply|DestinationUnreachable|Redirect|Echo|RouterAdvertisement|RouterSelection|TimeExceeded|ParameterProblem|Timestamp|TimestampReply|Photuris|ExtendedEchoRequest|ExtendedEcho Reply|PacketTooBig|ParameterProblem|EchoRequest|MulticastListenerQuery|MulticastListenerReport|MulticastListenerDone|RouterSolicitation|RouterAdvertisement|NeighborSolicitation|NeighborAdvertisement|RedirectMessage|RouterRenumbering|ICMPNodeInformationQuery|ICMPNodeInformationResponse|InverseNeighborDiscoverySolicitation|InverseNeighborDiscoveryAdvertisement|HomeAgentAddressDiscoveryRequest|HomeAgentAddressDiscoveryReply|MobilePrefixSolicitation|MobilePrefixAdvertisement|DuplicateAddressRequestCodeSuffix|DuplicateAddressConfirmationCodeSuffix)$")
+					type!: matchN(>=1, [int, string]) &
+					(int |
+						=~"^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]|EchoReply|DestinationUnreachable|Redirect|Echo|RouterAdvertisement|RouterSelection|TimeExceeded|ParameterProblem|Timestamp|TimestampReply|Photuris|ExtendedEchoRequest|ExtendedEcho Reply|PacketTooBig|ParameterProblem|EchoRequest|MulticastListenerQuery|MulticastListenerReport|MulticastListenerDone|RouterSolicitation|RouterAdvertisement|NeighborSolicitation|NeighborAdvertisement|RedirectMessage|RouterRenumbering|ICMPNodeInformationQuery|ICMPNodeInformationResponse|InverseNeighborDiscoverySolicitation|InverseNeighborDiscoveryAdvertisement|HomeAgentAddressDiscoveryRequest|HomeAgentAddressDiscoveryReply|MobilePrefixSolicitation|MobilePrefixAdvertisement|DuplicateAddressRequestCodeSuffix|DuplicateAddressConfirmationCodeSuffix)$")
 				}]
 			}]
 
@@ -112,13 +104,7 @@ import (
 			// Example:
 			// Any endpoint with the label "app=database-proxy" is allowed to
 			// initiate connections to 10.2.3.0/24 except from IPs in subnet 10.2.3.0/28.
-			toCIDRSet?: [...matchN(1, [{
-				cidr!: _
-			}, {
-				cidrGroupRef!: _
-			}, {
-				cidrGroupSelector!: _
-			}]) & {
+			toCIDRSet?: [...matchN(1, [{cidr!: _}, {cidrGroupRef!: _}, {cidrGroupSelector!: _}]) & {
 				// CIDR is a CIDR prefix / IP Block.
 				cidr?: string
 
@@ -127,7 +113,9 @@ import (
 				// the rule, can (Ingress/Egress) or cannot (IngressDeny/EgressDeny) receive
 				// connections from.
 				cidrGroupRef?: strings.MaxRunes(
-						253) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					253,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// CIDRGroupSelector selects CiliumCIDRGroups by their labels,
 				// rather than by name.
@@ -152,7 +140,9 @@ import (
 					// map is equivalent to an element of matchExpressions, whose key field is "key", the
 					// operator is "In", and the values array contains only "value". The requirements are ANDed.
 					matchLabels?: [string]: strings.MaxRunes(
-								63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+						63,
+					) &
+					=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 				}
 
 				// ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
@@ -196,14 +186,29 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}]
 
 			// ToEntities is a list of special entities to which the endpoint subject
 			// to the rule is allowed to initiate connections. Supported entities are
 			// `world`, `cluster`, `cluster-mesh`, `host`, `remote-node`, `kube-apiserver`, `ingress`, `init`,
 			// `health`, `unmanaged`, `none` and `all`.
-			toEntities?: [..."all" | "world" | "cluster" | "cluster-mesh" | "host" | "init" | "ingress" | "unmanaged" | "remote-node" | "health" | "none" | "kube-apiserver"]
+			toEntities?: [
+				..."all" |
+					"world" |
+					"cluster" |
+					"cluster-mesh" |
+					"host" |
+					"init" |
+					"ingress" |
+					"unmanaged" |
+					"remote-node" |
+					"health" |
+					"none" |
+					"kube-apiserver",
+			]
 
 			// ToFQDN allows whitelisting DNS names in place of IPs. The IPs that result
 			// from DNS resolution of `ToFQDN.MatchName`s are added to the same
@@ -218,15 +223,13 @@ import (
 			// Note: If the resolved IPs are IPs within the kubernetes cluster, the
 			// ToFQDN rule will not apply to that IP.
 			// Note: ToFQDN cannot occur in the same policy as other To* rules.
-			toFQDNs?: [...matchN(1, [{
-				matchName!: _
-			}, {
-				matchPattern!: _
-			}]) & {
+			toFQDNs?: [...matchN(1, [{matchName!: _}, {matchPattern!: _}]) & {
 				// MatchName matches literal DNS names. A trailing "." is automatically added
 				// when missing.
 				matchName?: strings.MaxRunes(
-						255) & =~"^([-a-zA-Z0-9_]+[.]?)+$"
+					255,
+				) &
+				=~"^([-a-zA-Z0-9_]+[.]?)+$"
 
 				// MatchPattern allows using wildcards to match DNS names. All wildcards are
 				// case insensitive. The wildcards are:
@@ -248,7 +251,9 @@ import (
 				// 4. `**.cilium.io` matches all multilevel subdomains of cilium.io.
 				// "app.cilium.io" and "test.app.cilium.io" match but not "cilium.io"
 				matchPattern?: strings.MaxRunes(
-						255) & =~"^([-a-zA-Z0-9_*]+[.]?)+$"
+					255,
+				) &
+				=~"^([-a-zA-Z0-9_*]+[.]?)+$"
 			}]
 
 			// ToGroups allows policies to reference CIDRs provided by external integrations.
@@ -310,7 +315,9 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}]
 
 			// ToPorts is a list of destination ports identified by port number and
@@ -337,12 +344,14 @@ import (
 						// Name is the resource name of the CiliumEnvoyConfig or CiliumClusterwideEnvoyConfig where
 						// the listener is defined in.
 						name!: strings.MinRunes(
-							1)
+							1,
+						)
 					}
 
 					// Name is the name of the listener.
 					name!: strings.MinRunes(
-						1)
+						1,
+					)
 
 					// Priority for this Listener that is used when multiple rules would apply different
 					// listeners to a policy map entry. Behavior of this is implementation dependent.
@@ -395,7 +404,8 @@ import (
 
 					// Port can be an L4 port number, or a name in the form of "http"
 					// or "http-8080".
-					port?: =~"^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$"
+					port?:
+						=~"^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$"
 
 					// Protocol is the L4 protocol. If "ANY", omitted or empty, any protocols
 					// with transport ports (TCP, UDP, SCTP) match.
@@ -417,21 +427,15 @@ import (
 				// Rules is a list of additional port level rules which must be met in
 				// order for the PortRule to allow the traffic. If omitted or empty,
 				// no layer 7 rules are enforced.
-				rules?: matchN(1, [{
-					http!: _
-				}, {
-					dns!: _
-				}]) & {
+				rules?: matchN(1, [{http!: _}, {dns!: _}]) & {
 					// DNS-specific rules.
-					dns?: [...matchN(1, [{
-						matchName!: _
-					}, {
-						matchPattern!: _
-					}]) & {
+					dns?: [...matchN(1, [{matchName!: _}, {matchPattern!: _}]) & {
 						// MatchName matches literal DNS names. A trailing "." is automatically added
 						// when missing.
 						matchName?: strings.MaxRunes(
-								255) & =~"^([-a-zA-Z0-9_]+[.]?)+$"
+							255,
+						) &
+						=~"^([-a-zA-Z0-9_]+[.]?)+$"
 
 						// MatchPattern allows using wildcards to match DNS names. All wildcards are
 						// case insensitive. The wildcards are:
@@ -453,7 +457,9 @@ import (
 						// 4. `**.cilium.io` matches all multilevel subdomains of cilium.io.
 						// "app.cilium.io" and "test.app.cilium.io" match but not "cilium.io"
 						matchPattern?: strings.MaxRunes(
-								255) & =~"^([-a-zA-Z0-9_*]+[.]?)+$"
+							255,
+						) &
+						=~"^([-a-zA-Z0-9_*]+[.]?)+$"
 					}]
 
 					// HTTP specific rules.
@@ -469,7 +475,8 @@ import (
 
 							// Name identifies the header.
 							name!: strings.MinRunes(
-								1)
+								1,
+							)
 
 							// Secret refers to a secret that contains the value to be matched against.
 							// The secret must only contain one entry. If the referred secret does not
@@ -521,8 +528,10 @@ import (
 				// ServerNames is a list of allowed TLS SNI values. If not empty, then
 				// TLS must be present and one of the provided SNIs must be indicated in the
 				// TLS handshake.
-				serverNames?: [...strings.MaxRunes(
-					255) & =~"^([-a-zA-Z0-9_*]+[.]?)+$"] & [_, ...]
+				serverNames?: list.MinItems(1) & [...strings.MaxRunes(
+					255,
+				) &
+				=~"^([-a-zA-Z0-9_*]+[.]?)+$"]
 
 				// TerminatingTLS is the TLS context for the connection terminated by
 				// the L7 proxy. For egress policy this specifies the server-side TLS
@@ -603,7 +612,9 @@ import (
 						// map is equivalent to an element of matchExpressions, whose key field is "key", the
 						// operator is "In", and the values array contains only "value". The requirements are ANDed.
 						matchLabels?: [string]: strings.MaxRunes(
-									63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+							63,
+						) &
+						=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 					}
 				}
 			}]
@@ -644,7 +655,9 @@ import (
 					// MobilePrefixAdvertisement | DuplicateAddressRequestCodeSuffix |
 					// DuplicateAddressConfirmationCodeSuffix |
 					// ExtendedEchoRequest | ExtendedEchoReply
-					type!: matchN(>=1, [int, string]) & (int | =~"^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]|EchoReply|DestinationUnreachable|Redirect|Echo|RouterAdvertisement|RouterSelection|TimeExceeded|ParameterProblem|Timestamp|TimestampReply|Photuris|ExtendedEchoRequest|ExtendedEcho Reply|PacketTooBig|ParameterProblem|EchoRequest|MulticastListenerQuery|MulticastListenerReport|MulticastListenerDone|RouterSolicitation|RouterAdvertisement|NeighborSolicitation|NeighborAdvertisement|RedirectMessage|RouterRenumbering|ICMPNodeInformationQuery|ICMPNodeInformationResponse|InverseNeighborDiscoverySolicitation|InverseNeighborDiscoveryAdvertisement|HomeAgentAddressDiscoveryRequest|HomeAgentAddressDiscoveryReply|MobilePrefixSolicitation|MobilePrefixAdvertisement|DuplicateAddressRequestCodeSuffix|DuplicateAddressConfirmationCodeSuffix)$")
+					type!: matchN(>=1, [int, string]) &
+					(int |
+						=~"^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]|EchoReply|DestinationUnreachable|Redirect|Echo|RouterAdvertisement|RouterSelection|TimeExceeded|ParameterProblem|Timestamp|TimestampReply|Photuris|ExtendedEchoRequest|ExtendedEcho Reply|PacketTooBig|ParameterProblem|EchoRequest|MulticastListenerQuery|MulticastListenerReport|MulticastListenerDone|RouterSolicitation|RouterAdvertisement|NeighborSolicitation|NeighborAdvertisement|RedirectMessage|RouterRenumbering|ICMPNodeInformationQuery|ICMPNodeInformationResponse|InverseNeighborDiscoverySolicitation|InverseNeighborDiscoveryAdvertisement|HomeAgentAddressDiscoveryRequest|HomeAgentAddressDiscoveryReply|MobilePrefixSolicitation|MobilePrefixAdvertisement|DuplicateAddressRequestCodeSuffix|DuplicateAddressConfirmationCodeSuffix)$")
 				}]
 			}]
 
@@ -673,13 +686,7 @@ import (
 			// Example:
 			// Any endpoint with the label "app=database-proxy" is allowed to
 			// initiate connections to 10.2.3.0/24 except from IPs in subnet 10.2.3.0/28.
-			toCIDRSet?: [...matchN(1, [{
-				cidr!: _
-			}, {
-				cidrGroupRef!: _
-			}, {
-				cidrGroupSelector!: _
-			}]) & {
+			toCIDRSet?: [...matchN(1, [{cidr!: _}, {cidrGroupRef!: _}, {cidrGroupSelector!: _}]) & {
 				// CIDR is a CIDR prefix / IP Block.
 				cidr?: string
 
@@ -688,7 +695,9 @@ import (
 				// the rule, can (Ingress/Egress) or cannot (IngressDeny/EgressDeny) receive
 				// connections from.
 				cidrGroupRef?: strings.MaxRunes(
-						253) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					253,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// CIDRGroupSelector selects CiliumCIDRGroups by their labels,
 				// rather than by name.
@@ -713,7 +722,9 @@ import (
 					// map is equivalent to an element of matchExpressions, whose key field is "key", the
 					// operator is "In", and the values array contains only "value". The requirements are ANDed.
 					matchLabels?: [string]: strings.MaxRunes(
-								63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+						63,
+					) &
+					=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 				}
 
 				// ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
@@ -757,14 +768,29 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}]
 
 			// ToEntities is a list of special entities to which the endpoint subject
 			// to the rule is allowed to initiate connections. Supported entities are
 			// `world`, `cluster`, `cluster-mesh`, `host`, `remote-node`, `kube-apiserver`, `ingress`, `init`,
 			// `health`, `unmanaged`, `none` and `all`.
-			toEntities?: [..."all" | "world" | "cluster" | "cluster-mesh" | "host" | "init" | "ingress" | "unmanaged" | "remote-node" | "health" | "none" | "kube-apiserver"]
+			toEntities?: [
+				..."all" |
+					"world" |
+					"cluster" |
+					"cluster-mesh" |
+					"host" |
+					"init" |
+					"ingress" |
+					"unmanaged" |
+					"remote-node" |
+					"health" |
+					"none" |
+					"kube-apiserver",
+			]
 
 			// ToGroups allows policies to reference CIDRs provided by external integrations.
 			// Currently, only AWS is supported, and the rule can select by multiple sub directives.
@@ -825,7 +851,9 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}]
 
 			// ToPorts is a list of destination ports identified by port number and
@@ -843,7 +871,8 @@ import (
 
 					// Port can be an L4 port number, or a name in the form of "http"
 					// or "http-8080".
-					port?: =~"^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$"
+					port?:
+						=~"^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$"
 
 					// Protocol is the L4 protocol. If "ANY", omitted or empty, any protocols
 					// with transport ports (TCP, UDP, SCTP) match.
@@ -902,7 +931,9 @@ import (
 						// map is equivalent to an element of matchExpressions, whose key field is "key", the
 						// operator is "In", and the values array contains only "value". The requirements are ANDed.
 						matchLabels?: [string]: strings.MaxRunes(
-									63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+							63,
+						) &
+						=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 					}
 				}
 			}]
@@ -957,7 +988,9 @@ import (
 			// map is equivalent to an element of matchExpressions, whose key field is "key", the
 			// operator is "In", and the values array contains only "value". The requirements are ANDed.
 			matchLabels?: [string]: strings.MaxRunes(
-						63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+				63,
+			) &
+			=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 		}
 
 		// Ingress is a list of IngressRule which are enforced at ingress.
@@ -994,13 +1027,7 @@ import (
 			// Example:
 			// Any endpoint with the label "app=my-legacy-pet" is allowed to receive
 			// connections from 10.0.0.0/8 except from IPs in subnet 10.96.0.0/12.
-			fromCIDRSet?: [...matchN(1, [{
-				cidr!: _
-			}, {
-				cidrGroupRef!: _
-			}, {
-				cidrGroupSelector!: _
-			}]) & {
+			fromCIDRSet?: [...matchN(1, [{cidr!: _}, {cidrGroupRef!: _}, {cidrGroupSelector!: _}]) & {
 				// CIDR is a CIDR prefix / IP Block.
 				cidr?: string
 
@@ -1009,7 +1036,9 @@ import (
 				// the rule, can (Ingress/Egress) or cannot (IngressDeny/EgressDeny) receive
 				// connections from.
 				cidrGroupRef?: strings.MaxRunes(
-						253) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					253,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// CIDRGroupSelector selects CiliumCIDRGroups by their labels,
 				// rather than by name.
@@ -1034,7 +1063,9 @@ import (
 					// map is equivalent to an element of matchExpressions, whose key field is "key", the
 					// operator is "In", and the values array contains only "value". The requirements are ANDed.
 					matchLabels?: [string]: strings.MaxRunes(
-								63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+						63,
+					) &
+					=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 				}
 
 				// ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
@@ -1079,14 +1110,29 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}]
 
 			// FromEntities is a list of special entities which the endpoint subject
 			// to the rule is allowed to receive connections from. Supported entities are
 			// `world`, `cluster`, `cluster-mesh`, `host`, `remote-node`, `kube-apiserver`, `ingress`, `init`,
 			// `health`, `unmanaged`, `none` and `all`.
-			fromEntities?: [..."all" | "world" | "cluster" | "cluster-mesh" | "host" | "init" | "ingress" | "unmanaged" | "remote-node" | "health" | "none" | "kube-apiserver"]
+			fromEntities?: [
+				..."all" |
+					"world" |
+					"cluster" |
+					"cluster-mesh" |
+					"host" |
+					"init" |
+					"ingress" |
+					"unmanaged" |
+					"remote-node" |
+					"health" |
+					"none" |
+					"kube-apiserver",
+			]
 
 			// FromGroups allows policies to reference CIDRs provided by external integrations.
 			// Currently, only AWS is supported, and the rule can select by multiple sub directives.
@@ -1148,7 +1194,9 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}]
 
 			// Deprecated.
@@ -1185,7 +1233,9 @@ import (
 					// MobilePrefixAdvertisement | DuplicateAddressRequestCodeSuffix |
 					// DuplicateAddressConfirmationCodeSuffix |
 					// ExtendedEchoRequest | ExtendedEchoReply
-					type!: matchN(>=1, [int, string]) & (int | =~"^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]|EchoReply|DestinationUnreachable|Redirect|Echo|RouterAdvertisement|RouterSelection|TimeExceeded|ParameterProblem|Timestamp|TimestampReply|Photuris|ExtendedEchoRequest|ExtendedEcho Reply|PacketTooBig|ParameterProblem|EchoRequest|MulticastListenerQuery|MulticastListenerReport|MulticastListenerDone|RouterSolicitation|RouterAdvertisement|NeighborSolicitation|NeighborAdvertisement|RedirectMessage|RouterRenumbering|ICMPNodeInformationQuery|ICMPNodeInformationResponse|InverseNeighborDiscoverySolicitation|InverseNeighborDiscoveryAdvertisement|HomeAgentAddressDiscoveryRequest|HomeAgentAddressDiscoveryReply|MobilePrefixSolicitation|MobilePrefixAdvertisement|DuplicateAddressRequestCodeSuffix|DuplicateAddressConfirmationCodeSuffix)$")
+					type!: matchN(>=1, [int, string]) &
+					(int |
+						=~"^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]|EchoReply|DestinationUnreachable|Redirect|Echo|RouterAdvertisement|RouterSelection|TimeExceeded|ParameterProblem|Timestamp|TimestampReply|Photuris|ExtendedEchoRequest|ExtendedEcho Reply|PacketTooBig|ParameterProblem|EchoRequest|MulticastListenerQuery|MulticastListenerReport|MulticastListenerDone|RouterSolicitation|RouterAdvertisement|NeighborSolicitation|NeighborAdvertisement|RedirectMessage|RouterRenumbering|ICMPNodeInformationQuery|ICMPNodeInformationResponse|InverseNeighborDiscoverySolicitation|InverseNeighborDiscoveryAdvertisement|HomeAgentAddressDiscoveryRequest|HomeAgentAddressDiscoveryReply|MobilePrefixSolicitation|MobilePrefixAdvertisement|DuplicateAddressRequestCodeSuffix|DuplicateAddressConfirmationCodeSuffix)$")
 				}]
 			}]
 
@@ -1213,12 +1263,14 @@ import (
 						// Name is the resource name of the CiliumEnvoyConfig or CiliumClusterwideEnvoyConfig where
 						// the listener is defined in.
 						name!: strings.MinRunes(
-							1)
+							1,
+						)
 					}
 
 					// Name is the name of the listener.
 					name!: strings.MinRunes(
-						1)
+						1,
+					)
 
 					// Priority for this Listener that is used when multiple rules would apply different
 					// listeners to a policy map entry. Behavior of this is implementation dependent.
@@ -1271,7 +1323,8 @@ import (
 
 					// Port can be an L4 port number, or a name in the form of "http"
 					// or "http-8080".
-					port?: =~"^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$"
+					port?:
+						=~"^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$"
 
 					// Protocol is the L4 protocol. If "ANY", omitted or empty, any protocols
 					// with transport ports (TCP, UDP, SCTP) match.
@@ -1293,21 +1346,15 @@ import (
 				// Rules is a list of additional port level rules which must be met in
 				// order for the PortRule to allow the traffic. If omitted or empty,
 				// no layer 7 rules are enforced.
-				rules?: matchN(1, [{
-					http!: _
-				}, {
-					dns!: _
-				}]) & {
+				rules?: matchN(1, [{http!: _}, {dns!: _}]) & {
 					// DNS-specific rules.
-					dns?: [...matchN(1, [{
-						matchName!: _
-					}, {
-						matchPattern!: _
-					}]) & {
+					dns?: [...matchN(1, [{matchName!: _}, {matchPattern!: _}]) & {
 						// MatchName matches literal DNS names. A trailing "." is automatically added
 						// when missing.
 						matchName?: strings.MaxRunes(
-								255) & =~"^([-a-zA-Z0-9_]+[.]?)+$"
+							255,
+						) &
+						=~"^([-a-zA-Z0-9_]+[.]?)+$"
 
 						// MatchPattern allows using wildcards to match DNS names. All wildcards are
 						// case insensitive. The wildcards are:
@@ -1329,7 +1376,9 @@ import (
 						// 4. `**.cilium.io` matches all multilevel subdomains of cilium.io.
 						// "app.cilium.io" and "test.app.cilium.io" match but not "cilium.io"
 						matchPattern?: strings.MaxRunes(
-								255) & =~"^([-a-zA-Z0-9_*]+[.]?)+$"
+							255,
+						) &
+						=~"^([-a-zA-Z0-9_*]+[.]?)+$"
 					}]
 
 					// HTTP specific rules.
@@ -1345,7 +1394,8 @@ import (
 
 							// Name identifies the header.
 							name!: strings.MinRunes(
-								1)
+								1,
+							)
 
 							// Secret refers to a secret that contains the value to be matched against.
 							// The secret must only contain one entry. If the referred secret does not
@@ -1397,8 +1447,10 @@ import (
 				// ServerNames is a list of allowed TLS SNI values. If not empty, then
 				// TLS must be present and one of the provided SNIs must be indicated in the
 				// TLS handshake.
-				serverNames?: [...strings.MaxRunes(
-					255) & =~"^([-a-zA-Z0-9_*]+[.]?)+$"] & [_, ...]
+				serverNames?: list.MinItems(1) & [...strings.MaxRunes(
+					255,
+				) &
+				=~"^([-a-zA-Z0-9_*]+[.]?)+$"]
 
 				// TerminatingTLS is the TLS context for the connection terminated by
 				// the L7 proxy. For egress policy this specifies the server-side TLS
@@ -1471,13 +1523,7 @@ import (
 			// Example:
 			// Any endpoint with the label "app=my-legacy-pet" is allowed to receive
 			// connections from 10.0.0.0/8 except from IPs in subnet 10.96.0.0/12.
-			fromCIDRSet?: [...matchN(1, [{
-				cidr!: _
-			}, {
-				cidrGroupRef!: _
-			}, {
-				cidrGroupSelector!: _
-			}]) & {
+			fromCIDRSet?: [...matchN(1, [{cidr!: _}, {cidrGroupRef!: _}, {cidrGroupSelector!: _}]) & {
 				// CIDR is a CIDR prefix / IP Block.
 				cidr?: string
 
@@ -1486,7 +1532,9 @@ import (
 				// the rule, can (Ingress/Egress) or cannot (IngressDeny/EgressDeny) receive
 				// connections from.
 				cidrGroupRef?: strings.MaxRunes(
-						253) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					253,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// CIDRGroupSelector selects CiliumCIDRGroups by their labels,
 				// rather than by name.
@@ -1511,7 +1559,9 @@ import (
 					// map is equivalent to an element of matchExpressions, whose key field is "key", the
 					// operator is "In", and the values array contains only "value". The requirements are ANDed.
 					matchLabels?: [string]: strings.MaxRunes(
-								63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+						63,
+					) &
+					=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 				}
 
 				// ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
@@ -1556,14 +1606,29 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}]
 
 			// FromEntities is a list of special entities which the endpoint subject
 			// to the rule is allowed to receive connections from. Supported entities are
 			// `world`, `cluster`, `cluster-mesh`, `host`, `remote-node`, `kube-apiserver`, `ingress`, `init`,
 			// `health`, `unmanaged`, `none` and `all`.
-			fromEntities?: [..."all" | "world" | "cluster" | "cluster-mesh" | "host" | "init" | "ingress" | "unmanaged" | "remote-node" | "health" | "none" | "kube-apiserver"]
+			fromEntities?: [
+				..."all" |
+					"world" |
+					"cluster" |
+					"cluster-mesh" |
+					"host" |
+					"init" |
+					"ingress" |
+					"unmanaged" |
+					"remote-node" |
+					"health" |
+					"none" |
+					"kube-apiserver",
+			]
 
 			// FromGroups allows policies to reference CIDRs provided by external integrations.
 			// Currently, only AWS is supported, and the rule can select by multiple sub directives.
@@ -1625,7 +1690,9 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}]
 
 			// Deprecated.
@@ -1662,7 +1729,9 @@ import (
 					// MobilePrefixAdvertisement | DuplicateAddressRequestCodeSuffix |
 					// DuplicateAddressConfirmationCodeSuffix |
 					// ExtendedEchoRequest | ExtendedEchoReply
-					type!: matchN(>=1, [int, string]) & (int | =~"^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]|EchoReply|DestinationUnreachable|Redirect|Echo|RouterAdvertisement|RouterSelection|TimeExceeded|ParameterProblem|Timestamp|TimestampReply|Photuris|ExtendedEchoRequest|ExtendedEcho Reply|PacketTooBig|ParameterProblem|EchoRequest|MulticastListenerQuery|MulticastListenerReport|MulticastListenerDone|RouterSolicitation|RouterAdvertisement|NeighborSolicitation|NeighborAdvertisement|RedirectMessage|RouterRenumbering|ICMPNodeInformationQuery|ICMPNodeInformationResponse|InverseNeighborDiscoverySolicitation|InverseNeighborDiscoveryAdvertisement|HomeAgentAddressDiscoveryRequest|HomeAgentAddressDiscoveryReply|MobilePrefixSolicitation|MobilePrefixAdvertisement|DuplicateAddressRequestCodeSuffix|DuplicateAddressConfirmationCodeSuffix)$")
+					type!: matchN(>=1, [int, string]) &
+					(int |
+						=~"^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]|EchoReply|DestinationUnreachable|Redirect|Echo|RouterAdvertisement|RouterSelection|TimeExceeded|ParameterProblem|Timestamp|TimestampReply|Photuris|ExtendedEchoRequest|ExtendedEcho Reply|PacketTooBig|ParameterProblem|EchoRequest|MulticastListenerQuery|MulticastListenerReport|MulticastListenerDone|RouterSolicitation|RouterAdvertisement|NeighborSolicitation|NeighborAdvertisement|RedirectMessage|RouterRenumbering|ICMPNodeInformationQuery|ICMPNodeInformationResponse|InverseNeighborDiscoverySolicitation|InverseNeighborDiscoveryAdvertisement|HomeAgentAddressDiscoveryRequest|HomeAgentAddressDiscoveryReply|MobilePrefixSolicitation|MobilePrefixAdvertisement|DuplicateAddressRequestCodeSuffix|DuplicateAddressConfirmationCodeSuffix)$")
 				}]
 			}]
 
@@ -1681,7 +1750,8 @@ import (
 
 					// Port can be an L4 port number, or a name in the form of "http"
 					// or "http-8080".
-					port?: =~"^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$"
+					port?:
+						=~"^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$"
 
 					// Protocol is the L4 protocol. If "ANY", omitted or empty, any protocols
 					// with transport ports (TCP, UDP, SCTP) match.
@@ -1719,7 +1789,9 @@ import (
 			// Value is a free-form string that is included in Hubble flows
 			// that match this policy. The string is limited to 32 printable characters.
 			value?: strings.MaxRunes(
-				32) & =~"^\\PC*$"
+				32,
+			) &
+			=~"^\\PC*$"
 		}
 
 		// NodeSelector selects all nodes which should be subject to this rule.
@@ -1746,24 +1818,16 @@ import (
 			// map is equivalent to an element of matchExpressions, whose key field is "key", the
 			// operator is "In", and the values array contains only "value". The requirements are ANDed.
 			matchLabels?: [string]: strings.MaxRunes(
-						63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+				63,
+			) &
+			=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 		}
 	}
 
 	// Specs is a list of desired Cilium specific rule specification.
-	specs?: [...matchN(>=1, [{
-		ingress!: _
-	}, {
-		ingressDeny!: _
-	}, {
-		egress!: _
-	}, {
-		egressDeny!: _
-	}]) & matchN(1, [{
-		endpointSelector!: _
-	}, {
-		nodeSelector!: _
-	}]) & {
+	specs?: [...matchN(>=1, [{ingress!: _}, {ingressDeny!: _}, {egress!: _}, {egressDeny!: _}]) & matchN(1, [
+		{endpointSelector!: _}, {nodeSelector!: _},
+	]) & {
 		// Description is a free form string, it can be used by the creator of
 		// the rule to store human readable explanation of the purpose of this
 		// rule. Rules cannot be identified by comment.
@@ -1808,7 +1872,9 @@ import (
 					// MobilePrefixAdvertisement | DuplicateAddressRequestCodeSuffix |
 					// DuplicateAddressConfirmationCodeSuffix |
 					// ExtendedEchoRequest | ExtendedEchoReply
-					type!: matchN(>=1, [int, string]) & (int | =~"^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]|EchoReply|DestinationUnreachable|Redirect|Echo|RouterAdvertisement|RouterSelection|TimeExceeded|ParameterProblem|Timestamp|TimestampReply|Photuris|ExtendedEchoRequest|ExtendedEcho Reply|PacketTooBig|ParameterProblem|EchoRequest|MulticastListenerQuery|MulticastListenerReport|MulticastListenerDone|RouterSolicitation|RouterAdvertisement|NeighborSolicitation|NeighborAdvertisement|RedirectMessage|RouterRenumbering|ICMPNodeInformationQuery|ICMPNodeInformationResponse|InverseNeighborDiscoverySolicitation|InverseNeighborDiscoveryAdvertisement|HomeAgentAddressDiscoveryRequest|HomeAgentAddressDiscoveryReply|MobilePrefixSolicitation|MobilePrefixAdvertisement|DuplicateAddressRequestCodeSuffix|DuplicateAddressConfirmationCodeSuffix)$")
+					type!: matchN(>=1, [int, string]) &
+					(int |
+						=~"^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]|EchoReply|DestinationUnreachable|Redirect|Echo|RouterAdvertisement|RouterSelection|TimeExceeded|ParameterProblem|Timestamp|TimestampReply|Photuris|ExtendedEchoRequest|ExtendedEcho Reply|PacketTooBig|ParameterProblem|EchoRequest|MulticastListenerQuery|MulticastListenerReport|MulticastListenerDone|RouterSolicitation|RouterAdvertisement|NeighborSolicitation|NeighborAdvertisement|RedirectMessage|RouterRenumbering|ICMPNodeInformationQuery|ICMPNodeInformationResponse|InverseNeighborDiscoverySolicitation|InverseNeighborDiscoveryAdvertisement|HomeAgentAddressDiscoveryRequest|HomeAgentAddressDiscoveryReply|MobilePrefixSolicitation|MobilePrefixAdvertisement|DuplicateAddressRequestCodeSuffix|DuplicateAddressConfirmationCodeSuffix)$")
 				}]
 			}]
 
@@ -1837,13 +1903,7 @@ import (
 			// Example:
 			// Any endpoint with the label "app=database-proxy" is allowed to
 			// initiate connections to 10.2.3.0/24 except from IPs in subnet 10.2.3.0/28.
-			toCIDRSet?: [...matchN(1, [{
-				cidr!: _
-			}, {
-				cidrGroupRef!: _
-			}, {
-				cidrGroupSelector!: _
-			}]) & {
+			toCIDRSet?: [...matchN(1, [{cidr!: _}, {cidrGroupRef!: _}, {cidrGroupSelector!: _}]) & {
 				// CIDR is a CIDR prefix / IP Block.
 				cidr?: string
 
@@ -1852,7 +1912,9 @@ import (
 				// the rule, can (Ingress/Egress) or cannot (IngressDeny/EgressDeny) receive
 				// connections from.
 				cidrGroupRef?: strings.MaxRunes(
-						253) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					253,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// CIDRGroupSelector selects CiliumCIDRGroups by their labels,
 				// rather than by name.
@@ -1877,7 +1939,9 @@ import (
 					// map is equivalent to an element of matchExpressions, whose key field is "key", the
 					// operator is "In", and the values array contains only "value". The requirements are ANDed.
 					matchLabels?: [string]: strings.MaxRunes(
-								63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+						63,
+					) &
+					=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 				}
 
 				// ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
@@ -1921,14 +1985,29 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}]
 
 			// ToEntities is a list of special entities to which the endpoint subject
 			// to the rule is allowed to initiate connections. Supported entities are
 			// `world`, `cluster`, `cluster-mesh`, `host`, `remote-node`, `kube-apiserver`, `ingress`, `init`,
 			// `health`, `unmanaged`, `none` and `all`.
-			toEntities?: [..."all" | "world" | "cluster" | "cluster-mesh" | "host" | "init" | "ingress" | "unmanaged" | "remote-node" | "health" | "none" | "kube-apiserver"]
+			toEntities?: [
+				..."all" |
+					"world" |
+					"cluster" |
+					"cluster-mesh" |
+					"host" |
+					"init" |
+					"ingress" |
+					"unmanaged" |
+					"remote-node" |
+					"health" |
+					"none" |
+					"kube-apiserver",
+			]
 
 			// ToFQDN allows whitelisting DNS names in place of IPs. The IPs that result
 			// from DNS resolution of `ToFQDN.MatchName`s are added to the same
@@ -1943,15 +2022,13 @@ import (
 			// Note: If the resolved IPs are IPs within the kubernetes cluster, the
 			// ToFQDN rule will not apply to that IP.
 			// Note: ToFQDN cannot occur in the same policy as other To* rules.
-			toFQDNs?: [...matchN(1, [{
-				matchName!: _
-			}, {
-				matchPattern!: _
-			}]) & {
+			toFQDNs?: [...matchN(1, [{matchName!: _}, {matchPattern!: _}]) & {
 				// MatchName matches literal DNS names. A trailing "." is automatically added
 				// when missing.
 				matchName?: strings.MaxRunes(
-						255) & =~"^([-a-zA-Z0-9_]+[.]?)+$"
+					255,
+				) &
+				=~"^([-a-zA-Z0-9_]+[.]?)+$"
 
 				// MatchPattern allows using wildcards to match DNS names. All wildcards are
 				// case insensitive. The wildcards are:
@@ -1973,7 +2050,9 @@ import (
 				// 4. `**.cilium.io` matches all multilevel subdomains of cilium.io.
 				// "app.cilium.io" and "test.app.cilium.io" match but not "cilium.io"
 				matchPattern?: strings.MaxRunes(
-						255) & =~"^([-a-zA-Z0-9_*]+[.]?)+$"
+					255,
+				) &
+				=~"^([-a-zA-Z0-9_*]+[.]?)+$"
 			}]
 
 			// ToGroups allows policies to reference CIDRs provided by external integrations.
@@ -2035,7 +2114,9 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}]
 
 			// ToPorts is a list of destination ports identified by port number and
@@ -2062,12 +2143,14 @@ import (
 						// Name is the resource name of the CiliumEnvoyConfig or CiliumClusterwideEnvoyConfig where
 						// the listener is defined in.
 						name!: strings.MinRunes(
-							1)
+							1,
+						)
 					}
 
 					// Name is the name of the listener.
 					name!: strings.MinRunes(
-						1)
+						1,
+					)
 
 					// Priority for this Listener that is used when multiple rules would apply different
 					// listeners to a policy map entry. Behavior of this is implementation dependent.
@@ -2120,7 +2203,8 @@ import (
 
 					// Port can be an L4 port number, or a name in the form of "http"
 					// or "http-8080".
-					port?: =~"^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$"
+					port?:
+						=~"^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$"
 
 					// Protocol is the L4 protocol. If "ANY", omitted or empty, any protocols
 					// with transport ports (TCP, UDP, SCTP) match.
@@ -2142,21 +2226,15 @@ import (
 				// Rules is a list of additional port level rules which must be met in
 				// order for the PortRule to allow the traffic. If omitted or empty,
 				// no layer 7 rules are enforced.
-				rules?: matchN(1, [{
-					http!: _
-				}, {
-					dns!: _
-				}]) & {
+				rules?: matchN(1, [{http!: _}, {dns!: _}]) & {
 					// DNS-specific rules.
-					dns?: [...matchN(1, [{
-						matchName!: _
-					}, {
-						matchPattern!: _
-					}]) & {
+					dns?: [...matchN(1, [{matchName!: _}, {matchPattern!: _}]) & {
 						// MatchName matches literal DNS names. A trailing "." is automatically added
 						// when missing.
 						matchName?: strings.MaxRunes(
-								255) & =~"^([-a-zA-Z0-9_]+[.]?)+$"
+							255,
+						) &
+						=~"^([-a-zA-Z0-9_]+[.]?)+$"
 
 						// MatchPattern allows using wildcards to match DNS names. All wildcards are
 						// case insensitive. The wildcards are:
@@ -2178,7 +2256,9 @@ import (
 						// 4. `**.cilium.io` matches all multilevel subdomains of cilium.io.
 						// "app.cilium.io" and "test.app.cilium.io" match but not "cilium.io"
 						matchPattern?: strings.MaxRunes(
-								255) & =~"^([-a-zA-Z0-9_*]+[.]?)+$"
+							255,
+						) &
+						=~"^([-a-zA-Z0-9_*]+[.]?)+$"
 					}]
 
 					// HTTP specific rules.
@@ -2194,7 +2274,8 @@ import (
 
 							// Name identifies the header.
 							name!: strings.MinRunes(
-								1)
+								1,
+							)
 
 							// Secret refers to a secret that contains the value to be matched against.
 							// The secret must only contain one entry. If the referred secret does not
@@ -2246,8 +2327,10 @@ import (
 				// ServerNames is a list of allowed TLS SNI values. If not empty, then
 				// TLS must be present and one of the provided SNIs must be indicated in the
 				// TLS handshake.
-				serverNames?: [...strings.MaxRunes(
-					255) & =~"^([-a-zA-Z0-9_*]+[.]?)+$"] & [_, ...]
+				serverNames?: list.MinItems(1) & [...strings.MaxRunes(
+					255,
+				) &
+				=~"^([-a-zA-Z0-9_*]+[.]?)+$"]
 
 				// TerminatingTLS is the TLS context for the connection terminated by
 				// the L7 proxy. For egress policy this specifies the server-side TLS
@@ -2328,7 +2411,9 @@ import (
 						// map is equivalent to an element of matchExpressions, whose key field is "key", the
 						// operator is "In", and the values array contains only "value". The requirements are ANDed.
 						matchLabels?: [string]: strings.MaxRunes(
-									63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+							63,
+						) &
+						=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 					}
 				}
 			}]
@@ -2369,7 +2454,9 @@ import (
 					// MobilePrefixAdvertisement | DuplicateAddressRequestCodeSuffix |
 					// DuplicateAddressConfirmationCodeSuffix |
 					// ExtendedEchoRequest | ExtendedEchoReply
-					type!: matchN(>=1, [int, string]) & (int | =~"^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]|EchoReply|DestinationUnreachable|Redirect|Echo|RouterAdvertisement|RouterSelection|TimeExceeded|ParameterProblem|Timestamp|TimestampReply|Photuris|ExtendedEchoRequest|ExtendedEcho Reply|PacketTooBig|ParameterProblem|EchoRequest|MulticastListenerQuery|MulticastListenerReport|MulticastListenerDone|RouterSolicitation|RouterAdvertisement|NeighborSolicitation|NeighborAdvertisement|RedirectMessage|RouterRenumbering|ICMPNodeInformationQuery|ICMPNodeInformationResponse|InverseNeighborDiscoverySolicitation|InverseNeighborDiscoveryAdvertisement|HomeAgentAddressDiscoveryRequest|HomeAgentAddressDiscoveryReply|MobilePrefixSolicitation|MobilePrefixAdvertisement|DuplicateAddressRequestCodeSuffix|DuplicateAddressConfirmationCodeSuffix)$")
+					type!: matchN(>=1, [int, string]) &
+					(int |
+						=~"^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]|EchoReply|DestinationUnreachable|Redirect|Echo|RouterAdvertisement|RouterSelection|TimeExceeded|ParameterProblem|Timestamp|TimestampReply|Photuris|ExtendedEchoRequest|ExtendedEcho Reply|PacketTooBig|ParameterProblem|EchoRequest|MulticastListenerQuery|MulticastListenerReport|MulticastListenerDone|RouterSolicitation|RouterAdvertisement|NeighborSolicitation|NeighborAdvertisement|RedirectMessage|RouterRenumbering|ICMPNodeInformationQuery|ICMPNodeInformationResponse|InverseNeighborDiscoverySolicitation|InverseNeighborDiscoveryAdvertisement|HomeAgentAddressDiscoveryRequest|HomeAgentAddressDiscoveryReply|MobilePrefixSolicitation|MobilePrefixAdvertisement|DuplicateAddressRequestCodeSuffix|DuplicateAddressConfirmationCodeSuffix)$")
 				}]
 			}]
 
@@ -2398,13 +2485,7 @@ import (
 			// Example:
 			// Any endpoint with the label "app=database-proxy" is allowed to
 			// initiate connections to 10.2.3.0/24 except from IPs in subnet 10.2.3.0/28.
-			toCIDRSet?: [...matchN(1, [{
-				cidr!: _
-			}, {
-				cidrGroupRef!: _
-			}, {
-				cidrGroupSelector!: _
-			}]) & {
+			toCIDRSet?: [...matchN(1, [{cidr!: _}, {cidrGroupRef!: _}, {cidrGroupSelector!: _}]) & {
 				// CIDR is a CIDR prefix / IP Block.
 				cidr?: string
 
@@ -2413,7 +2494,9 @@ import (
 				// the rule, can (Ingress/Egress) or cannot (IngressDeny/EgressDeny) receive
 				// connections from.
 				cidrGroupRef?: strings.MaxRunes(
-						253) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					253,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// CIDRGroupSelector selects CiliumCIDRGroups by their labels,
 				// rather than by name.
@@ -2438,7 +2521,9 @@ import (
 					// map is equivalent to an element of matchExpressions, whose key field is "key", the
 					// operator is "In", and the values array contains only "value". The requirements are ANDed.
 					matchLabels?: [string]: strings.MaxRunes(
-								63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+						63,
+					) &
+					=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 				}
 
 				// ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
@@ -2482,14 +2567,29 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}]
 
 			// ToEntities is a list of special entities to which the endpoint subject
 			// to the rule is allowed to initiate connections. Supported entities are
 			// `world`, `cluster`, `cluster-mesh`, `host`, `remote-node`, `kube-apiserver`, `ingress`, `init`,
 			// `health`, `unmanaged`, `none` and `all`.
-			toEntities?: [..."all" | "world" | "cluster" | "cluster-mesh" | "host" | "init" | "ingress" | "unmanaged" | "remote-node" | "health" | "none" | "kube-apiserver"]
+			toEntities?: [
+				..."all" |
+					"world" |
+					"cluster" |
+					"cluster-mesh" |
+					"host" |
+					"init" |
+					"ingress" |
+					"unmanaged" |
+					"remote-node" |
+					"health" |
+					"none" |
+					"kube-apiserver",
+			]
 
 			// ToGroups allows policies to reference CIDRs provided by external integrations.
 			// Currently, only AWS is supported, and the rule can select by multiple sub directives.
@@ -2550,7 +2650,9 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}]
 
 			// ToPorts is a list of destination ports identified by port number and
@@ -2568,7 +2670,8 @@ import (
 
 					// Port can be an L4 port number, or a name in the form of "http"
 					// or "http-8080".
-					port?: =~"^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$"
+					port?:
+						=~"^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$"
 
 					// Protocol is the L4 protocol. If "ANY", omitted or empty, any protocols
 					// with transport ports (TCP, UDP, SCTP) match.
@@ -2627,7 +2730,9 @@ import (
 						// map is equivalent to an element of matchExpressions, whose key field is "key", the
 						// operator is "In", and the values array contains only "value". The requirements are ANDed.
 						matchLabels?: [string]: strings.MaxRunes(
-									63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+							63,
+						) &
+						=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 					}
 				}
 			}]
@@ -2682,7 +2787,9 @@ import (
 			// map is equivalent to an element of matchExpressions, whose key field is "key", the
 			// operator is "In", and the values array contains only "value". The requirements are ANDed.
 			matchLabels?: [string]: strings.MaxRunes(
-						63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+				63,
+			) &
+			=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 		}
 
 		// Ingress is a list of IngressRule which are enforced at ingress.
@@ -2719,13 +2826,7 @@ import (
 			// Example:
 			// Any endpoint with the label "app=my-legacy-pet" is allowed to receive
 			// connections from 10.0.0.0/8 except from IPs in subnet 10.96.0.0/12.
-			fromCIDRSet?: [...matchN(1, [{
-				cidr!: _
-			}, {
-				cidrGroupRef!: _
-			}, {
-				cidrGroupSelector!: _
-			}]) & {
+			fromCIDRSet?: [...matchN(1, [{cidr!: _}, {cidrGroupRef!: _}, {cidrGroupSelector!: _}]) & {
 				// CIDR is a CIDR prefix / IP Block.
 				cidr?: string
 
@@ -2734,7 +2835,9 @@ import (
 				// the rule, can (Ingress/Egress) or cannot (IngressDeny/EgressDeny) receive
 				// connections from.
 				cidrGroupRef?: strings.MaxRunes(
-						253) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					253,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// CIDRGroupSelector selects CiliumCIDRGroups by their labels,
 				// rather than by name.
@@ -2759,7 +2862,9 @@ import (
 					// map is equivalent to an element of matchExpressions, whose key field is "key", the
 					// operator is "In", and the values array contains only "value". The requirements are ANDed.
 					matchLabels?: [string]: strings.MaxRunes(
-								63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+						63,
+					) &
+					=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 				}
 
 				// ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
@@ -2804,14 +2909,29 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}]
 
 			// FromEntities is a list of special entities which the endpoint subject
 			// to the rule is allowed to receive connections from. Supported entities are
 			// `world`, `cluster`, `cluster-mesh`, `host`, `remote-node`, `kube-apiserver`, `ingress`, `init`,
 			// `health`, `unmanaged`, `none` and `all`.
-			fromEntities?: [..."all" | "world" | "cluster" | "cluster-mesh" | "host" | "init" | "ingress" | "unmanaged" | "remote-node" | "health" | "none" | "kube-apiserver"]
+			fromEntities?: [
+				..."all" |
+					"world" |
+					"cluster" |
+					"cluster-mesh" |
+					"host" |
+					"init" |
+					"ingress" |
+					"unmanaged" |
+					"remote-node" |
+					"health" |
+					"none" |
+					"kube-apiserver",
+			]
 
 			// FromGroups allows policies to reference CIDRs provided by external integrations.
 			// Currently, only AWS is supported, and the rule can select by multiple sub directives.
@@ -2873,7 +2993,9 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}]
 
 			// Deprecated.
@@ -2910,7 +3032,9 @@ import (
 					// MobilePrefixAdvertisement | DuplicateAddressRequestCodeSuffix |
 					// DuplicateAddressConfirmationCodeSuffix |
 					// ExtendedEchoRequest | ExtendedEchoReply
-					type!: matchN(>=1, [int, string]) & (int | =~"^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]|EchoReply|DestinationUnreachable|Redirect|Echo|RouterAdvertisement|RouterSelection|TimeExceeded|ParameterProblem|Timestamp|TimestampReply|Photuris|ExtendedEchoRequest|ExtendedEcho Reply|PacketTooBig|ParameterProblem|EchoRequest|MulticastListenerQuery|MulticastListenerReport|MulticastListenerDone|RouterSolicitation|RouterAdvertisement|NeighborSolicitation|NeighborAdvertisement|RedirectMessage|RouterRenumbering|ICMPNodeInformationQuery|ICMPNodeInformationResponse|InverseNeighborDiscoverySolicitation|InverseNeighborDiscoveryAdvertisement|HomeAgentAddressDiscoveryRequest|HomeAgentAddressDiscoveryReply|MobilePrefixSolicitation|MobilePrefixAdvertisement|DuplicateAddressRequestCodeSuffix|DuplicateAddressConfirmationCodeSuffix)$")
+					type!: matchN(>=1, [int, string]) &
+					(int |
+						=~"^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]|EchoReply|DestinationUnreachable|Redirect|Echo|RouterAdvertisement|RouterSelection|TimeExceeded|ParameterProblem|Timestamp|TimestampReply|Photuris|ExtendedEchoRequest|ExtendedEcho Reply|PacketTooBig|ParameterProblem|EchoRequest|MulticastListenerQuery|MulticastListenerReport|MulticastListenerDone|RouterSolicitation|RouterAdvertisement|NeighborSolicitation|NeighborAdvertisement|RedirectMessage|RouterRenumbering|ICMPNodeInformationQuery|ICMPNodeInformationResponse|InverseNeighborDiscoverySolicitation|InverseNeighborDiscoveryAdvertisement|HomeAgentAddressDiscoveryRequest|HomeAgentAddressDiscoveryReply|MobilePrefixSolicitation|MobilePrefixAdvertisement|DuplicateAddressRequestCodeSuffix|DuplicateAddressConfirmationCodeSuffix)$")
 				}]
 			}]
 
@@ -2938,12 +3062,14 @@ import (
 						// Name is the resource name of the CiliumEnvoyConfig or CiliumClusterwideEnvoyConfig where
 						// the listener is defined in.
 						name!: strings.MinRunes(
-							1)
+							1,
+						)
 					}
 
 					// Name is the name of the listener.
 					name!: strings.MinRunes(
-						1)
+						1,
+					)
 
 					// Priority for this Listener that is used when multiple rules would apply different
 					// listeners to a policy map entry. Behavior of this is implementation dependent.
@@ -2996,7 +3122,8 @@ import (
 
 					// Port can be an L4 port number, or a name in the form of "http"
 					// or "http-8080".
-					port?: =~"^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$"
+					port?:
+						=~"^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$"
 
 					// Protocol is the L4 protocol. If "ANY", omitted or empty, any protocols
 					// with transport ports (TCP, UDP, SCTP) match.
@@ -3018,21 +3145,15 @@ import (
 				// Rules is a list of additional port level rules which must be met in
 				// order for the PortRule to allow the traffic. If omitted or empty,
 				// no layer 7 rules are enforced.
-				rules?: matchN(1, [{
-					http!: _
-				}, {
-					dns!: _
-				}]) & {
+				rules?: matchN(1, [{http!: _}, {dns!: _}]) & {
 					// DNS-specific rules.
-					dns?: [...matchN(1, [{
-						matchName!: _
-					}, {
-						matchPattern!: _
-					}]) & {
+					dns?: [...matchN(1, [{matchName!: _}, {matchPattern!: _}]) & {
 						// MatchName matches literal DNS names. A trailing "." is automatically added
 						// when missing.
 						matchName?: strings.MaxRunes(
-								255) & =~"^([-a-zA-Z0-9_]+[.]?)+$"
+							255,
+						) &
+						=~"^([-a-zA-Z0-9_]+[.]?)+$"
 
 						// MatchPattern allows using wildcards to match DNS names. All wildcards are
 						// case insensitive. The wildcards are:
@@ -3054,7 +3175,9 @@ import (
 						// 4. `**.cilium.io` matches all multilevel subdomains of cilium.io.
 						// "app.cilium.io" and "test.app.cilium.io" match but not "cilium.io"
 						matchPattern?: strings.MaxRunes(
-								255) & =~"^([-a-zA-Z0-9_*]+[.]?)+$"
+							255,
+						) &
+						=~"^([-a-zA-Z0-9_*]+[.]?)+$"
 					}]
 
 					// HTTP specific rules.
@@ -3070,7 +3193,8 @@ import (
 
 							// Name identifies the header.
 							name!: strings.MinRunes(
-								1)
+								1,
+							)
 
 							// Secret refers to a secret that contains the value to be matched against.
 							// The secret must only contain one entry. If the referred secret does not
@@ -3122,8 +3246,10 @@ import (
 				// ServerNames is a list of allowed TLS SNI values. If not empty, then
 				// TLS must be present and one of the provided SNIs must be indicated in the
 				// TLS handshake.
-				serverNames?: [...strings.MaxRunes(
-					255) & =~"^([-a-zA-Z0-9_*]+[.]?)+$"] & [_, ...]
+				serverNames?: list.MinItems(1) & [...strings.MaxRunes(
+					255,
+				) &
+				=~"^([-a-zA-Z0-9_*]+[.]?)+$"]
 
 				// TerminatingTLS is the TLS context for the connection terminated by
 				// the L7 proxy. For egress policy this specifies the server-side TLS
@@ -3196,13 +3322,7 @@ import (
 			// Example:
 			// Any endpoint with the label "app=my-legacy-pet" is allowed to receive
 			// connections from 10.0.0.0/8 except from IPs in subnet 10.96.0.0/12.
-			fromCIDRSet?: [...matchN(1, [{
-				cidr!: _
-			}, {
-				cidrGroupRef!: _
-			}, {
-				cidrGroupSelector!: _
-			}]) & {
+			fromCIDRSet?: [...matchN(1, [{cidr!: _}, {cidrGroupRef!: _}, {cidrGroupSelector!: _}]) & {
 				// CIDR is a CIDR prefix / IP Block.
 				cidr?: string
 
@@ -3211,7 +3331,9 @@ import (
 				// the rule, can (Ingress/Egress) or cannot (IngressDeny/EgressDeny) receive
 				// connections from.
 				cidrGroupRef?: strings.MaxRunes(
-						253) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					253,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// CIDRGroupSelector selects CiliumCIDRGroups by their labels,
 				// rather than by name.
@@ -3236,7 +3358,9 @@ import (
 					// map is equivalent to an element of matchExpressions, whose key field is "key", the
 					// operator is "In", and the values array contains only "value". The requirements are ANDed.
 					matchLabels?: [string]: strings.MaxRunes(
-								63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+						63,
+					) &
+					=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 				}
 
 				// ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
@@ -3281,14 +3405,29 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}]
 
 			// FromEntities is a list of special entities which the endpoint subject
 			// to the rule is allowed to receive connections from. Supported entities are
 			// `world`, `cluster`, `cluster-mesh`, `host`, `remote-node`, `kube-apiserver`, `ingress`, `init`,
 			// `health`, `unmanaged`, `none` and `all`.
-			fromEntities?: [..."all" | "world" | "cluster" | "cluster-mesh" | "host" | "init" | "ingress" | "unmanaged" | "remote-node" | "health" | "none" | "kube-apiserver"]
+			fromEntities?: [
+				..."all" |
+					"world" |
+					"cluster" |
+					"cluster-mesh" |
+					"host" |
+					"init" |
+					"ingress" |
+					"unmanaged" |
+					"remote-node" |
+					"health" |
+					"none" |
+					"kube-apiserver",
+			]
 
 			// FromGroups allows policies to reference CIDRs provided by external integrations.
 			// Currently, only AWS is supported, and the rule can select by multiple sub directives.
@@ -3350,7 +3489,9 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+					63,
+				) &
+				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}]
 
 			// Deprecated.
@@ -3387,7 +3528,9 @@ import (
 					// MobilePrefixAdvertisement | DuplicateAddressRequestCodeSuffix |
 					// DuplicateAddressConfirmationCodeSuffix |
 					// ExtendedEchoRequest | ExtendedEchoReply
-					type!: matchN(>=1, [int, string]) & (int | =~"^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]|EchoReply|DestinationUnreachable|Redirect|Echo|RouterAdvertisement|RouterSelection|TimeExceeded|ParameterProblem|Timestamp|TimestampReply|Photuris|ExtendedEchoRequest|ExtendedEcho Reply|PacketTooBig|ParameterProblem|EchoRequest|MulticastListenerQuery|MulticastListenerReport|MulticastListenerDone|RouterSolicitation|RouterAdvertisement|NeighborSolicitation|NeighborAdvertisement|RedirectMessage|RouterRenumbering|ICMPNodeInformationQuery|ICMPNodeInformationResponse|InverseNeighborDiscoverySolicitation|InverseNeighborDiscoveryAdvertisement|HomeAgentAddressDiscoveryRequest|HomeAgentAddressDiscoveryReply|MobilePrefixSolicitation|MobilePrefixAdvertisement|DuplicateAddressRequestCodeSuffix|DuplicateAddressConfirmationCodeSuffix)$")
+					type!: matchN(>=1, [int, string]) &
+					(int |
+						=~"^([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]|EchoReply|DestinationUnreachable|Redirect|Echo|RouterAdvertisement|RouterSelection|TimeExceeded|ParameterProblem|Timestamp|TimestampReply|Photuris|ExtendedEchoRequest|ExtendedEcho Reply|PacketTooBig|ParameterProblem|EchoRequest|MulticastListenerQuery|MulticastListenerReport|MulticastListenerDone|RouterSolicitation|RouterAdvertisement|NeighborSolicitation|NeighborAdvertisement|RedirectMessage|RouterRenumbering|ICMPNodeInformationQuery|ICMPNodeInformationResponse|InverseNeighborDiscoverySolicitation|InverseNeighborDiscoveryAdvertisement|HomeAgentAddressDiscoveryRequest|HomeAgentAddressDiscoveryReply|MobilePrefixSolicitation|MobilePrefixAdvertisement|DuplicateAddressRequestCodeSuffix|DuplicateAddressConfirmationCodeSuffix)$")
 				}]
 			}]
 
@@ -3406,7 +3549,8 @@ import (
 
 					// Port can be an L4 port number, or a name in the form of "http"
 					// or "http-8080".
-					port?: =~"^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$"
+					port?:
+						=~"^(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[0-9]{1,4})|([a-zA-Z0-9]-?)*[a-zA-Z](-?[a-zA-Z0-9])*$"
 
 					// Protocol is the L4 protocol. If "ANY", omitted or empty, any protocols
 					// with transport ports (TCP, UDP, SCTP) match.
@@ -3444,7 +3588,9 @@ import (
 			// Value is a free-form string that is included in Hubble flows
 			// that match this policy. The string is limited to 32 printable characters.
 			value?: strings.MaxRunes(
-				32) & =~"^\\PC*$"
+				32,
+			) &
+			=~"^\\PC*$"
 		}
 
 		// NodeSelector selects all nodes which should be subject to this rule.
@@ -3471,7 +3617,9 @@ import (
 			// map is equivalent to an element of matchExpressions, whose key field is "key", the
 			// operator is "In", and the values array contains only "value". The requirements are ANDed.
 			matchLabels?: [string]: strings.MaxRunes(
-						63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+				63,
+			) &
+			=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 		}
 	}]
 
@@ -3534,16 +3682,14 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "cilium.io/v2"
 	kind:       "CiliumClusterwideNetworkPolicy"
 	metadata!: {
 		name!:      string
 		namespace?: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

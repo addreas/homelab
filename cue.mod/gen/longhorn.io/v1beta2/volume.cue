@@ -16,7 +16,7 @@ package v1beta2
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// VolumeSpec defines the desired state of the Longhorn volume
@@ -62,8 +62,8 @@ package v1beta2
 		dataLocality?:    "disabled" | "best-effort" | "strict-local"
 		dataSource?:      string
 		disableFrontend?: bool
-		diskSelector?: [...string]
-		encrypted?: bool
+		diskSelector?:    [...string]
+		encrypted?:       bool
 
 		// engineNodeID defines the node where the backend engine (target) runs.
 		// If empty, falls back to NodeID.
@@ -79,8 +79,8 @@ package v1beta2
 		migrationNodeID?:             string
 
 		// nodeID defines the node where the volume is attached (where the frontend initiator runs).
-		nodeID?: string
-		nodeSelector?: [...string]
+		nodeID?:           string
+		nodeSelector?:     [...string]
 		numberOfReplicas?: int
 
 		// nvmeTcpNrIoQueues limits the number of I/O queues the kernel initiator
@@ -165,27 +165,26 @@ package v1beta2
 			sourceVolume?:         string
 			state?:                string
 		}
-		conditions?:
-			null | [...{
-				// Last time we probed the condition.
-				lastProbeTime?: string
+		conditions?: null | [...{
+			// Last time we probed the condition.
+			lastProbeTime?: string
 
-				// Last time the condition transitioned from one status to another.
-				lastTransitionTime?: string
+			// Last time the condition transitioned from one status to another.
+			lastTransitionTime?: string
 
-				// Human-readable message indicating details about last transition.
-				message?: string
+			// Human-readable message indicating details about last transition.
+			message?: string
 
-				// Unique, one-word, CamelCase reason for the condition's last transition.
-				reason?: string
+			// Unique, one-word, CamelCase reason for the condition's last transition.
+			reason?: string
 
-				// Status is the status of the condition.
-				// Can be True, False, Unknown.
-				status?: string
+			// Status is the status of the condition.
+			// Can be True, False, Unknown.
+			status?: string
 
-				// Type is the type of the condition.
-				type?: string
-			}]
+			// Type is the type of the condition.
+			type?: string
+		}]
 
 		// the node that the engine (target) is currently running on.
 		currentEngineNodeID?: string
@@ -208,13 +207,12 @@ package v1beta2
 			pvcName?:   string
 
 			// determine if Pod/Workload is history or not
-			workloadsStatus?:
-				null | [...{
-					podName?:      string
-					podStatus?:    string
-					workloadName?: string
-					workloadType?: string
-				}]
+			workloadsStatus?: null | [...{
+				podName?:      string
+				podStatus?:    string
+				workloadName?: string
+				workloadType?: string
+			}]
 		}
 		lastAutoSalvagedAt?: string
 		lastBackup?:         string
@@ -244,16 +242,14 @@ package v1beta2
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "Volume"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

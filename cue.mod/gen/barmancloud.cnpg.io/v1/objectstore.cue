@@ -21,7 +21,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata!: {}
 
 	// Specification of the desired behavior of the ObjectStore.
@@ -142,7 +142,8 @@ import (
 			// this path, with different destination folders, will be used for WALs
 			// and for data
 			destinationPath!: strings.MinRunes(
-						1)
+				1,
+			)
 
 			// EndpointCA store the CA bundle of the barman endpoint.
 			// Useful when using self-signed certificates to avoid
@@ -371,7 +372,9 @@ import (
 						containerName?: string
 
 						// Specifies the output format of the exposed resources, defaults to "1"
-						divisor?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						divisor?: matchN(>=1, [int, string]) &
+						(int |
+							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// Required: resource to select
 						resource!: string
@@ -422,13 +425,17 @@ import (
 
 				// Limits describes the maximum amount of compute resources allowed.
 				// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-				limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				limits?: [string]: matchN(>=1, [int, string]) &
+				(int |
+					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 				// Requests describes the minimum amount of compute resources required.
 				// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 				// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 				// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-				requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				requests?: [string]: matchN(>=1, [int, string]) &
+				(int |
+					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 			}
 
 			// The retentionCheckInterval defines the frequency at which the
@@ -466,16 +473,14 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "barmancloud.cnpg.io/v1"
 	kind:       "ObjectStore"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

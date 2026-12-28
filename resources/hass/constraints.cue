@@ -3,7 +3,7 @@ package kube
 _namespace: "hass"
 
 k: CueExport: "homelab-hass": spec: {
-	paths: ["./resources/hass"]
+	paths:   ["./resources/hass"]
 	prune:   true
 	suspend: false
 	decryption: {

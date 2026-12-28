@@ -15,6 +15,6 @@ k: CiliumNetworkPolicy: "allow-webhooks": spec: {
 	endpointSelector: matchLabels: app: "notification-controller"
 	ingress: [{
 		fromEntities: ["ingress"]
-		toPorts: [{ports: [{port: "9292", protocol: "TCP"}]}]
+		toPorts:      [{ports: [{port: "9292", protocol: "TCP"}]}]
 	}]
 }

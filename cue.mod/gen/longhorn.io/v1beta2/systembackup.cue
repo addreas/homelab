@@ -18,51 +18,47 @@ import "time"
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// SystemBackupSpec defines the desired state of the Longhorn SystemBackup
 	spec?: {
 		// The create volume backup policy
 		// Can be "if-not-present", "always" or "disabled"
-		volumeBackupPolicy?:
-			null | string
+		volumeBackupPolicy?: null | string
 	}
 
 	// SystemBackupStatus defines the observed state of the Longhorn SystemBackup
 	status?: {
-		conditions?:
-			null | [...{
-				// Last time we probed the condition.
-				lastProbeTime?: string
+		conditions?: null | [...{
+			// Last time we probed the condition.
+			lastProbeTime?: string
 
-				// Last time the condition transitioned from one status to another.
-				lastTransitionTime?: string
+			// Last time the condition transitioned from one status to another.
+			lastTransitionTime?: string
 
-				// Human-readable message indicating details about last transition.
-				message?: string
+			// Human-readable message indicating details about last transition.
+			message?: string
 
-				// Unique, one-word, CamelCase reason for the condition's last transition.
-				reason?: string
+			// Unique, one-word, CamelCase reason for the condition's last transition.
+			reason?: string
 
-				// Status is the status of the condition.
-				// Can be True, False, Unknown.
-				status?: string
+			// Status is the status of the condition.
+			// Can be True, False, Unknown.
+			status?: string
 
-				// Type is the type of the condition.
-				type?: string
-			}]
+			// Type is the type of the condition.
+			type?: string
+		}]
 
 		// The system backup creation time.
 		createdAt?: time.Time
 
 		// The saved Longhorn manager git commit.
-		gitCommit?:
-			null | string
+		gitCommit?: null | string
 
 		// The last time that the system backup was synced into the cluster.
-		lastSyncedAt?:
-			null | time.Time
+		lastSyncedAt?: null | time.Time
 
 		// The saved manager image.
 		managerImage?: string
@@ -74,23 +70,20 @@ import "time"
 		state?: string
 
 		// The saved Longhorn version.
-		version?:
-			null | string
+		version?: null | string
 	}
 
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "SystemBackup"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

@@ -10,8 +10,8 @@ package nethelpers
 
 #enumNfTablesChainType:
 	#ChainTypeFilter |
-	#ChainTypeRoute |
-	#ChainTypeNAT
+		#ChainTypeRoute |
+		#ChainTypeNAT
 
 #ChainTypeFilter: string & "filter"
 #ChainTypeRoute:  string & "route"

@@ -16,7 +16,7 @@ package v1beta2
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// OrphanSpec defines the desired state of the Longhorn orphaned data
@@ -38,43 +38,40 @@ package v1beta2
 
 	// OrphanStatus defines the observed state of the Longhorn orphaned data
 	status?: {
-		conditions?:
-			null | [...{
-				// Last time we probed the condition.
-				lastProbeTime?: string
+		conditions?: null | [...{
+			// Last time we probed the condition.
+			lastProbeTime?: string
 
-				// Last time the condition transitioned from one status to another.
-				lastTransitionTime?: string
+			// Last time the condition transitioned from one status to another.
+			lastTransitionTime?: string
 
-				// Human-readable message indicating details about last transition.
-				message?: string
+			// Human-readable message indicating details about last transition.
+			message?: string
 
-				// Unique, one-word, CamelCase reason for the condition's last transition.
-				reason?: string
+			// Unique, one-word, CamelCase reason for the condition's last transition.
+			reason?: string
 
-				// Status is the status of the condition.
-				// Can be True, False, Unknown.
-				status?: string
+			// Status is the status of the condition.
+			// Can be True, False, Unknown.
+			status?: string
 
-				// Type is the type of the condition.
-				type?: string
-			}]
+			// Type is the type of the condition.
+			type?: string
+		}]
 		ownerID?: string
 	}
 
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "Orphan"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

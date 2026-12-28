@@ -11,9 +11,9 @@ k: Deployment: huset: {
 		containers: [{
 			image:           "ghcr.io/jonasdahl/huset:sha-2ea6ea3"
 			imagePullPolicy: "Always"
-			ports: [{containerPort: 8080, name: "http"}]
+			ports:           [{containerPort: 8080, name: "http"}]
 			readinessProbe: httpGet: {path: "/healthz", port: "http"}
-			livenessProbe: httpGet: {path: "/healthz", port: "http"}
+			livenessProbe: httpGet:  {path: "/healthz", port: "http"}
 			resources: {
 				requests: {cpu: "10m", memory: "16Mi"}
 				limits: memory: "64Mi"

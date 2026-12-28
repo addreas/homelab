@@ -27,7 +27,7 @@ _#maxNameLength: 63
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/ContainerConfig
 #ContainerConfigV1Alpha1: {
-	meta.#Meta
+	meta.#Meta...
 
 	//   description: |
 	//     Name of the container.

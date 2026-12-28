@@ -21,7 +21,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// VMProbeSpec contains specification parameters for a Probe.
@@ -98,21 +98,20 @@ import (
 		// Secret to mount to read bearer token for scraping targets. The secret
 		// needs to be in the same namespace as the scrape object and accessible by
 		// the victoria-metrics operator.
-		bearerTokenSecret?:
-			null | {
-				// The key of the secret to select from. Must be a valid secret key.
-				key!: string
+		bearerTokenSecret?: null | {
+			// The key of the secret to select from. Must be a valid secret key.
+			key!: string
 
-				// Name of the referent.
-				// This field is effectively required, but due to backwards compatibility is
-				// allowed to be empty. Instances of this type with an empty value here are
-				// almost certainly wrong.
-				// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-				name?: string
+			// Name of the referent.
+			// This field is effectively required, but due to backwards compatibility is
+			// allowed to be empty. Instances of this type with an empty value here are
+			// almost certainly wrong.
+			// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+			name?: string
 
-				// Specify whether the Secret or its key must be defined
-				optional?: bool
-			}
+			// Specify whether the Secret or its key must be defined
+			optional?: bool
+		}
 
 		// FollowRedirects controls redirects for scraping.
 		follow_redirects?: bool
@@ -139,9 +138,7 @@ import (
 			action?: string
 
 			// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-			if?: null | bool | number | string | [...] | {
-				...
-			}
+			if?: null | bool | number | string | [...] | {...}
 
 			// Labels is used together with Match for `action: graphite`
 			labels?: [string]: string
@@ -155,9 +152,7 @@ import (
 			// Regular expression against which the extracted value is matched. Default is '(.*)'
 			// victoriaMetrics supports multiline regex joined with |
 			// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-			regex?: null | bool | number | string | [...] | {
-				...
-			}
+			regex?: null | bool | number | string | [...] | {...}
 
 			// Replacement value against which a regex replace is performed if the
 			// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -262,13 +257,12 @@ import (
 
 			// TLSConfig for token_url connection
 			// Is only supported by Scrape objects family
-			tls_config?: null | bool | number | string | [...] | {
-				...
-			}
+			tls_config?: null | bool | number | string | [...] | {...}
 
 			// The URL to fetch the token from
 			token_url!: strings.MinRunes(
-					1)
+				1,
+			)
 		}
 
 		// Optional HTTP URL parameters
@@ -322,9 +316,7 @@ import (
 					action?: string
 
 					// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-					if?: null | bool | number | string | [...] | {
-						...
-					}
+					if?: null | bool | number | string | [...] | {...}
 
 					// Labels is used together with Match for `action: graphite`
 					labels?: [string]: string
@@ -338,9 +330,7 @@ import (
 					// Regular expression against which the extracted value is matched. Default is '(.*)'
 					// victoriaMetrics supports multiline regex joined with |
 					// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-					regex?: null | bool | number | string | [...] | {
-						...
-					}
+					regex?: null | bool | number | string | [...] | {...}
 
 					// Replacement value against which a regex replace is performed if the
 					// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -417,9 +407,7 @@ import (
 					action?: string
 
 					// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-					if?: null | bool | number | string | [...] | {
-						...
-					}
+					if?: null | bool | number | string | [...] | {...}
 
 					// Labels is used together with Match for `action: graphite`
 					labels?: [string]: string
@@ -433,9 +421,7 @@ import (
 					// Regular expression against which the extracted value is matched. Default is '(.*)'
 					// victoriaMetrics supports multiline regex joined with |
 					// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-					regex?: null | bool | number | string | [...] | {
-						...
-					}
+					regex?: null | bool | number | string | [...] | {...}
 
 					// Replacement value against which a regex replace is performed if the
 					// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -505,9 +491,7 @@ import (
 					action?: string
 
 					// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-					if?: null | bool | number | string | [...] | {
-						...
-					}
+					if?: null | bool | number | string | [...] | {...}
 
 					// Labels is used together with Match for `action: graphite`
 					labels?: [string]: string
@@ -521,9 +505,7 @@ import (
 					// Regular expression against which the extracted value is matched. Default is '(.*)'
 					// victoriaMetrics supports multiline regex joined with |
 					// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-					regex?: null | bool | number | string | [...] | {
-						...
-					}
+					regex?: null | bool | number | string | [...] | {...}
 
 					// Replacement value against which a regex replace is performed if the
 					// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -569,9 +551,7 @@ import (
 					action?: string
 
 					// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-					if?: null | bool | number | string | [...] | {
-						...
-					}
+					if?: null | bool | number | string | [...] | {...}
 
 					// Labels is used together with Match for `action: graphite`
 					labels?: [string]: string
@@ -585,9 +565,7 @@ import (
 					// Regular expression against which the extracted value is matched. Default is '(.*)'
 					// victoriaMetrics supports multiline regex joined with |
 					// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-					regex?: null | bool | number | string | [...] | {
-						...
-					}
+					regex?: null | bool | number | string | [...] | {...}
 
 					// Replacement value against which a regex replace is performed if the
 					// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -745,7 +723,7 @@ import (
 			// eg:
 			// headerName: headerValue
 			// vmagent and vmsingle support since 1.79.0 version
-			headers?: [...string]
+			headers?:          [...string]
 			no_stale_markers?: bool
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -821,21 +799,20 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?:
-					null | {
-						// The key of the secret to select from. Must be a valid secret key.
-						key!: string
+				bearer_token?: null | {
+					// The key of the secret to select from. Must be a valid secret key.
+					key!: string
 
-						// Name of the referent.
-						// This field is effectively required, but due to backwards compatibility is
-						// allowed to be empty. Instances of this type with an empty value here are
-						// almost certainly wrong.
-						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-						name?: string
+					// Name of the referent.
+					// This field is effectively required, but due to backwards compatibility is
+					// allowed to be empty. Instances of this type with an empty value here are
+					// almost certainly wrong.
+					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+					name?: string
 
-						// Specify whether the Secret or its key must be defined
-						optional?: bool
-					}
+					// Specify whether the Secret or its key must be defined
+					optional?: bool
+				}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -909,19 +886,16 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {
-						...
-					}
+					tls_config?: null | bool | number | string | [...] | {...}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-							1)
+						1,
+					)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {
-					...
-				}
+				tls_config?: null | bool | number | string | [...] | {...}
 			}
 			scrape_align_interval?: string
 			scrape_offset?:         string
@@ -963,7 +937,8 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message?: strings.MaxRunes(
-					32768)
+				32768,
+			)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -978,15 +953,18 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-					1024) & strings.MinRunes(
-					1)
+				1024,
+			) & strings.MinRunes(
+				1,
+			)
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// Type of condition in CamelCase or in name.namespace.resource.victoriametrics.com/CamelCase.
 			type!: strings.MaxRunes(
-				316)
+				316,
+			)
 		}]
 
 		// ObservedGeneration defines current generation picked by operator for the
@@ -1003,16 +981,14 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "operator.victoriametrics.com/v1beta1"
 	kind:       "VMProbe"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

@@ -22,7 +22,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// Spec defines the desired state of HTTPRoute.
@@ -76,13 +76,25 @@ import (
 		// * Characters in a matching non-wildcard hostname.
 		// * Characters in a matching hostname.
 		//
-		// If ties exist across multiple Routes, the matching precedence rules for
-		// HTTPRouteMatches takes over.
+		// When multiple HTTPRoutes attach to the same Listener and yield identical
+		// Listener/Route intersected hostnames, implementations SHOULD evaluate
+		// precedence using the original hostnames configured on the Route, not the
+		// calculated Listener/Route hostname intersection.
+		//
+		// Resolving Route precedence using original Route hostname specificity is an
+		// Extended feature. Implementations that support this behavior SHOULD claim
+		// support for the `GatewayRouteHostnameIntersectionPrecedence` feature.
+		// Implementations that do not support this feature MAY evaluate precedence
+		// using the calculated Listener/Route hostname intersection.
 		//
 		// Support: Core
 		hostnames?: list.MaxItems(16) & [...strings.MaxRunes(
-			253) & strings.MinRunes(
-			1) & =~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"]
+			253,
+		) &
+		strings.MinRunes(
+			1,
+		) &
+		=~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"]
 
 		// ParentRefs references the resources (usually Gateways) that a Route wants
 		// to be attached to. Note that the referenced parent resource needs to
@@ -153,7 +165,9 @@ import (
 			//
 			// Support: Core
 			group?: strings.MaxRunes(
-				253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				253,
+			) &
+			=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Kind is kind of the referent.
 			//
@@ -164,15 +178,21 @@ import (
 			//
 			// Support for other resources is Implementation-Specific.
 			kind?: strings.MaxRunes(
-				63) & strings.MinRunes(
-				1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+				63,
+			) &
+			strings.MinRunes(
+				1,
+			) &
+			=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 			// Name is the name of the referent.
 			//
 			// Support: Core
 			name!: strings.MaxRunes(
-				253) & strings.MinRunes(
-				1)
+				253,
+			) & strings.MinRunes(
+				1,
+			)
 
 			// Namespace is the namespace of the referent. When unspecified, this refers
 			// to the local namespace of the Route.
@@ -197,8 +217,12 @@ import (
 			//
 			// Support: Core
 			namespace?: strings.MaxRunes(
-					63) & strings.MinRunes(
-					1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+				63,
+			) &
+			strings.MinRunes(
+				1,
+			) &
+			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 			// Port is the network port this Route targets. It can be interpreted
 			// differently based on the type of parent resource.
@@ -257,12 +281,16 @@ import (
 			//
 			// Support: Core
 			sectionName?: strings.MaxRunes(
-					253) & strings.MinRunes(
-					1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				253,
+			) &
+			strings.MinRunes(
+				1,
+			) &
+			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 		}]
 
 		// Rules are a list of HTTP matchers, filters and actions.
-		rules?: list.MaxItems(16) & [...{
+		rules?: list.MaxItems(16) & list.MinItems(1) & [...{
 			// BackendRefs defines the backend(s) where matching requests should be
 			// sent.
 			//
@@ -362,8 +390,12 @@ import (
 						//
 						// Support: Extended
 						allowHeaders?: list.MaxItems(64) & [...strings.MaxRunes(
-							256) & strings.MinRunes(
-							1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"]
+							256,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"]
 
 						// AllowMethods indicates which HTTP methods are supported for accessing the
 						// requested resource.
@@ -405,7 +437,18 @@ import (
 						// the gateway must omit the `Access-Control-Allow-Methods` response header.
 						//
 						// Support: Extended
-						allowMethods?: list.MaxItems(9) & [..."GET" | "HEAD" | "POST" | "PUT" | "DELETE" | "CONNECT" | "OPTIONS" | "TRACE" | "PATCH" | "*"]
+						allowMethods?: list.MaxItems(9) & [
+							..."GET" |
+								"HEAD" |
+								"POST" |
+								"PUT" |
+								"DELETE" |
+								"CONNECT" |
+								"OPTIONS" |
+								"TRACE" |
+								"PATCH" |
+								"*",
+						]
 
 						// AllowOrigins indicates whether the response can be shared with requested
 						// resource from the given `Origin`.
@@ -466,8 +509,12 @@ import (
 						//
 						// Support: Extended
 						allowOrigins?: list.MaxItems(64) & [...strings.MaxRunes(
-							253) & strings.MinRunes(
-							1) & =~"(^\\*$)|(^(http(s)?):\\/\\/(((\\*\\.)?([a-zA-Z0-9\\-]+\\.)*[a-zA-Z0-9-]+|\\*)(:([0-9]{1,5}))?)$)"]
+							253,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"(^\\*$)|(^(http(s)?):\\/\\/(((\\*\\.)?([a-zA-Z0-9\\-]+\\.)*[a-zA-Z0-9-]+|\\*)(:([0-9]{1,5}))?)$)"]
 
 						// ExposeHeaders indicates which HTTP response headers can be exposed
 						// to client-side scripts in response to a cross-origin request.
@@ -507,8 +554,12 @@ import (
 						//
 						// Support: Extended
 						exposeHeaders?: list.MaxItems(64) & [...strings.MaxRunes(
-							256) & strings.MinRunes(
-							1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"]
+							256,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"]
 
 						// MaxAge indicates the duration (in seconds) for the client to cache the
 						// results of a "preflight" request.
@@ -537,17 +588,25 @@ import (
 						// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 						// When unspecified or empty string, core API group is inferred.
 						group!: strings.MaxRunes(
-							253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							253,
+						) &
+						=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// Kind is kind of the referent. For example "HTTPRoute" or "Service".
 						kind!: strings.MaxRunes(
-							63) & strings.MinRunes(
-							1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+							63,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 						// Name is the name of the referent.
 						name!: strings.MaxRunes(
-							253) & strings.MinRunes(
-							1)
+							253,
+						) & strings.MinRunes(
+							1,
+						)
 					}
 
 					// ExternalAuth configures settings related to sending request details
@@ -572,7 +631,9 @@ import (
 							// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 							// When unspecified or empty string, core API group is inferred.
 							group?: strings.MaxRunes(
-								253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								253,
+							) &
+							=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Kind is the Kubernetes resource kind of the referent. For example
 							// "Service".
@@ -589,13 +650,19 @@ import (
 							//
 							// Support: Implementation-specific (Services with type ExternalName)
 							kind?: strings.MaxRunes(
-								63) & strings.MinRunes(
-								1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+								63,
+							) &
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 							// Name is the name of the referent.
 							name!: strings.MaxRunes(
-								253) & strings.MinRunes(
-								1)
+								253,
+							) & strings.MinRunes(
+								1,
+							)
 
 							// Namespace is the namespace of the backend. When unspecified, the local
 							// namespace is inferred.
@@ -607,8 +674,12 @@ import (
 							//
 							// Support: Core
 							namespace?: strings.MaxRunes(
-									63) & strings.MinRunes(
-									1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								63,
+							) &
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 							// Port specifies the destination port number to use for this resource.
 							// Port is required when the referent is a Kubernetes Service. In this
@@ -643,7 +714,7 @@ import (
 							// for more.
 							//
 							// If 0, the body will not be sent to the authorization server.
-							maxSize?: int
+							maxSize?: int32 & int & >=0
 						}
 
 						// GRPCAuthConfig contains configuration for communication with ext_authz
@@ -709,7 +780,9 @@ import (
 							// Even with the validation, implementations MUST sanitize this input before using it
 							// directly.
 							path?: strings.MaxRunes(
-								1024) & =~"^(?:[-A-Za-z0-9/._~!$&'()*+,;=:@]|[%][0-9a-fA-F]{2})+$"
+								1024,
+							) &
+							=~"^(?:[-A-Za-z0-9/._~!$&'()*+,;=:@]|[%][0-9a-fA-F]{2})+$"
 						}
 
 						// ExternalAuthProtocol describes which protocol to use when communicating with an
@@ -761,16 +834,24 @@ import (
 							// case-insensitivity of header names, "foo" and "Foo" are considered
 							// equivalent.
 							name!: strings.MaxRunes(
-								256) & strings.MinRunes(
-								1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+								256,
+							) &
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 							// Value is the value of HTTP Header to be matched.
 							//
 							// Must consist of printable US-ASCII characters, optionally separated
 							// by single tabs or spaces. See: https://tools.ietf.org/html/rfc7230#section-3.2
 							value!: strings.MaxRunes(
-								4096) & strings.MinRunes(
-								1) & =~"^[!-~]+([\\t ]?[!-~]+)*$"
+								4096,
+							) &
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[!-~]+([\\t ]?[!-~]+)*$"
 						}]
 
 						// Remove the given header(s) from the HTTP request before the action. The
@@ -817,16 +898,24 @@ import (
 							// case-insensitivity of header names, "foo" and "Foo" are considered
 							// equivalent.
 							name!: strings.MaxRunes(
-								256) & strings.MinRunes(
-								1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+								256,
+							) &
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 							// Value is the value of HTTP Header to be matched.
 							//
 							// Must consist of printable US-ASCII characters, optionally separated
 							// by single tabs or spaces. See: https://tools.ietf.org/html/rfc7230#section-3.2
 							value!: strings.MaxRunes(
-								4096) & strings.MinRunes(
-								1) & =~"^[!-~]+([\\t ]?[!-~]+)*$"
+								4096,
+							) &
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[!-~]+([\\t ]?[!-~]+)*$"
 						}]
 					}
 
@@ -871,7 +960,9 @@ import (
 							// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 							// When unspecified or empty string, core API group is inferred.
 							group?: strings.MaxRunes(
-								253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								253,
+							) &
+							=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Kind is the Kubernetes resource kind of the referent. For example
 							// "Service".
@@ -888,13 +979,19 @@ import (
 							//
 							// Support: Implementation-specific (Services with type ExternalName)
 							kind?: strings.MaxRunes(
-								63) & strings.MinRunes(
-								1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+								63,
+							) &
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 							// Name is the name of the referent.
 							name!: strings.MaxRunes(
-								253) & strings.MinRunes(
-								1)
+								253,
+							) & strings.MinRunes(
+								1,
+							)
 
 							// Namespace is the namespace of the backend. When unspecified, the local
 							// namespace is inferred.
@@ -906,8 +1003,12 @@ import (
 							//
 							// Support: Core
 							namespace?: strings.MaxRunes(
-									63) & strings.MinRunes(
-									1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								63,
+							) &
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 							// Port specifies the destination port number to use for this resource.
 							// Port is required when the referent is a Kubernetes Service. In this
@@ -947,8 +1048,12 @@ import (
 						//
 						// Support: Core
 						hostname?: strings.MaxRunes(
-								253) & strings.MinRunes(
-								1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							253,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// Path defines parameters used to modify the path of the incoming request.
 						// The modified path is then used to construct the `Location` header. When
@@ -959,7 +1064,8 @@ import (
 							// ReplaceFullPath specifies the value with which to replace the full path
 							// of a request during a rewrite or redirect.
 							replaceFullPath?: strings.MaxRunes(
-										1024)
+								1024,
+							)
 
 							// ReplacePrefixMatch specifies the value with which to replace the prefix
 							// match of a request during a rewrite or redirect. For example, a request
@@ -978,7 +1084,8 @@ import (
 							//
 							// Request Path | Prefix Match | Replace Prefix | Modified Path
 							replacePrefixMatch?: strings.MaxRunes(
-										1024)
+								1024,
+							)
 
 							// Type defines the type of path modifier. Additional types may be
 							// added in a future release of the API.
@@ -1041,8 +1148,8 @@ import (
 						// Accepted Condition for the Route to `status: False`, with a
 						// Reason of `UnsupportedValue`.
 						//
-						// Support: Core
-						statusCode?: (301 | 302 | 303 | 307 | 308) & int
+						// Support: statusCode 301 and 302 are Core; all others are Extended.
+						statusCode?: (==301 | ==302 | ==303 | ==307 | ==308) & int
 					}
 
 					// ResponseHeaderModifier defines a schema for a filter that modifies response
@@ -1076,16 +1183,24 @@ import (
 							// case-insensitivity of header names, "foo" and "Foo" are considered
 							// equivalent.
 							name!: strings.MaxRunes(
-								256) & strings.MinRunes(
-								1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+								256,
+							) &
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 							// Value is the value of HTTP Header to be matched.
 							//
 							// Must consist of printable US-ASCII characters, optionally separated
 							// by single tabs or spaces. See: https://tools.ietf.org/html/rfc7230#section-3.2
 							value!: strings.MaxRunes(
-								4096) & strings.MinRunes(
-								1) & =~"^[!-~]+([\\t ]?[!-~]+)*$"
+								4096,
+							) &
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[!-~]+([\\t ]?[!-~]+)*$"
 						}]
 
 						// Remove the given header(s) from the HTTP request before the action. The
@@ -1132,16 +1247,24 @@ import (
 							// case-insensitivity of header names, "foo" and "Foo" are considered
 							// equivalent.
 							name!: strings.MaxRunes(
-								256) & strings.MinRunes(
-								1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+								256,
+							) &
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 							// Value is the value of HTTP Header to be matched.
 							//
 							// Must consist of printable US-ASCII characters, optionally separated
 							// by single tabs or spaces. See: https://tools.ietf.org/html/rfc7230#section-3.2
 							value!: strings.MaxRunes(
-								4096) & strings.MinRunes(
-								1) & =~"^[!-~]+([\\t ]?[!-~]+)*$"
+								4096,
+							) &
+							strings.MinRunes(
+								1,
+							) &
+							=~"^[!-~]+([\\t ]?[!-~]+)*$"
 						}]
 					}
 
@@ -1177,7 +1300,14 @@ import (
 					// Unknown values here must result in the implementation setting the
 					// Accepted Condition for the Route to `status: False`, with a
 					// Reason of `UnsupportedValue`.
-					type!: "RequestHeaderModifier" | "ResponseHeaderModifier" | "RequestMirror" | "RequestRedirect" | "URLRewrite" | "ExtensionRef" | "CORS" | "ExternalAuth"
+					type!: "RequestHeaderModifier" |
+						"ResponseHeaderModifier" |
+						"RequestMirror" |
+						"RequestRedirect" |
+						"URLRewrite" |
+						"ExtensionRef" |
+						"CORS" |
+						"ExternalAuth"
 
 					// URLRewrite defines a schema for a filter that modifies a request during forwarding.
 					//
@@ -1188,8 +1318,12 @@ import (
 						//
 						// Support: Extended
 						hostname?: strings.MaxRunes(
-								253) & strings.MinRunes(
-								1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							253,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// Path defines a path rewrite.
 						//
@@ -1198,7 +1332,8 @@ import (
 							// ReplaceFullPath specifies the value with which to replace the full path
 							// of a request during a rewrite or redirect.
 							replaceFullPath?: strings.MaxRunes(
-										1024)
+								1024,
+							)
 
 							// ReplacePrefixMatch specifies the value with which to replace the prefix
 							// match of a request during a rewrite or redirect. For example, a request
@@ -1217,7 +1352,8 @@ import (
 							//
 							// Request Path | Prefix Match | Replace Prefix | Modified Path
 							replacePrefixMatch?: strings.MaxRunes(
-										1024)
+								1024,
+							)
 
 							// Type defines the type of path modifier. Additional types may be
 							// added in a future release of the API.
@@ -1236,7 +1372,9 @@ import (
 				// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 				// When unspecified or empty string, core API group is inferred.
 				group?: strings.MaxRunes(
-					253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					253,
+				) &
+				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// Kind is the Kubernetes resource kind of the referent. For example
 				// "Service".
@@ -1253,13 +1391,19 @@ import (
 				//
 				// Support: Implementation-specific (Services with type ExternalName)
 				kind?: strings.MaxRunes(
-					63) & strings.MinRunes(
-					1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+					63,
+				) &
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 				// Name is the name of the referent.
 				name!: strings.MaxRunes(
-					253) & strings.MinRunes(
-					1)
+					253,
+				) & strings.MinRunes(
+					1,
+				)
 
 				// Namespace is the namespace of the backend. When unspecified, the local
 				// namespace is inferred.
@@ -1271,8 +1415,12 @@ import (
 				//
 				// Support: Core
 				namespace?: strings.MaxRunes(
-						63) & strings.MinRunes(
-						1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+					63,
+				) &
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 				// Port specifies the destination port number to use for this resource.
 				// Port is required when the referent is a Kubernetes Service. In this
@@ -1391,8 +1539,12 @@ import (
 					//
 					// Support: Extended
 					allowHeaders?: list.MaxItems(64) & [...strings.MaxRunes(
-						256) & strings.MinRunes(
-						1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"]
+						256,
+					) &
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"]
 
 					// AllowMethods indicates which HTTP methods are supported for accessing the
 					// requested resource.
@@ -1434,7 +1586,9 @@ import (
 					// the gateway must omit the `Access-Control-Allow-Methods` response header.
 					//
 					// Support: Extended
-					allowMethods?: list.MaxItems(9) & [..."GET" | "HEAD" | "POST" | "PUT" | "DELETE" | "CONNECT" | "OPTIONS" | "TRACE" | "PATCH" | "*"]
+					allowMethods?: list.MaxItems(9) & [
+						..."GET" | "HEAD" | "POST" | "PUT" | "DELETE" | "CONNECT" | "OPTIONS" | "TRACE" | "PATCH" | "*",
+					]
 
 					// AllowOrigins indicates whether the response can be shared with requested
 					// resource from the given `Origin`.
@@ -1495,8 +1649,12 @@ import (
 					//
 					// Support: Extended
 					allowOrigins?: list.MaxItems(64) & [...strings.MaxRunes(
-						253) & strings.MinRunes(
-						1) & =~"(^\\*$)|(^(http(s)?):\\/\\/(((\\*\\.)?([a-zA-Z0-9\\-]+\\.)*[a-zA-Z0-9-]+|\\*)(:([0-9]{1,5}))?)$)"]
+						253,
+					) &
+					strings.MinRunes(
+						1,
+					) &
+					=~"(^\\*$)|(^(http(s)?):\\/\\/(((\\*\\.)?([a-zA-Z0-9\\-]+\\.)*[a-zA-Z0-9-]+|\\*)(:([0-9]{1,5}))?)$)"]
 
 					// ExposeHeaders indicates which HTTP response headers can be exposed
 					// to client-side scripts in response to a cross-origin request.
@@ -1536,8 +1694,12 @@ import (
 					//
 					// Support: Extended
 					exposeHeaders?: list.MaxItems(64) & [...strings.MaxRunes(
-						256) & strings.MinRunes(
-						1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"]
+						256,
+					) &
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"]
 
 					// MaxAge indicates the duration (in seconds) for the client to cache the
 					// results of a "preflight" request.
@@ -1566,17 +1728,25 @@ import (
 					// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 					// When unspecified or empty string, core API group is inferred.
 					group!: strings.MaxRunes(
-						253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						253,
+					) &
+					=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Kind is kind of the referent. For example "HTTPRoute" or "Service".
 					kind!: strings.MaxRunes(
-						63) & strings.MinRunes(
-						1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+						63,
+					) &
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 					// Name is the name of the referent.
 					name!: strings.MaxRunes(
-						253) & strings.MinRunes(
-						1)
+						253,
+					) & strings.MinRunes(
+						1,
+					)
 				}
 
 				// ExternalAuth configures settings related to sending request details
@@ -1601,7 +1771,9 @@ import (
 						// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 						// When unspecified or empty string, core API group is inferred.
 						group?: strings.MaxRunes(
-							253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							253,
+						) &
+						=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// Kind is the Kubernetes resource kind of the referent. For example
 						// "Service".
@@ -1618,13 +1790,19 @@ import (
 						//
 						// Support: Implementation-specific (Services with type ExternalName)
 						kind?: strings.MaxRunes(
-							63) & strings.MinRunes(
-							1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+							63,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 						// Name is the name of the referent.
 						name!: strings.MaxRunes(
-							253) & strings.MinRunes(
-							1)
+							253,
+						) & strings.MinRunes(
+							1,
+						)
 
 						// Namespace is the namespace of the backend. When unspecified, the local
 						// namespace is inferred.
@@ -1636,8 +1814,12 @@ import (
 						//
 						// Support: Core
 						namespace?: strings.MaxRunes(
-								63) & strings.MinRunes(
-								1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							63,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 						// Port specifies the destination port number to use for this resource.
 						// Port is required when the referent is a Kubernetes Service. In this
@@ -1672,7 +1854,7 @@ import (
 						// for more.
 						//
 						// If 0, the body will not be sent to the authorization server.
-						maxSize?: int
+						maxSize?: int32 & int & >=0
 					}
 
 					// GRPCAuthConfig contains configuration for communication with ext_authz
@@ -1738,7 +1920,9 @@ import (
 						// Even with the validation, implementations MUST sanitize this input before using it
 						// directly.
 						path?: strings.MaxRunes(
-							1024) & =~"^(?:[-A-Za-z0-9/._~!$&'()*+,;=:@]|[%][0-9a-fA-F]{2})+$"
+							1024,
+						) &
+						=~"^(?:[-A-Za-z0-9/._~!$&'()*+,;=:@]|[%][0-9a-fA-F]{2})+$"
 					}
 
 					// ExternalAuthProtocol describes which protocol to use when communicating with an
@@ -1790,16 +1974,24 @@ import (
 						// case-insensitivity of header names, "foo" and "Foo" are considered
 						// equivalent.
 						name!: strings.MaxRunes(
-							256) & strings.MinRunes(
-							1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+							256,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 						// Value is the value of HTTP Header to be matched.
 						//
 						// Must consist of printable US-ASCII characters, optionally separated
 						// by single tabs or spaces. See: https://tools.ietf.org/html/rfc7230#section-3.2
 						value!: strings.MaxRunes(
-							4096) & strings.MinRunes(
-							1) & =~"^[!-~]+([\\t ]?[!-~]+)*$"
+							4096,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[!-~]+([\\t ]?[!-~]+)*$"
 					}]
 
 					// Remove the given header(s) from the HTTP request before the action. The
@@ -1846,16 +2038,24 @@ import (
 						// case-insensitivity of header names, "foo" and "Foo" are considered
 						// equivalent.
 						name!: strings.MaxRunes(
-							256) & strings.MinRunes(
-							1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+							256,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 						// Value is the value of HTTP Header to be matched.
 						//
 						// Must consist of printable US-ASCII characters, optionally separated
 						// by single tabs or spaces. See: https://tools.ietf.org/html/rfc7230#section-3.2
 						value!: strings.MaxRunes(
-							4096) & strings.MinRunes(
-							1) & =~"^[!-~]+([\\t ]?[!-~]+)*$"
+							4096,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[!-~]+([\\t ]?[!-~]+)*$"
 					}]
 				}
 
@@ -1900,7 +2100,9 @@ import (
 						// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 						// When unspecified or empty string, core API group is inferred.
 						group?: strings.MaxRunes(
-							253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							253,
+						) &
+						=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// Kind is the Kubernetes resource kind of the referent. For example
 						// "Service".
@@ -1917,13 +2119,19 @@ import (
 						//
 						// Support: Implementation-specific (Services with type ExternalName)
 						kind?: strings.MaxRunes(
-							63) & strings.MinRunes(
-							1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+							63,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 						// Name is the name of the referent.
 						name!: strings.MaxRunes(
-							253) & strings.MinRunes(
-							1)
+							253,
+						) & strings.MinRunes(
+							1,
+						)
 
 						// Namespace is the namespace of the backend. When unspecified, the local
 						// namespace is inferred.
@@ -1935,8 +2143,12 @@ import (
 						//
 						// Support: Core
 						namespace?: strings.MaxRunes(
-								63) & strings.MinRunes(
-								1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							63,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 						// Port specifies the destination port number to use for this resource.
 						// Port is required when the referent is a Kubernetes Service. In this
@@ -1976,8 +2188,12 @@ import (
 					//
 					// Support: Core
 					hostname?: strings.MaxRunes(
-							253) & strings.MinRunes(
-							1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						253,
+					) &
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Path defines parameters used to modify the path of the incoming request.
 					// The modified path is then used to construct the `Location` header. When
@@ -1988,7 +2204,8 @@ import (
 						// ReplaceFullPath specifies the value with which to replace the full path
 						// of a request during a rewrite or redirect.
 						replaceFullPath?: strings.MaxRunes(
-									1024)
+							1024,
+						)
 
 						// ReplacePrefixMatch specifies the value with which to replace the prefix
 						// match of a request during a rewrite or redirect. For example, a request
@@ -2007,7 +2224,8 @@ import (
 						//
 						// Request Path | Prefix Match | Replace Prefix | Modified Path
 						replacePrefixMatch?: strings.MaxRunes(
-									1024)
+							1024,
+						)
 
 						// Type defines the type of path modifier. Additional types may be
 						// added in a future release of the API.
@@ -2070,8 +2288,8 @@ import (
 					// Accepted Condition for the Route to `status: False`, with a
 					// Reason of `UnsupportedValue`.
 					//
-					// Support: Core
-					statusCode?: (301 | 302 | 303 | 307 | 308) & int
+					// Support: statusCode 301 and 302 are Core; all others are Extended.
+					statusCode?: (==301 | ==302 | ==303 | ==307 | ==308) & int
 				}
 
 				// ResponseHeaderModifier defines a schema for a filter that modifies response
@@ -2105,16 +2323,24 @@ import (
 						// case-insensitivity of header names, "foo" and "Foo" are considered
 						// equivalent.
 						name!: strings.MaxRunes(
-							256) & strings.MinRunes(
-							1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+							256,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 						// Value is the value of HTTP Header to be matched.
 						//
 						// Must consist of printable US-ASCII characters, optionally separated
 						// by single tabs or spaces. See: https://tools.ietf.org/html/rfc7230#section-3.2
 						value!: strings.MaxRunes(
-							4096) & strings.MinRunes(
-							1) & =~"^[!-~]+([\\t ]?[!-~]+)*$"
+							4096,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[!-~]+([\\t ]?[!-~]+)*$"
 					}]
 
 					// Remove the given header(s) from the HTTP request before the action. The
@@ -2161,16 +2387,24 @@ import (
 						// case-insensitivity of header names, "foo" and "Foo" are considered
 						// equivalent.
 						name!: strings.MaxRunes(
-							256) & strings.MinRunes(
-							1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+							256,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 						// Value is the value of HTTP Header to be matched.
 						//
 						// Must consist of printable US-ASCII characters, optionally separated
 						// by single tabs or spaces. See: https://tools.ietf.org/html/rfc7230#section-3.2
 						value!: strings.MaxRunes(
-							4096) & strings.MinRunes(
-							1) & =~"^[!-~]+([\\t ]?[!-~]+)*$"
+							4096,
+						) &
+						strings.MinRunes(
+							1,
+						) &
+						=~"^[!-~]+([\\t ]?[!-~]+)*$"
 					}]
 				}
 
@@ -2206,7 +2440,14 @@ import (
 				// Unknown values here must result in the implementation setting the
 				// Accepted Condition for the Route to `status: False`, with a
 				// Reason of `UnsupportedValue`.
-				type!: "RequestHeaderModifier" | "ResponseHeaderModifier" | "RequestMirror" | "RequestRedirect" | "URLRewrite" | "ExtensionRef" | "CORS" | "ExternalAuth"
+				type!: "RequestHeaderModifier" |
+					"ResponseHeaderModifier" |
+					"RequestMirror" |
+					"RequestRedirect" |
+					"URLRewrite" |
+					"ExtensionRef" |
+					"CORS" |
+					"ExternalAuth"
 
 				// URLRewrite defines a schema for a filter that modifies a request during forwarding.
 				//
@@ -2217,8 +2458,12 @@ import (
 					//
 					// Support: Extended
 					hostname?: strings.MaxRunes(
-							253) & strings.MinRunes(
-							1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						253,
+					) &
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Path defines a path rewrite.
 					//
@@ -2227,7 +2472,8 @@ import (
 						// ReplaceFullPath specifies the value with which to replace the full path
 						// of a request during a rewrite or redirect.
 						replaceFullPath?: strings.MaxRunes(
-									1024)
+							1024,
+						)
 
 						// ReplacePrefixMatch specifies the value with which to replace the prefix
 						// match of a request during a rewrite or redirect. For example, a request
@@ -2246,7 +2492,8 @@ import (
 						//
 						// Request Path | Prefix Match | Replace Prefix | Modified Path
 						replacePrefixMatch?: strings.MaxRunes(
-									1024)
+							1024,
+						)
 
 						// Type defines the type of path modifier. Additional types may be
 						// added in a future release of the API.
@@ -2338,8 +2585,12 @@ import (
 					// https://www.rfc-editor.org/rfc/rfc7230.html#section-3.2.2 regarding
 					// processing a repeated header, with special handling for "Set-Cookie".
 					name!: strings.MaxRunes(
-						256) & strings.MinRunes(
-						1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+						256,
+					) &
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 					// Type specifies how to match against the value of the header.
 					//
@@ -2358,8 +2609,12 @@ import (
 					// Must consist of printable US-ASCII characters, optionally separated
 					// by single tabs or spaces. See: https://tools.ietf.org/html/rfc7230#section-3.2
 					value!: strings.MaxRunes(
-						4096) & strings.MinRunes(
-						1) & =~"^[!-~]+([\\t ]?[!-~]+)*$"
+						4096,
+					) &
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[!-~]+([\\t ]?[!-~]+)*$"
 				}]
 
 				// Method specifies HTTP method matcher.
@@ -2381,7 +2636,8 @@ import (
 
 					// Value of the HTTP path to match against.
 					value?: strings.MaxRunes(
-						1024)
+						1024,
+					)
 				}
 
 				// QueryParams specifies HTTP query parameter matchers. Multiple match
@@ -2408,8 +2664,12 @@ import (
 					// Users SHOULD NOT route traffic based on repeated query params to guard
 					// themselves against potential differences in the implementations.
 					name!: strings.MaxRunes(
-						256) & strings.MinRunes(
-						1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+						256,
+					) &
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 					// Type specifies how to match against the value of the query parameter.
 					//
@@ -2425,8 +2685,10 @@ import (
 
 					// Value is the value of HTTP query param to be matched.
 					value!: strings.MaxRunes(
-						1024) & strings.MinRunes(
-						1)
+						1024,
+					) & strings.MinRunes(
+						1,
+					)
 				}]
 			}]
 
@@ -2434,38 +2696,45 @@ import (
 			//
 			// Support: Extended
 			name?: strings.MaxRunes(
-				253) & strings.MinRunes(
-				1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+				253,
+			) &
+			strings.MinRunes(
+				1,
+			) &
+			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 			// Retry defines the configuration for when to retry an HTTP request.
+			//
+			// A request is retried when attempts is greater than 0 and the backend did
+			// not process it. This is the case when the connection could not be
+			// established, or when the backend explicitly rejected the request, either
+			// before processing it or with one of the configured status codes.
 			//
 			// Support: Extended
 			retry?: {
 				// Attempts specifies the maximum number of times an individual request
-				// from the gateway to a backend should be retried.
+				// from the Gateway to a backend should be retried in addition to the
+				// initial request.
 				//
 				// If the maximum number of retries has been attempted without a successful
 				// response from the backend, the Gateway MUST return an error.
 				//
-				// When this field is unspecified, the number of times to attempt to retry
-				// a backend request is implementation-specific.
+				// An explicit zero value MUST disable retries.
 				//
 				// Support: Extended
-				attempts?: int & >=1
+				attempts?: int & >=0
 
-				// Backoff specifies the minimum duration a Gateway should wait between
+				// Backoff specifies the base interval for a backoff strategy between
 				// retry attempts and is represented in Gateway API Duration formatting.
+				// The duration a Gateway waits before a retry attempt is determined
+				// by the base interval and the implementation's retry strategy.
 				//
-				// For example, setting the `rules[].retry.backoff` field to the value
-				// `100ms` will cause a backend request to first be retried approximately
-				// 100 milliseconds after timing out or receiving a response code configured
-				// to be retriable.
-				//
-				// An implementation MAY use an exponential or alternative backoff strategy
-				// for subsequent retry attempts, MAY cap the maximum backoff duration to
-				// some amount greater than the specified minimum, and MAY add arbitrary
-				// jitter to stagger requests, as long as unsuccessful backend requests are
-				// not retried before the configured minimum duration.
+				// Implementations MAY add random jitter and MAY cap the delay at an
+				// implementation-defined maximum, which SHOULD NOT be less than the base
+				// interval. The precise backoff curve and jitter calculation are
+				// implementation-specific and not exposed in the Gateway API specification.
+				// Implementations typically apply exponential backoff with jitter to
+				// mitigate thundering-herd issues.
 				//
 				// If a Request timeout (`rules[].timeouts.request`) is configured on the
 				// route, the entire duration of the initial request and any retry attempts
@@ -2477,18 +2746,23 @@ import (
 				// If a BackendRequest timeout (`rules[].timeouts.backendRequest`) is
 				// configured on the route, any retry attempts which reach the configured
 				// BackendRequest timeout duration without a response SHOULD be canceled if
-				// possible and the Gateway should wait for at least the specified backoff
-				// duration before attempting to retry the backend request again.
+				// possible and the Gateway SHOULD schedule the next retry attempt according
+				// to the configured backoff.
 				//
 				// If a BackendRequest timeout is _not_ configured on the route, retry
 				// attempts MAY time out after an implementation default duration, or MAY
 				// remain pending until a configured Request timeout or implementation
 				// default duration for total request time is reached.
 				//
-				// When this field is unspecified, the time to wait between retry attempts
-				// is implementation-specific.
+				// When this field is unspecified, the backoff strategy and base interval
+				// are implementation-specific.
 				//
-				// Support: Extended
+				// Implementations which retry immediately with no backoff MUST NOT advertise
+				// support for this field and MUST set the Accepted Condition for the Route
+				// to `status: False` with a Reason of `UnsupportedValue` when this field is
+				// set.
+				//
+				// Support: Implementation-specific
 				backoff?: =~"^([0-9]{1,5}(h|m|s|ms)){1,4}$"
 
 				// Codes defines the HTTP response status codes for which a backend request
@@ -2498,6 +2772,8 @@ import (
 				codes?: [...int & <=599 & >=400]
 			}
 
+			// Deprecated: use the Backend resource for session persistence (GEP-4894).
+			//
 			// SessionPersistence defines and configures session persistence
 			// for the route rule.
 			//
@@ -2510,11 +2786,11 @@ import (
 				// Support: Extended
 				absoluteTimeout?: =~"^([0-9]{1,5}(h|m|s|ms)){1,4}$"
 
-				// CookieConfig provides configuration settings that are specific
+				// Cookie provides configuration settings that are specific
 				// to cookie-based session persistence.
 				//
 				// Support: Core
-				cookieConfig?: {
+				cookie?: {
 					// LifetimeType specifies whether the cookie has a permanent or
 					// session-based lifetime. A permanent cookie persists until its
 					// specified expiry time, defined by the Expires or Max-Age cookie
@@ -2535,16 +2811,50 @@ import (
 					//
 					// Support: Extended for "Permanent" type
 					lifetimeType?: "Permanent" | "Session"
+
+					// Name defines the name of the cookie used for session persistence.
+					// If not specified, a unique cookie name SHOULD be generated.
+					// Users should avoid reusing cookie names to prevent unintended
+					// consequences, such as rejection or unpredictable behavior.
+					//
+					//
+					// Support: Extended
+					name?: strings.MaxRunes(
+						256,
+					) &
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+
+					// Path defines the cookie Path attribute. When not specified,
+					// implementations MUST default the cookie path to "/".
+					//
+					//
+					// Support: Extended
+					path?: strings.MaxRunes(
+						1024,
+					)
 				}
 
-				// SessionName defines the name of the persistent session token
-				// which may be reflected in the cookie or the header. Users
-				// should avoid reusing session names to prevent unintended
-				// consequences, such as rejection or unpredictable behavior.
+				// Header provides configuration settings that are specific
+				// to header-based session persistence.
 				//
-				// Support: Implementation-specific
-				sessionName?: strings.MaxRunes(
-						128)
+				// Support: Extended
+				header?: {
+					// Name defines the name of the header used for session persistence.
+					// The client must include this header in subsequent requests to
+					// maintain the session.
+					//
+					// Support: Core
+					name!: strings.MaxRunes(
+						256,
+					) &
+					strings.MinRunes(
+						1,
+					) &
+					=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+				}
 
 				// Type defines the type of session persistence such as through
 				// the use of a header or cookie. Defaults to cookie based session
@@ -2605,7 +2915,7 @@ import (
 				// Support: Extended
 				request?: =~"^([0-9]{1,5}(h|m|s|ms)){1,4}$"
 			}
-		}] & [_, ...]
+		}]
 
 		// UseDefaultGateways indicates the default Gateway scope to use for this
 		// Route. If unset (the default) or set to None, the Route will not be
@@ -2658,7 +2968,7 @@ import (
 			// * The Route refers to a nonexistent parent.
 			// * The Route is of a type that the controller does not support.
 			// * The Route is in a namespace to which the controller does not have access.
-			conditions!: list.MaxItems(8) & [...{
+			conditions!: list.MaxItems(8) & list.MinItems(1) & [...{
 				// lastTransitionTime is the last time the condition transitioned from one status to another.
 				// This should be when the underlying condition changed. If that is not known,
 				// then using the time when the API field changed is acceptable.
@@ -2667,7 +2977,8 @@ import (
 				// message is a human readable message indicating details about the transition.
 				// This may be an empty string.
 				message!: strings.MaxRunes(
-						32768)
+					32768,
+				)
 
 				// observedGeneration represents the .metadata.generation that the condition was set based upon.
 				// For instance, if .metadata.generation is currently 12, but the
@@ -2682,16 +2993,22 @@ import (
 				// The value should be a CamelCase string.
 				// This field may not be empty.
 				reason!: strings.MaxRunes(
-						1024) & strings.MinRunes(
-						1) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+					1024,
+				) &
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 				// status of the condition, one of True, False, Unknown.
 				status!: "True" | "False" | "Unknown"
 
 				// type of condition in CamelCase or in foo.example.com/CamelCase.
 				type!: strings.MaxRunes(
-					316) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
-			}] & [_, ...]
+					316,
+				) &
+				=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+			}]
 
 			// ControllerName is a domain/path string that indicates the name of the
 			// controller that wrote this status. This corresponds with the
@@ -2707,8 +3024,12 @@ import (
 			// entries to status populated with their ControllerName are cleaned up when they are no
 			// longer necessary.
 			controllerName!: strings.MaxRunes(
-						253) & strings.MinRunes(
-						1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
+				253,
+			) &
+			strings.MinRunes(
+				1,
+			) &
+			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*\\/[A-Za-z0-9\\/\\-._~%!$&'()*+,;=:]+$"
 
 			// ParentRef corresponds with a ParentRef in the spec that this
 			// RouteParentStatus struct describes the status of.
@@ -2720,7 +3041,9 @@ import (
 				//
 				// Support: Core
 				group?: strings.MaxRunes(
-					253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					253,
+				) &
+				=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 				// Kind is kind of the referent.
 				//
@@ -2731,15 +3054,21 @@ import (
 				//
 				// Support for other resources is Implementation-Specific.
 				kind?: strings.MaxRunes(
-					63) & strings.MinRunes(
-					1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+					63,
+				) &
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 				// Name is the name of the referent.
 				//
 				// Support: Core
 				name!: strings.MaxRunes(
-					253) & strings.MinRunes(
-					1)
+					253,
+				) & strings.MinRunes(
+					1,
+				)
 
 				// Namespace is the namespace of the referent. When unspecified, this refers
 				// to the local namespace of the Route.
@@ -2764,8 +3093,12 @@ import (
 				//
 				// Support: Core
 				namespace?: strings.MaxRunes(
-						63) & strings.MinRunes(
-						1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+					63,
+				) &
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 				// Port is the network port this Route targets. It can be interpreted
 				// differently based on the type of parent resource.
@@ -2824,8 +3157,12 @@ import (
 				//
 				// Support: Core
 				sectionName?: strings.MaxRunes(
-						253) & strings.MinRunes(
-						1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+					253,
+				) &
+				strings.MinRunes(
+					1,
+				) &
+				=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 			}
 		}]
 	}
@@ -2833,16 +3170,14 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "gateway.networking.k8s.io/v1"
 	kind:       "HTTPRoute"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

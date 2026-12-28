@@ -11,7 +11,7 @@ k: Namespace: (_namespace): metadata: labels: {
 k: ["StatefulSet" | "Deployment"]: [string]: spec: template: metadata: labels: "vpn-egress": *"client" | "self"
 
 k: CueExport: "homelab-grrrr": spec: {
-	paths: ["./resources/grrrr"]
+	paths:   ["./resources/grrrr"]
 	prune:   true
 	suspend: false
 }

@@ -1,6 +1,9 @@
 package v2alpha1
 
-import "strings"
+import (
+	"list"
+	"strings"
+)
 
 #CiliumPodIPPool: {
 	_embeddedResource
@@ -18,7 +21,7 @@ import "strings"
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 	spec!: {
 		// AllowFirstIP allows the first IP of each allocated CIDR to be used. If
@@ -36,7 +39,7 @@ import "strings"
 		// IPv4 specifies the IPv4 CIDRs and mask sizes of the pool
 		ipv4?: {
 			// CIDRs is a list of IPv4 CIDRs that are part of the pool.
-			cidrs!: [...string] & [_, ...]
+			cidrs!: list.MinItems(1) & [...string]
 
 			// MaskSize is the mask size of the pool.
 			maskSize!: int & <=32 & >=1
@@ -45,7 +48,7 @@ import "strings"
 		// IPv6 specifies the IPv6 CIDRs and mask sizes of the pool
 		ipv6?: {
 			// CIDRs is a list of IPv6 CIDRs that are part of the pool.
-			cidrs!: [...string] & [_, ...]
+			cidrs!: list.MinItems(1) & [...string]
 
 			// MaskSize is the mask size of the pool.
 			maskSize!: int & <=128 & >=1
@@ -78,7 +81,9 @@ import "strings"
 			// map is equivalent to an element of matchExpressions, whose key field is "key", the
 			// operator is "In", and the values array contains only "value". The requirements are ANDed.
 			matchLabels?: [string]: strings.MaxRunes(
-						63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+				63,
+			) &
+			=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 		}
 
 		// PodSelector selects the set of Pods that are eligible to receive IPs from
@@ -115,23 +120,23 @@ import "strings"
 			// map is equivalent to an element of matchExpressions, whose key field is "key", the
 			// operator is "In", and the values array contains only "value". The requirements are ANDed.
 			matchLabels?: [string]: strings.MaxRunes(
-						63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+				63,
+			) &
+			=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 		}
 	}
 
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "cilium.io/v2alpha1"
 	kind:       "CiliumPodIPPool"
 	metadata!: {
 		name!:      string
 		namespace?: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

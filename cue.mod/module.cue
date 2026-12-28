@@ -1,7 +1,5 @@
 module: "github.com/addreas/homelab"
-language: {
-	version: "v0.16.0"
-}
+language: version: "v0.18.1"
 deps: {
 	"cue.dev/x/crd/bitnami.com/sealed-secrets@v0": {
 		v:       "v0.0.0"

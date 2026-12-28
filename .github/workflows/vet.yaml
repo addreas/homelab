@@ -11,7 +11,7 @@ jobs:
 
       - uses: cue-lang/setup-cue@v1.0.1
         with:
-          version: v0.17.1
+          version: v0.18.1
 
       # renovate 44 needs node ^24.11.0
       - uses: actions/setup-node@v4

@@ -16,7 +16,7 @@ package v1beta2
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// ShardGroupSpec defines the desired state of the Longhorn ShardGroup
@@ -56,43 +56,38 @@ package v1beta2
 	status?: {
 		// Conditions holds the latest observations of the ShardGroup's state, such as a
 		// degraded read that returned EIO.
-		conditions?:
-			null | [...{
-				// Last time we probed the condition.
-				lastProbeTime?: string
+		conditions?: null | [...{
+			// Last time we probed the condition.
+			lastProbeTime?: string
 
-				// Last time the condition transitioned from one status to another.
-				lastTransitionTime?: string
+			// Last time the condition transitioned from one status to another.
+			lastTransitionTime?: string
 
-				// Human-readable message indicating details about last transition.
-				message?: string
+			// Human-readable message indicating details about last transition.
+			message?: string
 
-				// Unique, one-word, CamelCase reason for the condition's last transition.
-				reason?: string
+			// Unique, one-word, CamelCase reason for the condition's last transition.
+			reason?: string
 
-				// Status is the status of the condition.
-				// Can be True, False, Unknown.
-				status?: string
+			// Status is the status of the condition.
+			// Can be True, False, Unknown.
+			status?: string
 
-				// Type is the type of the condition.
-				type?: string
-			}]
+			// Type is the type of the condition.
+			type?: string
+		}]
 
 		// ECShardAddressMap maps shard slot index (as string) to the NVMe-oF address ("ip:port")
 		// of each healthy shard instance (ShardStateNormal with a non-empty StorageIP and Port).
 		// It is the base-bdev list for the ShardGroup process's EC array, and acts as the readiness
 		// gate (together with every Shard CR being in ShardStateNormal) before the ShardGroup
 		// process is provisioned.
-		ecShardAddressMap?:
-			null | {
-				[string]: string
-			}
+		ecShardAddressMap?: null | {[string]: string}
 
 		// EvictingSlots is the ordered list of slot indices currently in the eviction
 		// pipeline (old Shard CR deleted, replacement not yet rebuilt). Tracked in
 		// status so VolumeEvictionController can observe progress without annotation parsing.
-		evictingSlots?:
-			null | [...int]
+		evictingSlots?: null | [...int]
 
 		// FailedCount is the number of slots currently in the failed state. Slots being replaced
 		// (ShardStateReplacing) are not counted; an active rebuild is tracked separately via
@@ -119,8 +114,7 @@ package v1beta2
 		// replica-replenishment-wait-interval. Cleared once the replacement reaches
 		// ShardStateNormal with StorageIP set, and defensively cleared on ShardGroup
 		// process re-bind.
-		intentionalDeleteSlots?:
-			null | [...int]
+		intentionalDeleteSlots?: null | [...int]
 
 		// LvstoreUUID is reserved for the UUID of the lvol store created on bdev_ec inside the
 		// ShardGroup process. It is currently unpopulated: the ShardGroup instance does not surface
@@ -147,8 +141,7 @@ package v1beta2
 		scrubInProgress?: bool
 
 		// ShardRefs is an ordered list of Shard CR names, where the list index equals the EC slot index.
-		shardRefs?:
-			null | [...string]
+		shardRefs?: null | [...string]
 
 		// State is the aggregate health state of the EC array.
 		state?: "healthy" | "degraded" | "offline" | "rebuilding" | "growing" | ""
@@ -165,16 +158,14 @@ package v1beta2
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "ShardGroup"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

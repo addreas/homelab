@@ -16,7 +16,7 @@ package v1beta2
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// RecurringJobSpec defines the desired state of the Longhorn recurring job
@@ -64,7 +64,14 @@ package v1beta2
 		// Can be "snapshot", "snapshot-force-create", "snapshot-cleanup",
 		// "snapshot-delete", "backup", "backup-force-create", "filesystem-trim" or
 		// "system-backup".
-		task?: "snapshot" | "snapshot-force-create" | "snapshot-cleanup" | "snapshot-delete" | "backup" | "backup-force-create" | "filesystem-trim" | "system-backup"
+		task?: "snapshot" |
+			"snapshot-force-create" |
+			"snapshot-cleanup" |
+			"snapshot-delete" |
+			"backup" |
+			"backup-force-create" |
+			"filesystem-trim" |
+			"system-backup"
 	}
 
 	// RecurringJobStatus defines the observed state of the Longhorn recurring job
@@ -79,16 +86,14 @@ package v1beta2
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "RecurringJob"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

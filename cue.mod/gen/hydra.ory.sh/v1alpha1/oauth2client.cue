@@ -21,7 +21,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// OAuth2ClientSpec defines the desired state of OAuth2Client
@@ -77,7 +77,9 @@ import (
 		frontChannelLogoutURI?: =~"(^$|^https?://.*)"
 
 		// GrantTypes is an array of grant types the client is allowed to use.
-		grantTypes!: list.MaxItems(4) & [..."client_credentials" | "authorization_code" | "implicit" | "refresh_token"] & [_, ...]
+		grantTypes!: list.MaxItems(4) & list.MinItems(1) & [
+			..."client_credentials" | "authorization_code" | "implicit" | "refresh_token",
+		]
 
 		// HydraAdmin is the optional configuration to use for managing
 		// this client
@@ -102,7 +104,9 @@ import (
 			// which to set up the client. This value will override the value
 			// provided to `--hydra-url`
 			url?: strings.MaxRunes(
-				256) & =~"(^$|^https?://.*)"
+				256,
+			) &
+			=~"(^$|^https?://.*)"
 		}
 
 		// JwksUri Define the URL where the JSON Web Key Set should be fetched from when
@@ -115,10 +119,7 @@ import (
 		logoUri?: =~"(^$|^https?://.*)"
 
 		// Metadata is arbitrary data
-		metadata?:
-			null | {
-				...
-			}
+		metadata?: null | {...}
 
 		// PolicyUri is a URL string that points to a human-readable privacy policy document
 		policyUri?: =~"(^$|^https?://.*)"
@@ -137,7 +138,9 @@ import (
 
 		// ResponseTypes is an array of the OAuth 2.0 response type strings that the client can
 		// use at the authorization endpoint.
-		responseTypes?: list.MaxItems(3) & [..."id_token" | "code" | "token" | "code token" | "code id_token" | "id_token token" | "code id_token token"] & [_, ...]
+		responseTypes?: list.MaxItems(3) & list.MinItems(1) & [
+			..."id_token" | "code" | "token" | "code token" | "code id_token" | "id_token token" | "code id_token token",
+		]
 
 		// Scope is a string containing a space-separated list of scope values (as
 		// described in Section 3.3 of OAuth 2.0 [RFC6749]) that the client
@@ -151,8 +154,12 @@ import (
 
 		// SecretName points to the K8s secret that contains this client's ID and password
 		secretName!: strings.MaxRunes(
-				253) & strings.MinRunes(
-				1) & =~"[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*"
+			253,
+		) &
+		strings.MinRunes(
+			1,
+		) &
+		=~"[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*"
 
 		// SectorIdentifierUri is a URL using the https scheme to be used in calculating
 		// Pseudonymous Identifiers
@@ -247,16 +254,14 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "hydra.ory.sh/v1alpha1"
 	kind:       "OAuth2Client"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

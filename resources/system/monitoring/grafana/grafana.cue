@@ -52,13 +52,13 @@ k: Grafana: grafana: spec: {
 		}]
 	}]
 	httpRoute: spec: {
-		hostnames: ["grafana.addem.se"]
+		hostnames:  ["grafana.addem.se"]
 		parentRefs: [{name: "addem", namespace: "ingress"}]
 	}
 }
 
 k: OAuth2Client: grafana: spec: {
-	secretName: "grafana-oauth2-client-credentials"
+	secretName:   "grafana-oauth2-client-credentials"
 	redirectUris: ["https://grafana.addem.se/login/generic_oauth"]
 }
 

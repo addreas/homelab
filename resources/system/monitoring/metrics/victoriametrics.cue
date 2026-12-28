@@ -108,13 +108,13 @@ k: VMAlertmanager: alertmanager: spec: {
 		receivers: [{
 			name: "Default"
 		}, {
-			name: "Watchdog"
+			name:            "Watchdog"
 			webhook_configs: [{url: "http://hass.hass.svc.cluster.local:8123/api/webhook/alertmanager-watchdog"}]
 		}, {
-			name: "Critical"
+			name:            "Critical"
 			webhook_configs: [{url: "http://hass.hass.svc.cluster.local:8123/api/webhook/alertmanager-critical"}]
 		}, {
-			name: "Warning"
+			name:            "Warning"
 			webhook_configs: [{url: "http://hass.hass.svc.cluster.local:8123/api/webhook/alertmanager-warning"}]
 		}, {
 			name: "null"

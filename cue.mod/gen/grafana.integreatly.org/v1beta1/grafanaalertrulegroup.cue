@@ -1,6 +1,7 @@
 package v1beta1
 
 import (
+	"list"
 	"strings"
 	"time"
 )
@@ -21,7 +22,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// GrafanaAlertRuleGroupSpec defines the desired state of GrafanaAlertRuleGroup
@@ -69,7 +70,7 @@ import (
 
 		// How often the resource is synced, defaults to 10m0s if not set
 		resyncPeriod?: =~"^([0-9]+(\\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$"
-		rules!: [...{
+		rules!: list.MinItems(1) & [...{
 			annotations?: [string]: string
 			condition!: string
 
@@ -81,9 +82,7 @@ import (
 				datasourceUid?: string
 
 				// JSON is the raw JSON query and includes the above properties as well as custom properties.
-				model?: null | bool | number | string | [...] | {
-					...
-				}
+				model?: null | bool | number | string | [...] | {...}
 
 				// QueryType is an optional identifier for the type of query.
 				// It can be used to distinguish different types of queries.
@@ -132,7 +131,8 @@ import (
 
 				// Receiver is the name of the receiver to send notifications to.
 				receiver!: strings.MinRunes(
-						1)
+					1,
+				)
 
 				// RepeatInterval defines how long to wait before sending a notification again if it has already
 				// been sent successfully for an alert. (e.g. 4h)
@@ -148,14 +148,18 @@ import (
 				targetDatasourceUid?: string
 			}
 			title!: strings.MaxRunes(
-				190) & strings.MinRunes(
-				1)
+				190,
+			) & strings.MinRunes(
+				1,
+			)
 
 			// UID of the alert rule. Can be any string consisting of alphanumeric
 			// characters, - and _ with a maximum length of 40
 			uid!: strings.MaxRunes(
-				40) & =~"^[a-zA-Z0-9-_]+$"
-		}] & [_, ...]
+				40,
+			) &
+			=~"^[a-zA-Z0-9-_]+$"
+		}]
 
 		// Suspend pauses synchronizing attempts and tells the operator to ignore changes
 		suspend?: bool
@@ -173,7 +177,8 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message!: strings.MaxRunes(
-					32768)
+				32768,
+			)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -188,15 +193,21 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-					1024) & strings.MinRunes(
-					1) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+				1024,
+			) &
+			strings.MinRunes(
+				1,
+			) &
+			=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
-				316) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+				316,
+			) &
+			=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 
 		// Last time the resource was synchronized with Grafana instances
@@ -206,16 +217,14 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "grafana.integreatly.org/v1beta1"
 	kind:       "GrafanaAlertRuleGroup"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

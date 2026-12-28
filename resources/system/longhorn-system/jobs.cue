@@ -25,5 +25,5 @@ k: LonghornRecurringJob: "trim-daily": spec: {
 	task:        "filesystem-trim"
 	cron:        "0 4 * * *"
 	concurrency: 5
-	groups: ["default", "long"]
+	groups:      ["default", "long"]
 }

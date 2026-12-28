@@ -9,12 +9,12 @@ package nethelpers
 
 #enumARPValidate:
 	#ARPValidateNone |
-	#ARPValidateActive |
-	#ARPValidateBackup |
-	#ARPValidateAll |
-	#ARPValidateFilter |
-	#ARPValidateFilterActive |
-	#ARPValidateFilterBackup
+		#ARPValidateActive |
+		#ARPValidateBackup |
+		#ARPValidateAll |
+		#ARPValidateFilter |
+		#ARPValidateFilterActive |
+		#ARPValidateFilterBackup
 
 #values_ARPValidate: {
 	ARPValidateNone:         #ARPValidateNone

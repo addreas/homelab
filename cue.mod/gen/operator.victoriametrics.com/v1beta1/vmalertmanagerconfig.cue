@@ -21,7 +21,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?: string
+	kind?:     string
 	metadata?: {}
 
 	// VMAlertmanagerConfigSpec defines configuration for VMAlertmanagerConfig
@@ -53,7 +53,8 @@ import (
 				// Content defines message content template
 				// Available from alertmanager v0.28.0
 				content?: strings.MaxRunes(
-						2000)
+					2000,
+				)
 
 				// HTTP client configuration.
 				http_config?: {
@@ -248,13 +249,12 @@ import (
 
 						// TLSConfig for token_url connection
 						// Is only supported by Scrape objects family
-						tls_config?: null | bool | number | string | [...] | {
-							...
-						}
+						tls_config?: null | bool | number | string | [...] | {...}
 
 						// The URL to fetch the token from
 						token_url!: strings.MinRunes(
-								1)
+							1,
+						)
 					}
 
 					// ProxyConnectHeader optionally specifies headers to send to proxies during CONNECT requests.
@@ -622,9 +622,7 @@ import (
 				// AlertSourceTokenFile defines the path to a file that contains the alert source token.
 				// Mutually exclusive with AlertSourceToken.
 				alert_source_token_file?: string
-				http_config?: null | bool | number | string | [...] | {
-					...
-				}
+				http_config?:             null | bool | number | string | [...] | {...}
 
 				// MaxAlerts defines maximum number of alerts to be sent per incident.io message.
 				max_alerts?: int
@@ -655,9 +653,7 @@ import (
 				// See
 				// https://developer.atlassian.com/server/jira/platform/jira-rest-api-examples/#setting-custom-field-data-for-other-field-types
 				// for further examples.
-				custom_fields?: [string]: null | bool | number | string | [...] | {
-					...
-				}
+				custom_fields?: [string]: null | bool | number | string | [...] | {...}
 
 				// Issue description template.
 				description?: string
@@ -667,9 +663,7 @@ import (
 				// For Jira Cloud, use basic_auth with the email address as the username and the
 				// PAT as the password.
 				// For Jira Data Center, use the 'authorization' field with 'credentials: <PAT value>'.
-				http_config?: null | bool | number | string | [...] | {
-					...
-				}
+				http_config?: null | bool | number | string | [...] | {...}
 
 				// Type of the issue (e.g. Bug)
 				issue_type!: string
@@ -686,7 +680,8 @@ import (
 				// If reopen_transition is defined, reopen the issue when it is not older than
 				// this value (rounded down to the nearest minute).
 				// The resolutiondate field is used to determine the age of the issue.
-				reopen_duration?: =~"^(0|(([0-9]+)y)?(([0-9]+)w)?(([0-9]+)d)?(([0-9]+)h)?(([0-9]+)m)?(([0-9]+)s)?(([0-9]+)ms)?)$"
+				reopen_duration?:
+					=~"^(0|(([0-9]+)y)?(([0-9]+)w)?(([0-9]+)d)?(([0-9]+)h)?(([0-9]+)m)?(([0-9]+)s)?(([0-9]+)ms)?)$"
 
 				// Name of the workflow transition to resolve an issue.
 				// The target status must have the category "done".
@@ -731,10 +726,8 @@ import (
 				}]
 
 				// Channel overrides the channel the message posts in.
-				channel?: string
-				http_config?: null | bool | number | string | [...] | {
-					...
-				}
+				channel?:     string
+				http_config?: null | bool | number | string | [...] | {...}
 
 				// IconEmoji overrides the profile picture and icon_url parameter.
 				icon_emoji?: string
@@ -973,13 +966,12 @@ import (
 
 						// TLSConfig for token_url connection
 						// Is only supported by Scrape objects family
-						tls_config?: null | bool | number | string | [...] | {
-							...
-						}
+						tls_config?: null | bool | number | string | [...] | {...}
 
 						// The URL to fetch the token from
 						token_url!: strings.MinRunes(
-								1)
+							1,
+						)
 					}
 
 					// ProxyConnectHeader optionally specifies headers to send to proxies during CONNECT requests.
@@ -1144,9 +1136,7 @@ import (
 				}
 			}]
 			msteamsv2_configs?: [...{
-				http_config?: null | bool | number | string | [...] | {
-					...
-				}
+				http_config?: null | bool | number | string | [...] | {...}
 
 				// SendResolved controls notify about resolved alerts.
 				send_resolved?: bool
@@ -1182,7 +1172,8 @@ import (
 
 			// Name of the receiver. Must be unique across all items from the list.
 			name!: strings.MinRunes(
-				1)
+				1,
+			)
 
 			// OpsGenieConfigs defines ops genie notification configurations.
 			opsgenie_configs?: [...{
@@ -1220,9 +1211,7 @@ import (
 				entity?: string
 
 				// HTTP client configuration.
-				http_config?: {
-					...
-				}
+				http_config?: {...}
 
 				// Alert text limited to 130 characters.
 				message?: string
@@ -1243,7 +1232,8 @@ import (
 
 					// Type of responder.
 					type!: strings.MinRunes(
-						1)
+						1,
+					)
 
 					// Username of the responder.
 					username?: string
@@ -1287,9 +1277,7 @@ import (
 				group?: string
 
 				// HTTP client configuration.
-				http_config?: {
-					...
-				}
+				http_config?: {...}
 
 				// Images to attach to the incident.
 				images?: [...{
@@ -1361,9 +1349,7 @@ import (
 				html?: bool
 
 				// HTTP client configuration.
-				http_config?: {
-					...
-				}
+				http_config?: {...}
 
 				// Notification message.
 				message?: string
@@ -1444,12 +1430,10 @@ import (
 					title?: string
 					value?: string
 				}]
-				http_config?: null | bool | number | string | [...] | {
-					...
-				}
-				icon_url?:   string
-				image_url?:  string
-				link_names?: bool
+				http_config?: null | bool | number | string | [...] | {...}
+				icon_url?:    string
+				image_url?:   string
+				link_names?:  bool
 
 				// SendResolved controls notify about resolved alerts.
 				send_resolved?: bool
@@ -1505,16 +1489,19 @@ import (
 					confirm?: {
 						dismiss_text?: string
 						ok_text?:      string
-						text!:         strings.MinRunes(
-								1)
-						title?:        string
+						text!: strings.MinRunes(
+							1,
+						)
+						title?: string
 					}
 					name?:  string
 					style?: string
-					text!:  strings.MinRunes(
-						1)
-					type!:  strings.MinRunes(
-						1)
+					text!: strings.MinRunes(
+						1,
+					)
+					type!: strings.MinRunes(
+						1,
+					)
 					url?:   string
 					value?: string
 				}]
@@ -1547,22 +1534,22 @@ import (
 				fields?: [...{
 					short?: bool
 					title!: strings.MinRunes(
-						1)
+						1,
+					)
 					value!: strings.MinRunes(
-						1)
+						1,
+					)
 				}]
 				footer?: string
 
 				// HTTP client configuration.
-				http_config?: {
-					...
-				}
-				icon_emoji?: string
-				icon_url?:   string
-				image_url?:  string
-				link_names?: bool
-				mrkdwn_in?: [...string]
-				pretext?: string
+				http_config?: {...}
+				icon_emoji?:  string
+				icon_url?:    string
+				image_url?:   string
+				link_names?:  bool
+				mrkdwn_in?:   [...string]
+				pretext?:     string
 
 				// SendResolved controls notify about resolved alerts.
 				send_resolved?: bool
@@ -1778,13 +1765,12 @@ import (
 
 						// TLSConfig for token_url connection
 						// Is only supported by Scrape objects family
-						tls_config?: null | bool | number | string | [...] | {
-							...
-						}
+						tls_config?: null | bool | number | string | [...] | {...}
 
 						// The URL to fetch the token from
 						token_url!: strings.MinRunes(
-								1)
+							1,
+						)
 					}
 
 					// ProxyConnectHeader optionally specifies headers to send to proxies during CONNECT requests.
@@ -2013,9 +1999,7 @@ import (
 				disable_notifications?: bool
 
 				// HTTP client configuration.
-				http_config?: {
-					...
-				}
+				http_config?: {...}
 
 				// Message is templated message
 				message?: string
@@ -2254,13 +2238,12 @@ import (
 
 						// TLSConfig for token_url connection
 						// Is only supported by Scrape objects family
-						tls_config?: null | bool | number | string | [...] | {
-							...
-						}
+						tls_config?: null | bool | number | string | [...] | {...}
 
 						// The URL to fetch the token from
 						token_url!: strings.MinRunes(
-								1)
+							1,
+						)
 					}
 
 					// ProxyConnectHeader optionally specifies headers to send to proxies during CONNECT requests.
@@ -2606,13 +2589,12 @@ import (
 
 						// TLSConfig for token_url connection
 						// Is only supported by Scrape objects family
-						tls_config?: null | bool | number | string | [...] | {
-							...
-						}
+						tls_config?: null | bool | number | string | [...] | {...}
 
 						// The URL to fetch the token from
 						token_url!: strings.MinRunes(
-								1)
+							1,
+						)
 					}
 
 					// ProxyConnectHeader optionally specifies headers to send to proxies during CONNECT requests.
@@ -2758,9 +2740,7 @@ import (
 			// WebhookConfigs defines webhook notification configurations.
 			webhook_configs?: [...{
 				// HTTP client configuration.
-				http_config?: {
-					...
-				}
+				http_config?: {...}
 
 				// Maximum number of alerts to be sent per webhook message. When 0, all alerts are included.
 				max_alerts?: int32 & int & >=0
@@ -2770,7 +2750,8 @@ import (
 
 				// Timeout is the maximum time allowed to invoke the webhook
 				// available since v0.28.0 alertmanager version
-				timeout?: =~"^(0|(([0-9]+)y)?(([0-9]+)w)?(([0-9]+)d)?(([0-9]+)h)?(([0-9]+)m)?(([0-9]+)s)?(([0-9]+)ms)?)$"
+				timeout?:
+					=~"^(0|(([0-9]+)y)?(([0-9]+)w)?(([0-9]+)d)?(([0-9]+)h)?(([0-9]+)m)?(([0-9]+)s)?(([0-9]+)ms)?)$"
 
 				// URL to send requests to,
 				// one of `urlSecret` and `url` must be defined.
@@ -3018,13 +2999,12 @@ import (
 
 						// TLSConfig for token_url connection
 						// Is only supported by Scrape objects family
-						tls_config?: null | bool | number | string | [...] | {
-							...
-						}
+						tls_config?: null | bool | number | string | [...] | {...}
 
 						// The URL to fetch the token from
 						token_url!: strings.MinRunes(
-								1)
+							1,
+						)
 					}
 
 					// ProxyConnectHeader optionally specifies headers to send to proxies during CONNECT requests.
@@ -3205,9 +3185,7 @@ import (
 
 			// Child routes.
 			// https://prometheus.io/docs/alerting/latest/configuration/#route
-			routes?: [...null | bool | number | string | [...] | {
-				...
-			}]
+			routes?: [...null | bool | number | string | [...] | {...}]
 		}
 
 		// TimeIntervals defines named interval for active/mute notifications interval
@@ -3269,7 +3247,8 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message?: strings.MaxRunes(
-					32768)
+				32768,
+			)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -3284,15 +3263,18 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-					1024) & strings.MinRunes(
-					1)
+				1024,
+			) & strings.MinRunes(
+				1,
+			)
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// Type of condition in CamelCase or in name.namespace.resource.victoriametrics.com/CamelCase.
 			type!: strings.MaxRunes(
-				316)
+				316,
+			)
 		}]
 		lastErrorParentAlertmanagerName?: string
 
@@ -3310,16 +3292,14 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?: {
-			...
-		}
+		metadata?:   {...}
 	}
 	apiVersion: "operator.victoriametrics.com/v1beta1"
 	kind:       "VMAlertmanagerConfig"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]: string
+		labels?: [string]:      string
 		annotations?: [string]: string
 		...
 	}

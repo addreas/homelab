@@ -29,21 +29,21 @@ t: Node: {
 	for _, g1 in groups {
 		try {
 			for name, node in g1.nodes? {
-				(name): (#MergeAppend & {in: [node, g1.common]}).out
+				(name): (#MergeAppend & {in: [node, g1.common]}).out...
 			}
 		}
 		try {
 			for _, g2 in g1.groups? {
 				try {
 					for name, node in g2.nodes? {
-						(name): (#MergeAppend & {in: [node, g1.common, g2.common]}).out
+						(name): (#MergeAppend & {in: [node, g1.common, g2.common]}).out...
 					}
 				}
 				try {
 					for _, g3 in g2.groups? {
 						try {
 							for name, node in g3.nodes? {
-								(name): (#MergeAppend & {in: [node, g1.common, g2.common, g3.common]}).out
+								(name): (#MergeAppend & {in: [node, g1.common, g2.common, g3.common]}).out...
 							}
 						}
 					}

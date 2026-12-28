@@ -11,9 +11,9 @@ package nethelpers
 
 #enumStatus:
 	#StatusAddresses |
-	#StatusConnectivity |
-	#StatusHostname |
-	#StatusEtcFiles
+		#StatusConnectivity |
+		#StatusHostname |
+		#StatusEtcFiles
 
 #values_Status: {
 	StatusAddresses:    #StatusAddresses

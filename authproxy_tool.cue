@@ -5,9 +5,13 @@ import (
 	"tool/cli"
 )
 
-let _routes = [for kind, rs in k if kind == "HTTPRoute" for _, r in rs {r}]
+let _routes = [for kind, rs in k if kind == "HTTPRoute" for _, r in rs {
+	r
+}]
 
-let _grants = [for kind, rs in k if kind == "ReferenceGrant" for _, g in rs {g}]
+let _grants = [for kind, rs in k if kind == "ReferenceGrant" for _, g in rs {
+	g
+}]
 
 let _authFilters = [
 	for r in _routes
@@ -15,8 +19,7 @@ let _authFilters = [
 	for f in *rule.filters | []
 	if f.type == "ExternalAuth"
 	if f.externalAuth != _|_
-	if f.externalAuth.backendRef != _|_
-	{
+	if f.externalAuth.backendRef != _|_ {
 		key:         "\(r.metadata.namespace)/\(r.metadata.name)"
 		routeNs:     *r.metadata.namespace | ""
 		serviceNs:   *f.externalAuth.backendRef.namespace | ""
@@ -36,8 +39,7 @@ let _granted = [
 	for from in g.spec.from
 	if from.kind == "HTTPRoute"
 	if from.group == "gateway.networking.k8s.io"
-	if from.namespace == a.routeNs
-	{
+	if from.namespace == a.routeNs {
 		key:         a.key
 		routeNs:     a.routeNs
 		serviceNs:   a.serviceNs
@@ -47,7 +49,9 @@ let _granted = [
 
 _violations: {
 	for a in _authFilters {
-		if len([for x in _granted if x == a {x}]) == 0 {
+		if len([for x in _granted if x == a {
+			x
+		}]) == 0 {
 			"\(a.key): ExternalAuth backend \(a.serviceNs)/\(a.serviceName) has no ReferenceGrant from HTTPRoute in \(a.routeNs)": true
 		}
 	}
@@ -55,7 +59,9 @@ _violations: {
 	for r in _routes {
 		if r._authproxy != _|_ {
 			if r._authproxy {
-				if len([for x in _authFilters if x.key == "\(r.metadata.namespace)/\(r.metadata.name)" {x}]) == 0 {
+				if len([for x in _authFilters if x.key == "\(r.metadata.namespace)/\(r.metadata.name)" {
+					x
+				}]) == 0 {
 					"\(r.metadata.namespace)/\(r.metadata.name): _authproxy: true but no ExternalAuth filter": true
 				}
 			}
@@ -70,7 +76,9 @@ _violations: {
 }
 
 command: lintauthproxy: cli.Print & {
-	text: strings.Join([for m, _ in _violations {m}], "; ")
+	text: strings.Join([for m, _ in _violations {
+		m
+	}], "; ")
 
 	// "" unifies with "" and passes; any violation conflicts and the joined
 	// message is the error

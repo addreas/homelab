@@ -12,12 +12,24 @@ import (
 _versions: [string]: {datasource: string, depName: string, currentValue: string | null}
 
 let podSpecs = [
-	for name, r in k.Deployment {r.spec.template.spec}
-	for name, r in k.StatefulSet {r.spec.template.spec}
-	for name, r in k.DaemonSet {r.spec.template.spec}
-	for name, r in k.Job {r.spec.template.spec}
-	for name, r in k.CronJob {r.spec.jobTemplate.spec.template.spec}
-	for name, r in k.Pod {r.spec}
+	for name, r in k.Deployment {
+		r.spec.template.spec
+	}
+	for name, r in k.StatefulSet {
+		r.spec.template.spec
+	}
+	for name, r in k.DaemonSet {
+		r.spec.template.spec
+	}
+	for name, r in k.Job {
+		r.spec.template.spec
+	}
+	for name, r in k.CronJob {
+		r.spec.jobTemplate.spec.template.spec
+	}
+	for name, r in k.Pod {
+		r.spec
+	}
 ]
 
 let imageDep = {
@@ -31,8 +43,12 @@ let imageDep = {
 		datasource:   "docker"
 		depName:      match[1]
 		currentValue: string | null
-		if match[3] != "" {currentValue: match[3]}
-		if match[3] == "" && match[2] != "" {currentValue: match[2]}
+		if match[3] != "" {
+			currentValue: match[3]...
+		}
+		if match[3] == "" && match[2] != "" {
+			currentValue: match[2]...
+		}
 		if match[3] == "" && match[2] == "" {currentValue: null}
 	}
 
@@ -42,9 +58,17 @@ let imageDep = {
 
 _versions: {
 	for spec in podSpecs {
-		for c in spec.containers {(imageDep & {image: c.image}).out}
+		for c in spec.containers {
+			(imageDep & {
+				image: c.image...
+			}).out...
+		}
 		if spec.initContainers != _|_ {
-			for c in spec.initContainers {(imageDep & {image: c.image}).out}
+			for c in spec.initContainers {
+				(imageDep & {
+					image: c.image...
+				}).out...
+			}
 		}
 	}
 }
@@ -52,16 +76,16 @@ _versions: {
 _versions: {for r in k.GitRepository if r.spec.ref != _|_ && r.spec.ref.tag != _|_ {
 	"git\t\(r.spec.url)\t\(r.spec.ref.tag)": {
 		datasource:   "git-tags"
-		depName:      r.spec.url
-		currentValue: r.spec.ref.tag
+		depName:      r.spec.url...
+		currentValue: r.spec.ref.tag...
 	}
 }}
 
 _versions: {for r in k.HelmRelease if r.spec.chart.spec.version != _|_ {
 	"helm\t\(r.spec.chart.spec.chart)\t\(r.spec.chart.spec.version)": {
 		datasource:   "helm"
-		depName:      r.spec.chart.spec.chart
-		currentValue: r.spec.chart.spec.version
+		depName:      r.spec.chart.spec.chart...
+		currentValue: r.spec.chart.spec.version...
 	}
 }}
 
@@ -73,7 +97,9 @@ command: lintrenovate: {
 		cmd: ["renovate", "--platform", "local", "--dry-run=extract"]
 		env: {
 			for key, value in osenv
-			if key != "$id" && key != "LOG_LEVEL" && key != "LOG_FORMAT" {(key): value}
+			if key != "$id" && key != "LOG_LEVEL" && key != "LOG_FORMAT" {
+				(key): value...
+			}
 			LOG_LEVEL:  "info"
 			LOG_FORMAT: "json"
 		}
@@ -86,7 +112,10 @@ command: lintrenovate: {
 		for r in json.UnmarshalStream(renovate.stdout)
 		if r.msg == "Extracted dependencies"
 		for f in r.packageFiles.regex
-		for d in f.deps {d}]
+		for d in f.deps {
+			d
+		}
+	]
 
 	_ignorePrefixes: ["nixery.dev/"]
 
@@ -96,12 +125,18 @@ command: lintrenovate: {
 		}
 
 		for _, dep in _versions
-		if len([for p in _ignorePrefixes if strings.HasPrefix(dep.depName, p) {p}]) == 0 {
+		if len([for p in _ignorePrefixes if strings.HasPrefix(dep.depName, p) {
+			p
+		}]) == 0 {
 			if dep.datasource == "git-tags" {
-				if len([for d in _extracted if (d & dep) != _|_ {d}]) == 0 {"untracked git repo \(dep.depName)": true}
+				if len([for d in _extracted if (d & dep) != _|_ {
+					d
+				}]) == 0 {"untracked git repo \(dep.depName)": true}
 			}
 			if dep.datasource == "helm" {
-				if len([for d in _extracted if (d & dep) != _|_ {d}]) == 0 {"untracked helm chart \(dep.depName)": true}
+				if len([for d in _extracted if (d & dep) != _|_ {
+					d
+				}]) == 0 {"untracked helm chart \(dep.depName)": true}
 			}
 			if dep.datasource == "docker" {
 				if dep.currentValue == null {
@@ -110,9 +145,11 @@ command: lintrenovate: {
 				if dep.currentValue != null
 				if !strings.HasPrefix(dep.currentValue, "sha256:")
 				if len([for d in _extracted
-					if d.datasource == "docker"
-					if d.depName == dep.depName
-					if strings.HasPrefix(dep.currentValue, d.currentValue) {d}]) == 0 {
+				if d.datasource == "docker"
+				if d.depName == dep.depName
+				if strings.HasPrefix(dep.currentValue, d.currentValue) {
+					d
+				}]) == 0 {
 					"untracked image \(dep.depName):\(dep.currentValue)": true
 				}
 			}
@@ -122,5 +159,7 @@ command: lintrenovate: {
 	// "" unifies with "" and passes; any violation conflicts and the joined
 	// message is the error
 	status: ""
-	status: strings.Join([for m, _ in _violations {m}], "; ")
+	status: strings.Join([for m, _ in _violations {
+		m
+	}], "; ")
 }

@@ -11,12 +11,12 @@ import "google.golang.org/protobuf/types/known/structpb"
 
 #enumType_PrimitiveType:
 	#Type_PRIMITIVE_TYPE_UNSPECIFIED |
-	#Type_BOOL |
-	#Type_INT64 |
-	#Type_UINT64 |
-	#Type_DOUBLE |
-	#Type_STRING |
-	#Type_BYTES
+		#Type_BOOL |
+		#Type_INT64 |
+		#Type_UINT64 |
+		#Type_DOUBLE |
+		#Type_STRING |
+		#Type_BYTES
 
 #values_Type_PrimitiveType: {
 	Type_PRIMITIVE_TYPE_UNSPECIFIED: #Type_PRIMITIVE_TYPE_UNSPECIFIED
@@ -60,9 +60,9 @@ import "google.golang.org/protobuf/types/known/structpb"
 
 #enumType_WellKnownType:
 	#Type_WELL_KNOWN_TYPE_UNSPECIFIED |
-	#Type_ANY |
-	#Type_TIMESTAMP |
-	#Type_DURATION
+		#Type_ANY |
+		#Type_TIMESTAMP |
+		#Type_DURATION
 
 #values_Type_WellKnownType: {
 	Type_WELL_KNOWN_TYPE_UNSPECIFIED: #Type_WELL_KNOWN_TYPE_UNSPECIFIED

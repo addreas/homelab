@@ -77,7 +77,7 @@ package block
 //
 //gotagsrewrite:gen
 #TPMEncryptionOptionsInfo: {
-	pcrs?: [...int] @go(PCRs,[]int) @protobuf(1)
+	pcrs?:       [...int] @go(PCRs,[]int) @protobuf(1)
 	pubKeyPcrs?: [...int] @go(PubKeyPCRs,[]int) @protobuf(2)
 }
 
