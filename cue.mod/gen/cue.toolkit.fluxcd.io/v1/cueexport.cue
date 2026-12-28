@@ -24,8 +24,8 @@ import (
 	kind?:     string
 	metadata?: {}
 
-	// CueExportSpec defines the configuration to calculate the desired state from a
-	// Source using Kustomize.
+	// CueExportSpec defines the configuration to calculate the desired state
+	// from a Source using CUE.
 	spec?: {
 		// CommonMetadata specifies the common labels and annotations that are
 		// applied to all resources. Any existing label or annotation will be
@@ -73,8 +73,8 @@ import (
 			// Name of the referent.
 			name!: string
 
-			// Namespace of the referent, defaults to the namespace of the Kustomization
-			// resource object that contains the reference.
+			// Namespace of the referent, defaults to the namespace of the resource
+			// object that contains the reference.
 			namespace?: string
 
 			// ReadyExpr is a CEL expression that can be used to assess the readiness
@@ -122,7 +122,7 @@ import (
 			inProgress?: string
 
 			// Kind of the custom resource under evaluation.
-			kind!: string
+			kind?: string
 		}]
 
 		// A list of resources to be included in the health assessment.
@@ -140,6 +140,56 @@ import (
 			namespace?: string
 		}]
 
+		// Ignore is a list of rules for specifying which changes to ignore
+		// during drift detection. These rules are applied to the resources managed
+		// by the CueExport and are used to exclude specific JSON pointer paths
+		// from the drift detection and apply process.
+		ignore?: [...{
+			// Paths is a list of JSON Pointer (RFC 6901) paths to be excluded from
+			// consideration in a Kubernetes object.
+			paths!: [...string]
+
+			// Target is a selector for specifying Kubernetes objects to which this
+			// rule applies.
+			// If Target is not set, the Paths will be ignored for all Kubernetes
+			// objects within the manifest of the CueExport.
+			target?: {
+				// AnnotationSelector is a string that follows the label selection expression
+				// https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#api
+				// It matches with the resource annotations.
+				annotationSelector?: string
+
+				// Group is the API group to select resources from.
+				// Together with Version and Kind it is capable of unambiguously identifying
+				// and/or selecting resources.
+				// https://github.com/kubernetes/community/blob/master/contributors/design-proposals/api-machinery/api-group.md
+				group?: string
+
+				// Kind of the API Group to select resources from.
+				// Together with Group and Version it is capable of unambiguously
+				// identifying and/or selecting resources.
+				// https://github.com/kubernetes/community/blob/master/contributors/design-proposals/api-machinery/api-group.md
+				kind?: string
+
+				// LabelSelector is a string that follows the label selection expression
+				// https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/#api
+				// It matches with the resource labels.
+				labelSelector?: string
+
+				// Name to match resources with.
+				name?: string
+
+				// Namespace to select resources from.
+				namespace?: string
+
+				// Version of the API Group to select resources from.
+				// Together with Group and Kind it is capable of unambiguously identifying
+				// and/or selecting resources.
+				// https://github.com/kubernetes/community/blob/master/contributors/design-proposals/api-machinery/api-group.md
+				version?: string
+			}
+		}]
+
 		// The interval at which to reconcile the CueExport.
 		// This interval is approximate and may be subject to jitter to ensure
 		// efficient use of resources.
@@ -150,8 +200,7 @@ import (
 		// forces the controller to act on behalf of that Service Account at the
 		// target cluster.
 		// If the --default-service-account flag is set, its value will be used as
-		// a controller level fallback for when CueExportSpec.ServiceAccountName
-		// is empty.
+		// the default for CueExportSpec.ServiceAccountName when it is empty.
 		kubeConfig?: {
 			// ConfigMapRef holds an optional name of a ConfigMap that contains
 			// the following keys:
@@ -171,15 +220,15 @@ import (
 			// - `ca.crt`: the optional PEM-encoded CA certificate for the
 			// Kubernetes API server. If not set, the controller will use the
 			// CA certificate from the cluster resource.
-			// - `audiences`: the optional audiences as a list of
-			// line-break-separated strings for the Kubernetes ServiceAccount
-			// token. Defaults to the `address` for the `generic` provider, or
-			// to specific values for the other providers depending on the
-			// provider.
 			// - `serviceAccountName`: the optional name of the Kubernetes
 			// ServiceAccount in the same namespace that should be used
 			// for authentication. If not specified, the controller
 			// ServiceAccount will be used.
+			// - `audiences`: the optional audiences as a list of string separated by
+			// commas and/or whitespaces/newlines for the Kubernetes ServiceAccount
+			// token. Defaults to the `address` for the `generic` provider, or
+			// to specific values for the other providers depending on the
+			// provider.
 			//
 			// Mutually exclusive with SecretRef.
 			configMapRef?: {
@@ -255,7 +304,8 @@ import (
 			valueFrom?: {
 				// Selects a key of a ConfigMap.
 				configMapKeyRef?: {
-					// The key to select.
+					// The key to select from the ConfigMap's Data field.
+					// Keys in the BinaryData field are not currently propagated to container env vars.
 					key!: string
 
 					// Name of the referent.
@@ -269,7 +319,7 @@ import (
 					optional?: bool
 				}
 
-				// Selects a key of a secret in the pod's namespace
+				// Selects a key of a secret in the cue export's namespace.
 				secretKeyRef?: {
 					// The key of the secret to select from. Must be a valid secret key.
 					key!: string
@@ -291,8 +341,8 @@ import (
 		// Defaults to 'Interval' duration.
 		timeout?: =~"^([0-9]+(\\.[0-9]+)?(ms|s|m|h))+$"
 
-		// Wait instructs the controller to check the health of all the reconciled resources.
-		// When enabled, the HealthChecks are ignored. Defaults to false.
+		// Wait instructs the controller to check the health of all the reconciled
+		// resources. When enabled, the HealthChecks are ignored. Defaults to false.
 		wait?: bool
 	}
 
