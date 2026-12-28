@@ -17,7 +17,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/BGPInstanceConfig
 #BGPInstanceConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     Name of the BGP routing instance.

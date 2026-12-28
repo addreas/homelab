@@ -1,5 +1,6 @@
 package kube
 
+
 k: Deployment: "nixery": spec: template: spec: {
 	containers: [{
 		image: "ghcr.io/addreas/nixery@sha256:50ddbb4c0bb88920a722926145b148461a6e54f59076be91b1ef1d9d205f7e0c"
@@ -12,11 +13,7 @@ k: Deployment: "nixery": spec: template: spec: {
 			NIXERY_TIMEOUT: value:         "300"
 			NIXPKGS_ALLOW_INSECURE: value: "1"
 		}
-		env: [for key, value in _env {
-			(value & {
-				name: key...
-			})...
-		}]
+		env: [for key, value in _env {value & {name: key}}]
 		ports: [{
 			name:          "http"
 			containerPort: 8080
@@ -38,3 +35,7 @@ k: PersistentVolumeClaim: "sergio-nixery": spec: resources: requests: storage: "
 k: PersistentVolume: "sergio-nixery": spec: local: path: "/mnt/solid-data/nixery"
 
 k: Service: "nixery": {}
+k: Ingress: "nixery": {}
+
+k: Ingress: "nixery": metadata: annotations:
+	"haproxy-ingress.github.io/timeout-server": "300s"

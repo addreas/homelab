@@ -16,7 +16,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/BlackholeRouteConfig
 #BlackholeRouteConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     Route destination as an address prefix.

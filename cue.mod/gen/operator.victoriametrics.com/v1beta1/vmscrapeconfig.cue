@@ -2,7 +2,6 @@ package v1beta1
 
 import (
 	"strings"
-	"list"
 	"time"
 )
 
@@ -22,7 +21,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?:     string
+	kind?: string
 	metadata?: {}
 
 	// VMScrapeConfigSpec defines the desired state of VMScrapeConfig
@@ -219,12 +218,13 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-					1,
-				)
+						1)
 			}
 
 			// The port to scrape metrics from. If using the public IP address, this must
@@ -304,20 +304,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -391,16 +392,19 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 
 			// ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.
@@ -411,8 +415,7 @@ import (
 
 			// The subscription ID. Always required.
 			subscriptionID!: strings.MinRunes(
-				1,
-			)
+						1)
 
 			// Optional tenant ID. Only required with the OAuth authentication method.
 			tenantID?: string
@@ -571,20 +574,21 @@ import (
 		// Secret to mount to read bearer token for scraping targets. The secret
 		// needs to be in the same namespace as the scrape object and accessible by
 		// the victoria-metrics operator.
-		bearerTokenSecret?: null | {
-			// The key of the secret to select from. Must be a valid secret key.
-			key!: string
+		bearerTokenSecret?:
+			null | {
+				// The key of the secret to select from. Must be a valid secret key.
+				key!: string
 
-			// Name of the referent.
-			// This field is effectively required, but due to backwards compatibility is
-			// allowed to be empty. Instances of this type with an empty value here are
-			// almost certainly wrong.
-			// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-			name?: string
+				// Name of the referent.
+				// This field is effectively required, but due to backwards compatibility is
+				// allowed to be empty. Instances of this type with an empty value here are
+				// almost certainly wrong.
+				// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+				name?: string
 
-			// Specify whether the Secret or its key must be defined
-			optional?: bool
-		}
+				// Specify whether the Secret or its key must be defined
+				optional?: bool
+			}
 
 		// ConsulAgentSDConfigs defines a list of Consul Agent service discovery configurations.
 		consulAgentSDConfigs?: [...{
@@ -736,12 +740,13 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-					1,
-				)
+						1)
 			}
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -817,20 +822,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -904,16 +910,19 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 
 			// ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.
@@ -1213,12 +1222,13 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-					1,
-				)
+						1)
 			}
 
 			// Admin Partitions are only supported in Consul Enterprise.
@@ -1297,20 +1307,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -1384,16 +1395,19 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 
 			// ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.
@@ -1404,8 +1418,7 @@ import (
 
 			// A valid string consisting of a hostname or IP followed by an optional port number.
 			server!: strings.MinRunes(
-				1,
-			)
+					1)
 
 			// A list of services for which targets are retrieved. If omitted, all services are scraped.
 			services?: [...string]
@@ -1681,12 +1694,13 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-					1,
-				)
+						1)
 			}
 
 			// The port to scrape metrics from.
@@ -1765,20 +1779,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -1852,16 +1867,19 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 
 			// ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.
@@ -1981,7 +1999,7 @@ import (
 		// DNSSDConfigs defines a list of DNS service discovery configurations.
 		dnsSDConfigs?: [...{
 			// A list of DNS domain names to be queried.
-			names!: list.MinItems(1) & [...string]
+			names!: [...string] & [_, ...]
 
 			// The port number used if the query type is not SRV
 			// Ignored for SRV records
@@ -2148,12 +2166,13 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-					1,
-				)
+						1)
 			}
 
 			// Port to scrape metrics from, when containers expose multiple ports.
@@ -2232,20 +2251,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -2319,16 +2339,19 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 
 			// ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.
@@ -2593,12 +2616,13 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-					1,
-				)
+						1)
 			}
 
 			// Port to scrape metrics from, when containers expose multiple ports.
@@ -2677,20 +2701,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -2764,16 +2789,19 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 
 			// ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.
@@ -2912,7 +2940,7 @@ import (
 			// https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeInstances.html
 			// Filter API documentation: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_Filter.html
 			filters?: [...{
-				name!:   string
+				name!: string
 				values!: [...string]
 			}]
 
@@ -3083,12 +3111,13 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-					1,
-				)
+						1)
 			}
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -3164,20 +3193,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -3251,16 +3281,19 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 
 			// ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.
@@ -3380,7 +3413,7 @@ import (
 		// FileSDConfigs defines a list of file service discovery configurations.
 		fileSDConfigs?: [...{
 			// List of files to be used for file discovery.
-			files!: list.MinItems(1) & [...string]
+			files!: [...string] & [_, ...]
 		}]
 
 		// FollowRedirects controls redirects for scraping.
@@ -3399,14 +3432,15 @@ import (
 
 			// The Google Cloud Project ID
 			project!: strings.MinRunes(
-				1,
-			)
+					1)
 
 			// The tag separator is used to separate the tags on concatenation
 			tagSeparator?: string
 
 			// The zone of the scrape targets. If you need multiple zones use multiple GCESDConfigs.
-			zone!: null | bool | number | string | [...] | {...}
+			zone!: null | bool | number | string | [...] | {
+				...
+			}
 		}]
 
 		// HetznerSDConfigs defines a list of Hetzner service discovery configurations.
@@ -3549,12 +3583,13 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-					1,
-				)
+						1)
 			}
 
 			// Port is an optional port to scrape metrics from
@@ -3633,20 +3668,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -3720,16 +3756,19 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 
 			// ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.
@@ -3992,12 +4031,13 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-					1,
-				)
+						1)
 			}
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -4073,20 +4113,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -4160,16 +4201,19 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 
 			// ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.
@@ -4283,9 +4327,7 @@ import (
 
 			// URL from which the targets are fetched.
 			url!: strings.MinRunes(
-				1,
-			) &
-			=~"^http(s)?://.+$"
+				1) & =~"^http(s)?://.+$"
 		}]
 
 		// Interval at which metrics should be scraped
@@ -4459,12 +4501,13 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-					1,
-				)
+						1)
 			}
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -4540,20 +4583,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -4627,16 +4671,19 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 
 			// ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.
@@ -4904,12 +4951,13 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-					1,
-				)
+						1)
 			}
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -4985,20 +5033,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -5072,16 +5121,19 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 
 			// ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.
@@ -5089,8 +5141,7 @@ import (
 
 			// Server must contain the URL of Kuma Control Plane's MADS xDS server.
 			server!: strings.MinRunes(
-				1,
-			)
+					1)
 
 			// TLS configuration to use on every scrape request
 			tlsConfig?: {
@@ -5339,12 +5390,13 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-					1,
-				)
+						1)
 			}
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -5420,20 +5472,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -5507,23 +5560,26 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 
 			// ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.
 			proxyURL?: string
 
 			// Servers is a list of Marathon servers.
-			servers!: list.MinItems(1) & [...string]
+			servers!: [...string] & [_, ...]
 
 			// TLS configuration to use on every scrape request
 			tlsConfig?: {
@@ -5641,7 +5697,9 @@ import (
 			action?: string
 
 			// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-			if?: null | bool | number | string | [...] | {...}
+			if?: null | bool | number | string | [...] | {
+				...
+			}
 
 			// Labels is used together with Match for `action: graphite`
 			labels?: [string]: string
@@ -5655,7 +5713,9 @@ import (
 			// Regular expression against which the extracted value is matched. Default is '(.*)'
 			// victoriaMetrics supports multiline regex joined with |
 			// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-			regex?: null | bool | number | string | [...] | {...}
+			regex?: null | bool | number | string | [...] | {
+				...
+			}
 
 			// Replacement value against which a regex replace is performed if the
 			// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -5833,12 +5893,13 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-					1,
-				)
+						1)
 			}
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -5914,20 +5975,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -6001,16 +6063,19 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 
 			// ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.
@@ -6021,8 +6086,7 @@ import (
 
 			// A valid string consisting of a hostname or IP followed by an optional port number.
 			server!: strings.MinRunes(
-				1,
-			)
+					1)
 
 			// The string by which Nomad tags are joined into the tag label.
 			// If unset, use its default value.
@@ -6204,12 +6268,13 @@ import (
 
 			// TLSConfig for token_url connection
 			// Is only supported by Scrape objects family
-			tls_config?: null | bool | number | string | [...] | {...}
+			tls_config?: null | bool | number | string | [...] | {
+				...
+			}
 
 			// The URL to fetch the token from
 			token_url!: strings.MinRunes(
-				1,
-			)
+					1)
 		}
 
 		// OpenStackSDConfigs defines a list of OpenStack service discovery configurations.
@@ -6290,8 +6355,7 @@ import (
 
 			// The OpenStack Region.
 			region!: strings.MinRunes(
-				1,
-			)
+					1)
 
 			// The OpenStack role of entities that should be discovered.
 			role!: "Instance" | "instance" | "Hypervisor" | "hypervisor"
@@ -6416,8 +6480,7 @@ import (
 		ovhcloudSDConfigs?: [...{
 			// ApplicationKey defines a self generated token.
 			applicationKey!: strings.MinRunes(
-				1,
-			)
+						1)
 
 			// ApplicationSecret defines a generated secret.
 			applicationSecret!: {
@@ -6592,12 +6655,13 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-					1,
-				)
+						1)
 			}
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -6673,20 +6737,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -6760,16 +6825,19 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 
 			// ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.
@@ -7037,12 +7105,13 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-					1,
-				)
+						1)
 			}
 
 			// Port defines port to scrape metrics from
@@ -7121,20 +7190,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -7208,16 +7278,19 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 
 			// ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.
@@ -7342,7 +7415,9 @@ import (
 			action?: string
 
 			// If represents metricsQL match expression (or list of expressions): '{__name__=~"foo_.*"}'
-			if?: null | bool | number | string | [...] | {...}
+			if?: null | bool | number | string | [...] | {
+				...
+			}
 
 			// Labels is used together with Match for `action: graphite`
 			labels?: [string]: string
@@ -7356,7 +7431,9 @@ import (
 			// Regular expression against which the extracted value is matched. Default is '(.*)'
 			// victoriaMetrics supports multiline regex joined with |
 			// https://docs.victoriametrics.com/victoriametrics/vmagent/#relabeling-enhancements
-			regex?: null | bool | number | string | [...] | {...}
+			regex?: null | bool | number | string | [...] | {
+				...
+			}
 
 			// Replacement value against which a regex replace is performed if the
 			// regular expression matches. Regex capture groups are available. Default is '$1'
@@ -7538,7 +7615,7 @@ import (
 			// eg:
 			// headerName: headerValue
 			// vmagent and vmsingle support since 1.79.0 version
-			headers?:          [...string]
+			headers?: [...string]
 			no_stale_markers?: bool
 
 			// ProxyClientConfig configures proxy auth settings for scraping
@@ -7614,20 +7691,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -7701,16 +7779,19 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 			scrape_align_interval?: string
 			scrape_offset?:         string
@@ -7869,12 +7950,13 @@ import (
 
 				// TLSConfig for token_url connection
 				// Is only supported by Scrape objects family
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 
 				// The URL to fetch the token from
 				token_url!: strings.MinRunes(
-					1,
-				)
+						1)
 			}
 
 			// Port is an optional port to scrape metrics from.
@@ -7953,20 +8035,21 @@ import (
 				// Secret to mount to read bearer token for scraping targets proxy auth. The secret
 				// needs to be in the same namespace as the scrape object and accessible by
 				// the victoria-metrics operator.
-				bearer_token?: null | {
-					// The key of the secret to select from. Must be a valid secret key.
-					key!: string
+				bearer_token?:
+					null | {
+						// The key of the secret to select from. Must be a valid secret key.
+						key!: string
 
-					// Name of the referent.
-					// This field is effectively required, but due to backwards compatibility is
-					// allowed to be empty. Instances of this type with an empty value here are
-					// almost certainly wrong.
-					// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-					name?: string
+						// Name of the referent.
+						// This field is effectively required, but due to backwards compatibility is
+						// allowed to be empty. Instances of this type with an empty value here are
+						// almost certainly wrong.
+						// More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+						name?: string
 
-					// Specify whether the Secret or its key must be defined
-					optional?: bool
-				}
+						// Specify whether the Secret or its key must be defined
+						optional?: bool
+					}
 
 				// BearerTokenFile defines file to read bearer token from for proxy auth.
 				bearer_token_file?: string
@@ -8040,16 +8123,19 @@ import (
 
 					// TLSConfig for token_url connection
 					// Is only supported by Scrape objects family
-					tls_config?: null | bool | number | string | [...] | {...}
+					tls_config?: null | bool | number | string | [...] | {
+						...
+					}
 
 					// The URL to fetch the token from
 					token_url!: strings.MinRunes(
-						1,
-					)
+							1)
 				}
 
 				// TLSConfig configuration to use when scraping the endpoint
-				tls_config?: null | bool | number | string | [...] | {...}
+				tls_config?: null | bool | number | string | [...] | {
+					...
+				}
 			}
 
 			// ProxyURL eg http://proxyserver:2195 Directs scrapes to proxy through this endpoint.
@@ -8319,8 +8405,7 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message?: strings.MaxRunes(
-				32768,
-			)
+					32768)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -8335,18 +8420,15 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-				1024,
-			) & strings.MinRunes(
-				1,
-			)
+					1024) & strings.MinRunes(
+					1)
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// Type of condition in CamelCase or in name.namespace.resource.victoriametrics.com/CamelCase.
 			type!: strings.MaxRunes(
-				316,
-			)
+				316)
 		}]
 
 		// ObservedGeneration defines current generation picked by operator for the
@@ -8363,14 +8445,16 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?:   {...}
+		metadata?: {
+			...
+		}
 	}
 	apiVersion: "operator.victoriametrics.com/v1beta1"
 	kind:       "VMScrapeConfig"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]:      string
+		labels?: [string]: string
 		annotations?: [string]: string
 		...
 	}

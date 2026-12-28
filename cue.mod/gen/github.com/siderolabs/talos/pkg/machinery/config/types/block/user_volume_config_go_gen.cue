@@ -30,7 +30,7 @@ _#maxUserVolumeNameLength: int & 34
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/UserVolumeConfig
 #UserVolumeConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     Name of the volume.

@@ -9,8 +9,8 @@ package nethelpers
 
 #enumDNSProtocol:
 	#DNSProtocolDefault |
-		#DNSProtocolDNSOverTLS |
-		#DNSProtocolDNSOverHTTP
+	#DNSProtocolDNSOverTLS |
+	#DNSProtocolDNSOverHTTP
 
 #values_DNSProtocol: {
 	DNSProtocolDefault:     #DNSProtocolDefault

@@ -9,12 +9,12 @@ package nethelpers
 
 #enumBondMode:
 	#BondModeRoundrobin |
-		#BondModeActiveBackup |
-		#BondModeXOR |
-		#BondModeBroadcast |
-		#BondMode8023AD |
-		#BondModeTLB |
-		#BondModeALB
+	#BondModeActiveBackup |
+	#BondModeXOR |
+	#BondModeBroadcast |
+	#BondMode8023AD |
+	#BondModeTLB |
+	#BondModeALB
 
 #values_BondMode: {
 	BondModeRoundrobin:   #BondModeRoundrobin

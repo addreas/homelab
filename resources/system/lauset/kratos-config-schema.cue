@@ -291,8 +291,8 @@ import (
 						display_name: _
 						...
 					} | {
-						origin?:      _
-						origins:      [...string]
+						origin?: _
+						origins: [...string]
 						id:           _
 						display_name: _
 						...
@@ -356,8 +356,8 @@ import (
 						display_name: _
 						...
 					} | {
-						origin?:      _
-						origins:      [...string]
+						origin?: _
+						origins: [...string]
 						id:           _
 						display_name: _
 						...
@@ -909,19 +909,16 @@ import (
 				// A list of different templates that govern how a session is
 				// converted to a token format.
 				templates?: {
-					{
-						[=~"[a-zA-Z0-9-_.]+" & !~"^()$"]: {
-							// Token time to live
-							ttl?: =~"^([0-9]+(ns|us|ms|s|m|h))+$" | *"1m"
+					{[=~"[a-zA-Z0-9-_.]+" & !~"^()$"]: {
+						// Token time to live
+						ttl?: =~"^([0-9]+(ns|us|ms|s|m|h))+$" | *"1m"
 
-							// JsonNet mapper URL
-							claims_mapper_url?: string
+						// JsonNet mapper URL
+						claims_mapper_url?: string
 
-							// JSON Web Key Set URL
-							jwks_url: string
-							...
-						}
-					}
+						// JSON Web Key Set URL
+						jwks_url: string, ...
+					}}
 					...
 				}
 				...
@@ -1191,24 +1188,20 @@ import (
 	}
 
 	#OIDCClaims: {
-		{
-			[=~"^userinfo$|^id_token$" & !~"^()$"]: {
-				{
-					[=~".*" & !~"^()$"]: null | {
-						// Indicates whether the Claim being requested is an Essential
-						// Claim.
-						essential?: bool
+		{[=~"^userinfo$|^id_token$" & !~"^()$"]: {
+			{[=~".*" & !~"^()$"]: null | {
+				// Indicates whether the Claim being requested is an Essential
+				// Claim.
+				essential?: bool
 
-						// Requests that the Claim be returned with a particular value.
-						value?: _
+				// Requests that the Claim be returned with a particular value.
+				value?: _
 
-						// Requests that the Claim be returned with one of a set of
-						// values, with the values appearing in order of preference.
-						values?: [...]
-					}
-				}
-			}
-		}
+				// Requests that the Claim be returned with one of a set of
+				// values, with the values appearing in order of preference.
+				values?: [...]
+			}}
+		}}
 		...
 	}
 
@@ -1236,7 +1229,7 @@ import (
 		// The URL where the jsonnet source is located for mapping the
 		// provider's data to Ory Kratos data.
 		mapper_url: string
-		scope?:     [...string]
+		scope?: [...string]
 
 		// Azure AD Tenant
 		//
@@ -1296,27 +1289,27 @@ import (
 
 	#selfServiceAfterSettingsMethod: {
 		default_browser_return_url?: #defaultReturnTo
-		hooks?:                      list.UniqueItems() & [...#selfServiceWebHook & _]
+		hooks?: list.UniqueItems() & [...#selfServiceWebHook & _]
 	}
 
 	#selfServiceAfterSettingsAuthMethod: {
 		default_browser_return_url?: #defaultReturnTo
-		hooks?:                      list.UniqueItems() & [...(#selfServiceWebHook | #selfServiceSessionRevokerHook) & _]
+		hooks?: list.UniqueItems() & [...(#selfServiceWebHook | #selfServiceSessionRevokerHook) & _]
 	}
 
 	#selfServiceAfterDefaultLoginMethod: {
 		default_browser_return_url?: #defaultReturnTo
-		hooks?:                      list.UniqueItems() & [...(#selfServiceSessionRevokerHook | #selfServiceRequireVerifiedAddressHook | #selfServiceWebHook) & _]
+		hooks?: list.UniqueItems() & [...(#selfServiceSessionRevokerHook | #selfServiceRequireVerifiedAddressHook | #selfServiceWebHook) & _]
 	}
 
 	#selfServiceAfterOIDCLoginMethod: {
 		default_browser_return_url?: #defaultReturnTo
-		hooks?:                      list.UniqueItems() & [...(#selfServiceSessionRevokerHook | #selfServiceWebHook | #selfServiceRequireVerifiedAddressHook | #b2bSSOHook) & _]
+		hooks?: list.UniqueItems() & [...(#selfServiceSessionRevokerHook | #selfServiceWebHook | #selfServiceRequireVerifiedAddressHook | #b2bSSOHook) & _]
 	}
 
 	#selfServiceAfterRegistrationMethod: {
 		default_browser_return_url?: #defaultReturnTo
-		hooks?:                      list.UniqueItems() & [...(#selfServiceSessionIssuerHook | #selfServiceWebHook | #selfServiceShowVerificationUIHook | #b2bSSOHook) & _]
+		hooks?: list.UniqueItems() & [...(#selfServiceSessionIssuerHook | #selfServiceWebHook | #selfServiceShowVerificationUIHook | #b2bSSOHook) & _]
 	}
 
 	#featureRequiredAal: "aal1" | "highest_available" | *"highest_available"
@@ -1342,7 +1335,7 @@ import (
 		code?:                       #selfServiceAfterDefaultLoginMethod
 		totp?:                       #selfServiceAfterDefaultLoginMethod
 		lookup_secret?:              #selfServiceAfterDefaultLoginMethod
-		hooks?:                      list.UniqueItems() & [...(#selfServiceWebHook | #selfServiceSessionRevokerHook | #selfServiceRequireVerifiedAddressHook | #b2bSSOHook) & _]
+		hooks?: list.UniqueItems() & [...(#selfServiceWebHook | #selfServiceSessionRevokerHook | #selfServiceRequireVerifiedAddressHook | #b2bSSOHook) & _]
 	}
 
 	#selfServiceBeforeRegistration: hooks?: #selfServiceHooks

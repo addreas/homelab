@@ -19,7 +19,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/KubeAuthorizerConfig
 #KubeAuthorizerConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     Name of the authorizer, should be be DNS1123 labels like myauthorizername or subdomains like myauthorizer.example.domain.

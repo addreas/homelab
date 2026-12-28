@@ -20,7 +20,7 @@ talosVersion: value: "v1.14.8"
 k8sVersion: value: "v1.37.4"
 
 secrets: exec.Run & {
-	cmd:    ["sops", "decrypt", "secrets.yaml"]
+	cmd: ["sops", "decrypt", "secrets.yaml"]
 	stdout: string
 }
 
@@ -28,27 +28,27 @@ targetSchematics: {
 	for name, node in targetNodes {
 		let str = json.Marshal(node.spec.schematic)
 		(str): {
-			post: (http.Post & {
+			post: http.Post & {
 				url: "https://\(factoryHost)/schematics"
-				request: body:   str
-				response: body:  string
+				request: body:  str
+				response: body: string
 				response: value: json.Unmarshal(response.body) & {id: string}
-			})...
+			}
 
-			id: post.response.value.id...
+			id: post.response.value.id
 
 			installImage: "\(factoryHost)/metal-installer/\(id):\(talosVersion.value)"
 
 			factoryImageBase: "https://\(factoryHost)/image/\(id)/\(talosVersion.value)"
-			cmdlineGet: (http.Get & {
+			cmdlineGet: http.Get & {
 				url: "\(factoryImageBase)/cmdline-metal-amd64"
 				response: body: string
-			})...
+			}
 
 			bootSpec: {
-				kernel:  "\(factoryImageBase)/kernel-amd64"
-				initrd:  ["\(factoryImageBase)/initramfs-amd64.xz"]
-				cmdline: cmdlineGet.response.body...
+				kernel: "\(factoryImageBase)/kernel-amd64"
+				initrd: ["\(factoryImageBase)/initramfs-amd64.xz"]
+				cmdline: cmdlineGet.response.body
 				// let configEndpoint = "http://\(host)\(command.boot.configServer.listenAddr)\(command.boot.configServer.routing.path)"
 				// cmdline: #"\(cmdlineGet.response.body) talos.config={{ URL "\#(configEndpoint)" }}"#
 			}
@@ -56,7 +56,7 @@ targetSchematics: {
 	}
 }
 
-targetNodes: [string]~(Name,_): {
+targetNodes: [Name=string]: {
 	spec: t.Node[Name]
 
 	schematic: targetSchematics[json.Marshal(spec.schematic)]
@@ -106,9 +106,7 @@ if targetNodesRole != _|_ {
 	}
 }
 
-targetNodeByMAC: {for name, node in targetNodes {
-	(node.mac): node...
-}}
+targetNodeByMAC: {for name, node in targetNodes {(node.mac): node}}
 
 // wrapper for talosctl with nodes populated. usage -t cmd="get disks" -t role=worker
 command: "talosctl": {
@@ -116,9 +114,7 @@ command: "talosctl": {
 
 	run: exec.Run & {
 		cmd: list.Concat([
-			["talosctl", "--nodes", strings.Join([for node in targetNodes {
-				node.spec.ip
-			}], ",")],
+			["talosctl", "--nodes", strings.Join([for node in targetNodes {node.spec.ip}], ",")],
 			strings.Split(args, " "),
 		])
 	}
@@ -138,16 +134,14 @@ command: "talosconfig": exec.Run & {
 // apply initial config on node (-t node=name) in maintenance mode (ip has to be defined)
 command: "adopt": {
 	for name, node in targetNodes {
-		apply: {
-			(name): (exec.Run & {
-				stdin: node.machineConfig.stdout...
-				cmd: ["talosctl", "apply-config",
-					"--context", clusterName,
-					"--nodes", node.spec.ip,
-					"--file", "/dev/stdin",
-					"--insecure",
-				]
-			})...
+		apply: (name): exec.Run & {
+			stdin: node.machineConfig.stdout
+			cmd: ["talosctl", "apply-config",
+				"--context", clusterName,
+				"--nodes", node.spec.ip,
+				"--file", "/dev/stdin",
+				"--insecure",
+			]
 		}
 	}
 }
@@ -155,16 +149,16 @@ command: "adopt": {
 command: "dump-config": cli.Print & {text: targetNodes[targetNodeName].machineConfig.stdout}
 
 #runningVersion: exec.Run & {
-	node:   string
-	cmd:    ["talosctl", "--context", clusterName, "--nodes", node, "get", "version", "-o", "json"]
+	node: string
+	cmd: ["talosctl", "--context", clusterName, "--nodes", node, "get", "version", "-o", "json"]
 	stdout: string
 	stderr: string
 	parsed: json.Unmarshal(stdout) & {spec: version: string}
 }
 
 #runningSchematic: exec.Run & {
-	node:   string
-	cmd:    ["talosctl", "--context", clusterName, "--nodes", node, "get", "imagefactoryschematic", "-o", "json"]
+	node: string
+	cmd: ["talosctl", "--context", clusterName, "--nodes", node, "get", "imagefactoryschematic", "-o", "json"]
 	stdout: string
 	stderr: string
 	parsed: json.Unmarshal(stdout) & {spec: schematicId: string}
@@ -174,36 +168,29 @@ command: "dump-config": cli.Print & {text: targetNodes[targetNodeName].machineCo
 command: "diff": {
 	for name, node in targetNodes {
 		(name): {
-			config: (exec.Run & {
-				stdin: node.machineConfig.stdout...
+			config: exec.Run & {
+				stdin: node.machineConfig.stdout
 				cmd: ["talosctl", "apply-config",
 					"--context", clusterName,
 					"--nodes", name,
 					"--file", "/dev/stdin",
 					"--dry-run",
 				]
-			})...
+			}
 
-			runningVersion: (#runningVersion & {
-				node: name...
-			})...
-			runningSchematic: (#runningSchematic & {
-				node: name...
-			})...
+			runningVersion: #runningVersion & {node: name}
+			runningSchematic: #runningSchematic & {node: name}
 
-			upgrade: (exec.Run & {
+			upgrade: exec.Run & {
 				$after: [config.stdout]
 				let runningImage = "\(factoryHost)/metal-installer/\(runningSchematic.parsed.spec.schematicId):\(runningVersion.parsed.spec.version)"
 				let needsUpgrade = runningImage != node.schematic.installImage
 				let cmds = {
-					"true":  ["echo", "\(name): would upgrade \(runningImage) -> \(node.schematic.installImage)"]
+					"true": ["echo", "\(name): would upgrade \(runningImage) -> \(node.schematic.installImage)"]
 					"false": ["echo", "\(name): already running \(runningImage)"]
 				}
-
-				cmd: [for upg in [needsUpgrade] {
-					cmds["\(upg)"]
-				}][0]...
-			})...
+				cmd: [for upg in [needsUpgrade] {cmds["\(upg)"]}][0]
+			}
 		}
 	}
 }
@@ -212,24 +199,20 @@ command: "diff": {
 command: "apply": {
 	for name, node in targetNodes {
 		(name): {
-			apply: (exec.Run & {
-				stdin: node.machineConfig.stdout...
+			apply: exec.Run & {
+				stdin: node.machineConfig.stdout
 				cmd: ["talosctl", "apply-config",
 					"--context", clusterName,
 					"--nodes", name,
 					"--file", "/dev/stdin",
 				]
 				success: bool
-			})...
+			}
 
-			runningVersion: (#runningVersion & {
-				node: name...
-			})...
-			runningSchematic: (#runningSchematic & {
-				node: name...
-			})...
+			runningVersion: #runningVersion & {node: name}
+			runningSchematic: #runningSchematic & {node: name}
 
-			upgrade: (exec.Run & {
+			upgrade: exec.Run & {
 				$after: [apply.success]
 				let runningImage = "\(factoryHost)/metal-installer/\(runningSchematic.parsed.spec.schematicId):\(runningVersion.parsed.spec.version)"
 				let needsUpgrade = runningImage != node.schematic.installImage
@@ -242,11 +225,8 @@ command: "apply": {
 					]
 					"false": ["echo", "\(name): already running \(runningImage)"]
 				}
-
-				cmd: [for upg in [needsUpgrade] {
-					cmds["\(upg)"]
-				}][0]...
-			})...
+				cmd: [for upg in [needsUpgrade] {cmds["\(upg)"]}][0]
+			}
 		}
 	}
 }
@@ -309,7 +289,7 @@ command: "bootstrap": {
 
 	kubeconfig: exec.Run & {
 		$after: [bootstrap]
-		cmd:    ["talosctl", "kubeconfig", "--nodes", targetNodeName]
+		cmd: ["talosctl", "kubeconfig", "--nodes", targetNodeName]
 	}
 
 	ciliumValuesFile: file.Create & {
@@ -319,27 +299,27 @@ command: "bootstrap": {
 
 	cilium: exec.Run & {
 		$after: [kubeconfig, ciliumValuesFile]
-		cmd:    ["cilium", "install", "--values", ciliumValuesFile.filename]
+		cmd: ["cilium", "install", "--values", ciliumValuesFile.filename]
 	}
 
 	multus: exec.Run & {
 		$after: [cilium]
-		cmd:    ["kubectl", "apply", "-f", "https://raw.githubusercontent.com/k8snetworkplumbingwg/multus-cni/master/deployments/multus-daemonset-thick.yml"]
+		cmd: ["kubectl", "apply", "-f", "https://raw.githubusercontent.com/k8snetworkplumbingwg/multus-cni/master/deployments/multus-daemonset-thick.yml"]
 	}
 
 	flux: exec.Run & {
 		$after: [cilium]
-		cmd:    ["flux", "install", "--toleration-keys=node-role.kubernetes.io/control-plane"]
+		cmd: ["flux", "install", "--toleration-keys=node-role.kubernetes.io/control-plane"]
 	}
 
 	cueController: exec.Run & {
 		$after: [flux]
-		cmd:    ["kubectl", "apply", "-k", "https://github.com/addreas/cue-controller/config/default"]
+		cmd: ["kubectl", "apply", "-k", "https://github.com/addreas/cue-controller/config/default"]
 	}
 
 	applyResources: exec.Run & {
 		$after: [cueController]
-		cmd:    ["cue", "cmd", "apply", "-t", "kind=CueExport", "../resources/..."]
+		cmd: ["cue", "cmd", "apply", "-t", "kind=CueExport", "../resources/..."]
 	}
 }
 
@@ -354,10 +334,8 @@ command: "defs": {
 	}
 
 	pkgs: [for line in strings.Split(fetch.response.body, "\n")
-	if strings.Contains(line, "pkg/machinery")
-	if strings.Contains(line, "\"") {
-		strings.Split(line, "\"")[1]
-	}]
+		if strings.Contains(line, "pkg/machinery")
+		if strings.Contains(line, "\"") {strings.Split(line, "\"")[1]}]
 
 	pin: exec.Run & {
 		cmd: ["go", "-C", "..", "get", "github.com/siderolabs/talos@\(version)"]
@@ -365,13 +343,13 @@ command: "defs": {
 
 	generate: exec.Run & {
 		$after: [fetch, pin]
-		cmd:    list.Concat([["cue", "get", "go"], pkgs])
+		cmd: list.Concat([["cue", "get", "go"], pkgs])
 	}
 
 	// unstructured_go_gen.cue is superseded by the committed unstructured.cue
 	// (cue get go cannot express the upstream yaml inline tag).
 	fixup: exec.Run & {
 		$after: [generate]
-		cmd:    ["rm", "-f", "../cue.mod/gen/github.com/siderolabs/talos/pkg/machinery/config/types/meta/unstructured_go_gen.cue"]
+		cmd: ["rm", "-f", "../cue.mod/gen/github.com/siderolabs/talos/pkg/machinery/config/types/meta/unstructured_go_gen.cue"]
 	}
 }

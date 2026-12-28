@@ -10,14 +10,14 @@ import "time"
 //
 //nolint:govet
 #Options: {
-	CommonName:         string
-	Organizations:      [...string] @go(,[]string)
-	SignatureAlgorithm: _           @go(,x509.SignatureAlgorithm)
-	IPAddresses:        [...string] @go(,[]net.IP)
-	DNSNames:           [...string] @go(,[]string)
-	Bits:               int
-	NotAfter:           time.Time
-	NotBefore:          time.Time
-	KeyUsage:           _           @go(,x509.KeyUsage)
-	ExtKeyUsage:        [...]       @go(,[]x509.ExtKeyUsage)
+	CommonName: string
+	Organizations: [...string] @go(,[]string)
+	SignatureAlgorithm: _ @go(,x509.SignatureAlgorithm)
+	IPAddresses: [...string] @go(,[]net.IP)
+	DNSNames: [...string] @go(,[]string)
+	Bits:      int
+	NotAfter:  time.Time
+	NotBefore: time.Time
+	KeyUsage:  _ @go(,x509.KeyUsage)
+	ExtKeyUsage: [...] @go(,[]x509.ExtKeyUsage)
 }

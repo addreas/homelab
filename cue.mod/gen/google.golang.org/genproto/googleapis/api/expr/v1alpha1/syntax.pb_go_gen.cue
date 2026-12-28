@@ -15,9 +15,9 @@ import (
 
 #enumSourceInfo_Extension_Component:
 	#SourceInfo_Extension_COMPONENT_UNSPECIFIED |
-		#SourceInfo_Extension_COMPONENT_PARSER |
-		#SourceInfo_Extension_COMPONENT_TYPE_CHECKER |
-		#SourceInfo_Extension_COMPONENT_RUNTIME
+	#SourceInfo_Extension_COMPONENT_PARSER |
+	#SourceInfo_Extension_COMPONENT_TYPE_CHECKER |
+	#SourceInfo_Extension_COMPONENT_RUNTIME
 
 #values_SourceInfo_Extension_Component: {
 	SourceInfo_Extension_COMPONENT_UNSPECIFIED:  #SourceInfo_Extension_COMPONENT_UNSPECIFIED

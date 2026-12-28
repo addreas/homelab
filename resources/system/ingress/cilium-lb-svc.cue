@@ -10,6 +10,6 @@ k: CiliumLoadBalancerIPPool: "main": spec: {
 
 k: CiliumL2AnnouncementPolicy: "arp-loadbalancer-services": spec: {
 	serviceSelector: matchLabels: advertise: "arp"
-	interfaces:      ["^eno[0-9]+"]
+	interfaces: ["^eno[0-9]+"]
 	loadBalancerIPs: true
 }

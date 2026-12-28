@@ -9,13 +9,13 @@ package block
 
 #enumVolumePhase:
 	#VolumePhaseWaiting |
-		#VolumePhaseFailed |
-		#VolumePhaseMissing |
-		#VolumePhaseLocated |
-		#VolumePhaseProvisioned |
-		#VolumePhasePrepared |
-		#VolumePhaseReady |
-		#VolumePhaseClosed
+	#VolumePhaseFailed |
+	#VolumePhaseMissing |
+	#VolumePhaseLocated |
+	#VolumePhaseProvisioned |
+	#VolumePhasePrepared |
+	#VolumePhaseReady |
+	#VolumePhaseClosed
 
 #values_VolumePhase: {
 	VolumePhaseWaiting:     #VolumePhaseWaiting

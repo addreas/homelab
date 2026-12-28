@@ -189,10 +189,10 @@ let metaName = {
 			if strings.Contains($name, "/") {
 				let splitName = strings.Split($name, "/")
 				namespace: _ | *splitName[0]
-				name:      (_ | *splitName[1])...
+				name:      _ | *splitName[1]
 			}
 			if !strings.Contains($name, "/") {
-				name: (_ | *$name)...
+				name: _ | *$name
 			}
 		}
 
@@ -201,20 +201,12 @@ let metaName = {
 
 k: close({
 	for resource in resourceSchemas {
-		(resource.kind): {
-			[string]~(name,_): (resource & (metaName & {
-				$name: name...
-			}).out)...
-		}
+		(resource.kind): [name=string]: resource & (metaName & {$name: name}).out
 	}
 
 	for prefix, resources in prefixSchemas
 	for resource in resources {
-		(prefix + resource.kind): {
-			[string]~(name,_): (resource & (metaName & {
-				$name: name...
-			}).out)...
-		}
+		(prefix + resource.kind): [name=string]: resource & (metaName & {$name: name}).out
 	}
 })
 

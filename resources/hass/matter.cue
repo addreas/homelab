@@ -19,7 +19,7 @@ k: StatefulSet: "hass-matter": spec: {
 					"--ble-proxy",
 					// "--log-level", "debug",
 				]
-				env:   [{name: "ENABLE_TEST_NET_DCL", value: "true"}]
+				env: [{name: "ENABLE_TEST_NET_DCL", value: "true"}]
 				ports: [{containerPort: 5580}]
 				readinessProbe: {
 					httpGet: {

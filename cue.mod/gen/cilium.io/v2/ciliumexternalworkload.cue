@@ -1,7 +1,7 @@
 package v2
 
 #CiliumExternalWorkload: {
-	_embeddedResource...
+	_embeddedResource
 
 	// APIVersion defines the versioned schema of this representation
 	// of an object.
@@ -20,7 +20,7 @@ package v2
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?:     string
+	kind?: string
 	metadata!: {}
 
 	// Spec is the desired configuration of the external Cilium
@@ -63,7 +63,7 @@ package v2
 	metadata!: {
 		name!:      string
 		namespace?: string
-		labels?: [string]:      string
+		labels?: [string]: string
 		annotations?: [string]: string
 		...
 	}

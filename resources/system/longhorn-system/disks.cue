@@ -8,13 +8,11 @@ let nodes = {
 
 for nodeName, disks in nodes
 for diskName, disk in disks {
-	k: LonghornNode: (nodeName): spec: disks: {
-		(diskName): (disk & {
-			allowScheduling: _ | *true
-			diskType:        _ | *"block"
-			tags:            _ | *[]
-			diskDriver:      _ | *"auto"
-		})...
+	k: LonghornNode: (nodeName): spec: disks: (diskName): disk & {
+		allowScheduling: _ | *true
+		diskType:        _ | *"block"
+		tags: _ | *[]
+		diskDriver: _ | *"auto"
 	}
 
 }

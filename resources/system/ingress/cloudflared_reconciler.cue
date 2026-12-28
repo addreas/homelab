@@ -42,10 +42,8 @@ reconcile: cloudflared: {
 
 			for route in watches.routes.selected
 			for hostname in route.spec.hostnames {
-				tunnelRoute: {
-					(hostname): (exec.Run & {
-						cmd: "cloudfrared tunnel route dns \(tunnelCreate._parsed.id) \(hostname)"
-					})...
+				tunnelRoute: (hostname): exec.Run & {
+					cmd: "cloudfrared tunnel route dns \(tunnelCreate._parsed.id) \(hostname)"
 				}
 			}
 		}

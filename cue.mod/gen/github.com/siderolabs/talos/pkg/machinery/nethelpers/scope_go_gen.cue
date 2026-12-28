@@ -9,10 +9,10 @@ package nethelpers
 
 #enumScope:
 	#ScopeGlobal |
-		#ScopeSite |
-		#ScopeLink |
-		#ScopeHost |
-		#ScopeNowhere
+	#ScopeSite |
+	#ScopeLink |
+	#ScopeHost |
+	#ScopeNowhere
 
 #values_Scope: {
 	ScopeGlobal:  #ScopeGlobal

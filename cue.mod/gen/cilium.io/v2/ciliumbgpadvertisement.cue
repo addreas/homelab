@@ -1,9 +1,6 @@
 package v2
 
-import (
-	"strings"
-	"list"
-)
+import "strings"
 
 #CiliumBGPAdvertisement: {
 	_embeddedResource
@@ -21,7 +18,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?:     string
+	kind?: string
 	metadata!: {}
 	spec!: {
 		// Advertisements is a list of BGP advertisements.
@@ -36,34 +33,15 @@ import (
 				// If not specified, no community attribute is set.
 				communities?: {
 					// Large holds a list of the BGP Large Communities Attribute (RFC 8092) values.
-					large?: [
-						...=~"^([0-9]|[1-9][0-9]{1,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]):([0-9]|[1-9][0-9]{1,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]):([0-9]|[1-9][0-9]{1,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5])$",
-					]
+					large?: [...=~"^([0-9]|[1-9][0-9]{1,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]):([0-9]|[1-9][0-9]{1,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5]):([0-9]|[1-9][0-9]{1,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5])$"]
 
 					// Standard holds a list of "standard" 32-bit BGP Communities Attribute (RFC
 					// 1997) values defined as numeric values.
-					standard?: [
-						...=~"^([0-9]|[1-9][0-9]{1,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5])$|^([0-9]|[1-9][0-9]{1,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]):([0-9]|[1-9][0-9]{1,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$",
-					]
+					standard?: [...=~"^([0-9]|[1-9][0-9]{1,8}|[1-3][0-9]{9}|4[01][0-9]{8}|42[0-8][0-9]{7}|429[0-3][0-9]{6}|4294[0-8][0-9]{5}|42949[0-5][0-9]{4}|429496[0-6][0-9]{3}|4294967[01][0-9]{2}|42949672[0-8][0-9]|429496729[0-5])$|^([0-9]|[1-9][0-9]{1,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]):([0-9]|[1-9][0-9]{1,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$"]
 
 					// WellKnown holds a list "standard" 32-bit BGP Communities Attribute (RFC 1997) values defined as
 					// well-known string aliases to their numeric values.
-					wellKnown?: [
-						..."internet" |
-							"planned-shut" |
-							"accept-own" |
-							"route-filter-translated-v4" |
-							"route-filter-v4" |
-							"route-filter-translated-v6" |
-							"route-filter-v6" |
-							"llgr-stale" |
-							"no-llgr" |
-							"blackhole" |
-							"no-export" |
-							"no-advertise" |
-							"no-export-subconfed" |
-							"no-peer",
-					]
+					wellKnown?: [..."internet" | "planned-shut" | "accept-own" | "route-filter-translated-v4" | "route-filter-v4" | "route-filter-translated-v6" | "route-filter-v6" | "llgr-stale" | "no-llgr" | "blackhole" | "no-export" | "no-advertise" | "no-export-subconfed" | "no-peer"]
 				}
 
 				// LocalPreference sets the local preference attribute in the route.
@@ -104,15 +82,13 @@ import (
 				// map is equivalent to an element of matchExpressions, whose key field is "key", the
 				// operator is "In", and the values array contains only "value". The requirements are ANDed.
 				matchLabels?: [string]: strings.MaxRunes(
-					63,
-				) &
-				=~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
+							63) & =~"^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$"
 			}
 
 			// Service defines configuration options for the "Service" advertisementType.
 			service?: {
 				// Addresses is a list of service address types which needs to be advertised via BGP.
-				addresses!: list.MinItems(1) & [..."LoadBalancerIP" | "ClusterIP" | "ExternalIP"]
+				addresses!: [..."LoadBalancerIP" | "ClusterIP" | "ExternalIP"] & [_, ...]
 
 				// IPv4 mask to aggregate BGP route advertisements of service
 				aggregationLengthIPv4?: int & <=31 & >=0
@@ -126,14 +102,16 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?:   {...}
+		metadata?: {
+			...
+		}
 	}
 	apiVersion: "cilium.io/v2"
 	kind:       "CiliumBGPAdvertisement"
 	metadata!: {
 		name!:      string
 		namespace?: string
-		labels?: [string]:      string
+		labels?: [string]: string
 		annotations?: [string]: string
 		...
 	}

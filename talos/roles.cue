@@ -8,9 +8,9 @@ t: Role: "control-plane": patches: [{
 	}]
 	machine: certSANs: [apiHost, apiVip]
 }, {
-	apiVersion:                  "v1alpha1"
-	kind:                        "KubeTalosAPIAccessConfig"
-	allowedRoles:                ["os:operator"]
+	apiVersion: "v1alpha1"
+	kind:       "KubeTalosAPIAccessConfig"
+	allowedRoles: ["os:operator"]
 	allowedKubernetesNamespaces: ["kube-system"]
 }, {
 	apiVersion: "v1alpha1"
@@ -34,10 +34,10 @@ t: Role: "base": {
 		kind:       "DHCPv4Config"
 		name:       "eno1"
 	}, {
-		apiVersion:     "v1alpha1"
-		kind:           "KubeNetworkConfig"
-		dnsDomain:      "cluster.local"
-		podSubnets:     ["10.48.0.0/16"]
+		apiVersion: "v1alpha1"
+		kind:       "KubeNetworkConfig"
+		dnsDomain:  "cluster.local"
+		podSubnets: ["10.48.0.0/16"]
 		serviceSubnets: ["10.96.0.0/12"]
 	}, {
 		apiVersion:                          "v1alpha1"
@@ -45,12 +45,12 @@ t: Role: "base": {
 		defaultRuntimeSeccompProfileEnabled: true
 		config: {
 			allowedUnsafeSysctls: ["net.ipv4.conf.all.src_valid_mark"]
-			serverTLSBootstrap:   true
+			serverTLSBootstrap: true
 		}
 	}, {
 		apiVersion: "v1alpha1"
 		kind:       "UdevRulesConfig"
-		rules:      [#"SUBSYSTEM=="tty", SUBSYSTEMS=="usb", MODE="0666""#]
+		rules: [#"SUBSYSTEM=="tty", SUBSYSTEMS=="usb", MODE="0666""#]
 	}, {
 		apiVersion: "v1alpha1"
 		kind:       "DiscoveryServiceConfig"
@@ -59,7 +59,7 @@ t: Role: "base": {
 	}]
 
 	schematic: customization: {
-		bootloader:      "sd-boot"
+		bootloader: "sd-boot"
 		extraKernelArgs: ["-selinux", "selinux=0"]
 		systemExtensions: officialExtensions: [
 			"siderolabs/ctr",
@@ -120,9 +120,9 @@ t: Role: "sandbox-runtimes": schematic: customization: systemExtensions: officia
 ]
 
 t: Role: "intel": schematic: customization: systemExtensions: officialExtensions: ["siderolabs/intel-ucode"]
-t: Role: "i915": schematic: customization: systemExtensions: officialExtensions:  ["siderolabs/i915"]
+t: Role: "i915": schematic: customization: systemExtensions: officialExtensions: ["siderolabs/i915"]
 
-t: Role: "reset": schematic: customization: extraKernelArgs:        ["talos.experimental.wipe=system"]
+t: Role: "reset": schematic: customization: extraKernelArgs: ["talos.experimental.wipe=system"]
 t: Role: "maintainance": schematic: customization: extraKernelArgs: ["talos.experimental.wipe=system:EPHEMERAL,STATE"]
 
 t: Role: "talos-logs": patches: [{
@@ -149,7 +149,7 @@ t: Role: "talos-logs": patches: [{
 			containers: [{
 				name:  "sink"
 				image: "alpine/socat:1.8.1.3"
-				args:  ["-u", "TCP-LISTEN:60514,reuseaddr,fork", "-"]
+				args: ["-u", "TCP-LISTEN:60514,reuseaddr,fork", "-"]
 				securityContext: {
 					allowPrivilegeEscalation: false
 					capabilities: drop: ["ALL"]
@@ -174,7 +174,7 @@ t: Role: "vpn-egress": patches: [{
 	name:       "eno1.25"
 	vlanID:     25
 	parent:     "eno1"
-	addresses:  [{address: "10.25.0.2/28"}]
+	addresses: [{address: "10.25.0.2/28"}]
 	routes: [{
 		// for same node egress, main table but high metric
 		gateway: "10.25.0.1"
@@ -203,5 +203,5 @@ t: Role: "iot-bridge": patches: [{
 	apiVersion: "v1alpha1"
 	kind:       "BridgeConfig"
 	name:       "br-iot"
-	links:      ["eno1.2"]
+	links: ["eno1.2"]
 }]

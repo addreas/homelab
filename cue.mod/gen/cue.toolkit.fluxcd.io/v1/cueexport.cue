@@ -21,7 +21,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?:     string
+	kind?: string
 	metadata?: {}
 
 	// CueExportSpec defines the configuration to calculate the desired state from a
@@ -307,8 +307,7 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message!: strings.MaxRunes(
-				32768,
-			)
+					32768)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -323,21 +322,15 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-				1024,
-			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+					1024) & strings.MinRunes(
+					1) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
-				316,
-			) &
-			=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+				316) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
 
 		// History contains a set of snapshots of the last reconciliation attempts
@@ -405,14 +398,16 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?:   {...}
+		metadata?: {
+			...
+		}
 	}
 	apiVersion: "cue.toolkit.fluxcd.io/v1"
 	kind:       "CueExport"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]:      string
+		labels?: [string]: string
 		annotations?: [string]: string
 		...
 	}

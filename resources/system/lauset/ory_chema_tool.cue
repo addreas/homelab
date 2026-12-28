@@ -71,7 +71,7 @@ command: "kratos-config-schema": task: {
 	}
 	rm: exec.Run & {
 		$after: [importKratosSchema]
-		cmd:    ["rm", "kratos-config-schema.json"]
+		cmd: ["rm", "kratos-config-schema.json"]
 	}
 }
 
@@ -101,6 +101,6 @@ command: "hydra-config-schema": task: {
 	}
 	rm: exec.Run & {
 		$after: [import]
-		cmd:    ["rm", "hydra-config-schema.json"]
+		cmd: ["rm", "hydra-config-schema.json"]
 	}
 }

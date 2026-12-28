@@ -9,8 +9,8 @@ package nethelpers
 
 #enumADSelect:
 	#ADSelectStable |
-		#ADSelectBandwidth |
-		#ADSelectCount
+	#ADSelectBandwidth |
+	#ADSelectCount
 
 #values_ADSelect: {
 	ADSelectStable:    #ADSelectStable

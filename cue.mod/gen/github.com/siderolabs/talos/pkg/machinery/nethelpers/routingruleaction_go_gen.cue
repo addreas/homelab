@@ -9,10 +9,10 @@ package nethelpers
 
 #enumRoutingRuleAction:
 	#RoutingRuleActionUnspec |
-		#RoutingRuleActionUnicast |
-		#RoutingRuleActionBlackhole |
-		#RoutingRuleActionUnreachable |
-		#RoutingRuleActionProhibit
+	#RoutingRuleActionUnicast |
+	#RoutingRuleActionBlackhole |
+	#RoutingRuleActionUnreachable |
+	#RoutingRuleActionProhibit
 
 #values_RoutingRuleAction: {
 	RoutingRuleActionUnspec:      #RoutingRuleActionUnspec

@@ -19,7 +19,7 @@ import (
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/UnattendedInstallConfig
 #UnattendedInstallConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	// Reboot is a flag to indicate if the system should reboot after installation.
 	// If not set, Talos will reboot only if the installer.image is set.

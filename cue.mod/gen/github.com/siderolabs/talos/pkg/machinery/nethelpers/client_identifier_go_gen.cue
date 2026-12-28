@@ -9,8 +9,8 @@ package nethelpers
 
 #enumClientIdentifier:
 	#ClientIdentifierNone |
-		#ClientIdentifierMAC |
-		#ClientIdentifierDUID
+	#ClientIdentifierMAC |
+	#ClientIdentifierDUID
 
 #values_ClientIdentifier: {
 	ClientIdentifierNone: #ClientIdentifierNone

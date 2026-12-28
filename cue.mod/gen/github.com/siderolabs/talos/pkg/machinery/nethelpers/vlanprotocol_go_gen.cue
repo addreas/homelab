@@ -9,7 +9,7 @@ package nethelpers
 
 #enumVLANProtocol:
 	#VLANProtocol8021Q |
-		#VLANProtocol8021AD
+	#VLANProtocol8021AD
 
 #values_VLANProtocol: {
 	VLANProtocol8021Q:  #VLANProtocol8021Q

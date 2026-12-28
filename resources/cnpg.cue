@@ -1,15 +1,15 @@
 package kube
 
-k: PostgresCluster: [string]~(Name,_): {
+k: PostgresCluster: [Name=string]: {
 	_backup?: string
 
 	if _backup != _|_ {
 		spec: plugins: [{
-			name:          "barman-cloud.cloudnative-pg.io"
+			name:           "barman-cloud.cloudnative-pg.io"
 			isWALArchiver: true
 			parameters: {
 				barmanObjectName: "nas-s3"
-				serverName:       Name...
+				serverName:       Name
 			}
 		}]
 	}
@@ -20,8 +20,8 @@ for Name, cluster in k.PostgresCluster if cluster._backup != _|_ {
 
 	if _secrets.CNPG_ACCESS_KEY_ID != _|_ {
 		k: Secret: "\(ns)/cnpg-s3": stringData: {
-			ACCESS_KEY_ID:     _secrets.CNPG_ACCESS_KEY_ID...
-			ACCESS_SECRET_KEY: _secrets.CNPG_SECRET_ACCESS_KEY...
+			ACCESS_KEY_ID:     _secrets.CNPG_ACCESS_KEY_ID
+			ACCESS_SECRET_KEY: _secrets.CNPG_SECRET_ACCESS_KEY
 		}
 	}
 
@@ -46,12 +46,10 @@ for Name, cluster in k.PostgresCluster if cluster._backup != _|_ {
 	}
 
 	k: PostgresScheduledBackup: "\(ns)/\(Name)-daily": spec: {
-		schedule:             k.PostgresCluster[Name]._backup...
+		schedule:             k.PostgresCluster[Name]._backup
 		backupOwnerReference: "cluster"
 		method:               "plugin"
 		pluginConfiguration: name: "barman-cloud.cloudnative-pg.io"
-		cluster: {
-			name: Name...
-		}
+		cluster: name: Name
 	}
 }

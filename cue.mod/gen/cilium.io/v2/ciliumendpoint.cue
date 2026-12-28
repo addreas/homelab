@@ -16,7 +16,7 @@ package v2
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?:     string
+	kind?: string
 	metadata!: {}
 
 	// EndpointStatus is the status of a Cilium endpoint.
@@ -253,29 +253,22 @@ package v2
 		"service-account"?: string
 
 		// State is the state of the endpoint.
-		state?: "creating" |
-			"waiting-for-identity" |
-			"not-ready" |
-			"waiting-to-regenerate" |
-			"regenerating" |
-			"restoring" |
-			"ready" |
-			"disconnecting" |
-			"disconnected" |
-			"invalid"
+		state?: "creating" | "waiting-for-identity" | "not-ready" | "waiting-to-regenerate" | "regenerating" | "restoring" | "ready" | "disconnecting" | "disconnected" | "invalid"
 	}
 
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?:   {...}
+		metadata?: {
+			...
+		}
 	}
 	apiVersion: "cilium.io/v2"
 	kind:       "CiliumEndpoint"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]:      string
+		labels?: [string]: string
 		annotations?: [string]: string
 		...
 	}

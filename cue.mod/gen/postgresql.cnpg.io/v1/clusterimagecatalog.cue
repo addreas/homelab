@@ -21,7 +21,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?:     string
+	kind?: string
 	metadata!: {}
 
 	// Specification of the desired behavior of the ClusterImageCatalog.
@@ -36,13 +36,11 @@ import (
 
 			// Key is the unique identifier for this image within the catalog.
 			key!: strings.MaxRunes(
-				63,
-			) &
-			=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+				63) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 		}]
 
 		// List of CatalogImages available in the catalog
-		images!: list.MaxItems(8) & list.MinItems(1) & [...{
+		images!: list.MaxItems(8) & [...{
 			// The configuration of the extensions to be added
 			extensions?: [...{
 				// A list of directories within the image to be appended to the
@@ -62,9 +60,7 @@ import (
 					// Name of the environment variable to be injected into the
 					// PostgreSQL process.
 					name!: strings.MinRunes(
-						1,
-					) &
-					=~"^[a-zA-Z_][a-zA-Z0-9_]*$"
+						1) & =~"^[a-zA-Z_][a-zA-Z0-9_]*$"
 
 					// Value of the environment variable. CloudNativePG performs a direct
 					// replacement of this value, with support for placeholder expansion.
@@ -75,8 +71,7 @@ import (
 					// Unrecognized placeholders are rejected. To include a literal ${...}
 					// in the value, escape it as $${...}.
 					value!: strings.MinRunes(
-						1,
-					)
+						1)
 				}]
 
 				// The list of directories inside the image which should be added to extension_control_path.
@@ -114,12 +109,8 @@ import (
 				// leaves room for the prefix the operator adds when deriving the
 				// extension's Kubernetes Volume name (capped at 63 characters).
 				name!: strings.MaxRunes(
-					59,
-				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^[a-z0-9]([-a-z0-9_]*[a-z0-9])?$"
+					59) & strings.MinRunes(
+					1) & =~"^[a-z0-9]([-a-z0-9_]*[a-z0-9])?$"
 			}]
 
 			// The image reference
@@ -127,20 +118,22 @@ import (
 
 			// The PostgreSQL major version of the image. Must be unique within the catalog.
 			major!: int & >=10
-		}]
+		}] & [_, ...]
 	}
 
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?:   {...}
+		metadata?: {
+			...
+		}
 	}
 	apiVersion: "postgresql.cnpg.io/v1"
 	kind:       "ClusterImageCatalog"
 	metadata!: {
 		name!:      string
 		namespace?: string
-		labels?: [string]:      string
+		labels?: [string]: string
 		annotations?: [string]: string
 		...
 	}

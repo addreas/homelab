@@ -17,7 +17,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/SideroLinkConfig
 #ConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     SideroLink API URL to connect to.

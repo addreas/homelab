@@ -9,8 +9,8 @@ package nethelpers
 
 #enumDuplex:
 	#Half |
-		#Full |
-		#Unknown
+	#Full |
+	#Unknown
 
 #values_Duplex: {
 	Half:    #Half

@@ -8,6 +8,6 @@ k: VMAuth: unified: spec: unauthorizedAccessConfig: [{
 	]
 	url_prefix: ["http://vmalert-metrics.monitoring.svc:8080"]
 }, {
-	src_paths:  [".*"]
+	src_paths: [".*"]
 	url_prefix: ["http://vmsingle-metrics.monitoring.svc:8429"]
 }]

@@ -21,7 +21,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?:     string
+	kind?: string
 	metadata?: {}
 
 	// VLClusterSpec defines the desired state of VLCluster
@@ -51,35 +51,15 @@ import (
 		// See
 		// [here](https://docs.victoriametrics.com/victoriametrics/enterprise/#victorialogs-enterprise-features)
 		license?: {
-			// AcceptEULA accepts the [ESA](https://victoriametrics.com/legal/esa/) and
-			// enables enterprise features without a license key.
-			// The operator passes it to the components as the `-eula` command-line flag.
-			// Requires VictoriaMetrics v1.156.0 (LTS v1.148.9 and v1.136.23), VictoriaLogs
-			// v1.54.0 or vmanomaly v1.33.0 and newer.
-			// Use key or keyRef for older versions.
-			acceptEULA?: bool
-
 			// Enforce offline verification of the license key.
-			// It has no effect starting from VictoriaMetrics v1.156.0 (LTS v1.148.9 and
-			// v1.136.23) and VictoriaLogs v1.54.0.
 			forceOffline?: bool
 
 			// Enterprise license key. This flag is available only in [VictoriaMetrics
 			// enterprise](https://docs.victoriametrics.com/victoriametrics/enterprise/).
 			// To request a trial license, [go to](https://victoriametrics.com/products/enterprise/trial)
-			// Starting from VictoriaMetrics v1.156.0 (LTS v1.148.9 and v1.136.23) and
-			// VictoriaLogs v1.54.0, license keys are no longer verified
-			// and the `-license` flag is treated as `-eula`, which accepts the
-			// [ESA](https://victoriametrics.com/legal/esa/).
-			// Use acceptEULA instead for these versions.
 			key?: string
 
 			// KeyRef is reference to secret with license key for enterprise features.
-			// Starting from VictoriaMetrics v1.156.0 (LTS v1.148.9 and v1.136.23) and
-			// VictoriaLogs v1.54.0, license keys are no longer verified
-			// and the `-licenseFile` flag is treated as `-eula`, which accepts the
-			// [ESA](https://victoriametrics.com/legal/esa/).
-			// Use acceptEULA instead for these versions.
 			keyRef?: {
 				// The key of the secret to select from. Must be a valid secret key.
 				key!: string
@@ -97,8 +77,6 @@ import (
 
 			// Interval to be used for checking for license key changes. Note that this is
 			// only applicable when using KeyRef.
-			// It has no effect starting from VictoriaMetrics v1.156.0 (LTS v1.148.9 and
-			// v1.136.23) and VictoriaLogs v1.54.0.
 			reloadInterval?: string
 		}
 
@@ -131,7 +109,9 @@ import (
 
 			// VMAuthLoadBalancerSpec defines configuration spec for VMAuth used as load-balancer
 			// for VMCluster component
-			spec?: {...}
+			spec?: {
+				...
+			}
 		}
 
 		// ServiceAccountName is the name of the ServiceAccount to use to run the
@@ -152,7 +132,9 @@ import (
 		// VLInsert defines vlinsert component configuration at victoria-logs cluster
 		vlinsert?: {
 			// Affinity If specified, the pod's scheduling constraints.
-			affinity?: {...}
+			affinity?: {
+				...
+			}
 
 			// ComponentVersion defines default images tag for this component.
 			// it can be overwritten with component specific image.tag value.
@@ -187,7 +169,9 @@ import (
 			// Specifies the DNS parameters of a pod.
 			// Parameters specified here will be merged to the generated DNS
 			// configuration based on DNSPolicy.
-			dnsConfig?: {...}
+			dnsConfig?: {
+				...
+			}
 
 			// DNSPolicy sets DNS policy for the pod
 			dnsPolicy?: string
@@ -281,7 +265,9 @@ import (
 			hostNetwork?: bool
 
 			// Configures horizontal pod autoscaling.
-			hpa?: {...}
+			hpa?: {
+				...
+			}
 
 			// Image - docker image settings
 			// if no specified operator uses default version from operator config
@@ -320,7 +306,9 @@ import (
 			}]
 
 			// LivenessProbe that will be added to CR pod
-			livenessProbe?: {...}
+			livenessProbe?: {
+				...
+			}
 
 			// LogFormat for VLSelect to be configured with.
 			// default or json
@@ -620,7 +608,9 @@ import (
 			}]
 
 			// ReadinessProbe that will be added to CR pod
-			readinessProbe?: {...}
+			readinessProbe?: {
+				...
+			}
 
 			// ReplicaCount is the expected size of the Application.
 			replicaCount?: int32 & int
@@ -650,17 +640,13 @@ import (
 
 				// Limits describes the maximum amount of compute resources allowed.
 				// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-				limits?: [string]: matchN(>=1, [int, string]) &
-				(int |
-					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 				// Requests describes the minimum amount of compute resources required.
 				// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 				// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 				// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-				requests?: [string]: matchN(>=1, [int, string]) &
-				(int |
-					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 			}
 
 			// The number of old ReplicaSets to retain to allow rollback in deployment or
@@ -711,10 +697,14 @@ import (
 
 			// SecurityContext holds pod-level security attributes and common container settings.
 			// This defaults to the default PodSecurityContext.
-			securityContext?: {...}
+			securityContext?: {
+				...
+			}
 
 			// ServiceScrapeSpec that will be added to vlselect VMServiceScrape spec
-			serviceScrapeSpec?: {...}
+			serviceScrapeSpec?: {
+				...
+			}
 
 			// ServiceSpec that will be added to vlselect service spec
 			serviceSpec?: {
@@ -743,7 +733,9 @@ import (
 
 				// ServiceSpec describes the attributes that a user creates on a service.
 				// More info: https://kubernetes.io/docs/concepts/services-networking/service/
-				spec!: {...}
+				spec!: {
+					...
+				}
 
 				// UseAsDefault applies changes from given service definition to the main object Service
 				// Changing from headless service to clusterIP or loadbalancer may break
@@ -752,7 +744,9 @@ import (
 			}
 
 			// StartupProbe that will be added to CR pod
-			startupProbe?: {...}
+			startupProbe?: {
+				...
+			}
 
 			// SyslogSpec defines syslog listener configuration
 			syslogSpec?: {
@@ -1004,7 +998,7 @@ import (
 
 						// Specifies the type of recommendations that will be computed
 						// (and possibly applied) by VPA.
-						// If not specified, the default of [cpu, memory] will be used.
+						// If not specified, the default of [ResourceCPU, ResourceMemory] will be used.
 						controlledResources?: [...string]
 
 						// Specifies which resource values should be controlled.
@@ -1013,9 +1007,7 @@ import (
 
 						// Specifies the maximum amount of resources that will be recommended
 						// for the container. The default is no maximum.
-						maxAllowed?: [string]: matchN(>=1, [int, string]) &
-						(int |
-							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						maxAllowed?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// memoryAggregationIntervalCount is the number of consecutive
 						// memoryAggregationIntervals which make up the memory aggregation window.
@@ -1032,22 +1024,16 @@ import (
 
 						// Specifies the minimal amount of resources that will be recommended
 						// for the container. The default is no minimum.
-						minAllowed?: [string]: matchN(>=1, [int, string]) &
-						(int |
-							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						minAllowed?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// Whether autoscaler is enabled for the container. The default is "Auto".
 						mode?: "Auto" | "Off"
 
 						// oomBumpUpRatio is the ratio to increase memory when OOM is detected.
-						oomBumpUpRatio?: matchN(>=1, [int, string]) &
-						(int |
-							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						oomBumpUpRatio?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// oomMinBumpUp is the minimum increase in memory when OOM is detected.
-						oomMinBumpUp?: matchN(>=1, [int, string]) &
-						(int |
-							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						oomMinBumpUp?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// startupBoost specifies the startup boost policy for the container.
 						// This overrides any pod-level startup boost policy.
@@ -1068,9 +1054,7 @@ import (
 								// quantity specifies the absolute resource quantity to be used as the
 								// resource request and limit during the boost phase.
 								// This field is required when Type is "Quantity".
-								quantity?: matchN(>=1, [int, string]) &
-								(int |
-									=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+								quantity?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 								// type specifies the kind of boost to apply.
 								// Supported values are: "Factor", "Quantity".
@@ -1118,7 +1102,9 @@ import (
 		// VLSelect defines vlselect component configuration at victoria-logs cluster
 		vlselect?: {
 			// Affinity If specified, the pod's scheduling constraints.
-			affinity?: {...}
+			affinity?: {
+				...
+			}
 
 			// ComponentVersion defines default images tag for this component.
 			// it can be overwritten with component specific image.tag value.
@@ -1153,7 +1139,9 @@ import (
 			// Specifies the DNS parameters of a pod.
 			// Parameters specified here will be merged to the generated DNS
 			// configuration based on DNSPolicy.
-			dnsConfig?: {...}
+			dnsConfig?: {
+				...
+			}
 
 			// DNSPolicy sets DNS policy for the pod
 			dnsPolicy?: string
@@ -1253,7 +1241,9 @@ import (
 			hostNetwork?: bool
 
 			// Configures horizontal pod autoscaling.
-			hpa?: {...}
+			hpa?: {
+				...
+			}
 
 			// Image - docker image settings
 			// if no specified operator uses default version from operator config
@@ -1292,7 +1282,9 @@ import (
 			}]
 
 			// LivenessProbe that will be added to CR pod
-			livenessProbe?: {...}
+			livenessProbe?: {
+				...
+			}
 
 			// LogFormat for VLSelect to be configured with.
 			// default or json
@@ -1592,7 +1584,9 @@ import (
 			}]
 
 			// ReadinessProbe that will be added to CR pod
-			readinessProbe?: {...}
+			readinessProbe?: {
+				...
+			}
 
 			// ReplicaCount is the expected size of the Application.
 			replicaCount?: int32 & int
@@ -1622,17 +1616,13 @@ import (
 
 				// Limits describes the maximum amount of compute resources allowed.
 				// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-				limits?: [string]: matchN(>=1, [int, string]) &
-				(int |
-					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 				// Requests describes the minimum amount of compute resources required.
 				// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 				// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 				// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-				requests?: [string]: matchN(>=1, [int, string]) &
-				(int |
-					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 			}
 
 			// The number of old ReplicaSets to retain to allow rollback in deployment or
@@ -1683,10 +1673,14 @@ import (
 
 			// SecurityContext holds pod-level security attributes and common container settings.
 			// This defaults to the default PodSecurityContext.
-			securityContext?: {...}
+			securityContext?: {
+				...
+			}
 
 			// ServiceScrapeSpec that will be added to vlselect VMServiceScrape spec
-			serviceScrapeSpec?: {...}
+			serviceScrapeSpec?: {
+				...
+			}
 
 			// ServiceSpec that will be added to vlselect service spec
 			serviceSpec?: {
@@ -1715,7 +1709,9 @@ import (
 
 				// ServiceSpec describes the attributes that a user creates on a service.
 				// More info: https://kubernetes.io/docs/concepts/services-networking/service/
-				spec!: {...}
+				spec!: {
+					...
+				}
 
 				// UseAsDefault applies changes from given service definition to the main object Service
 				// Changing from headless service to clusterIP or loadbalancer may break
@@ -1724,7 +1720,9 @@ import (
 			}
 
 			// StartupProbe that will be added to CR pod
-			startupProbe?: {...}
+			startupProbe?: {
+				...
+			}
 
 			// TerminationGracePeriodSeconds period for container graceful termination
 			terminationGracePeriodSeconds?: int64 & int
@@ -1870,7 +1868,7 @@ import (
 
 						// Specifies the type of recommendations that will be computed
 						// (and possibly applied) by VPA.
-						// If not specified, the default of [cpu, memory] will be used.
+						// If not specified, the default of [ResourceCPU, ResourceMemory] will be used.
 						controlledResources?: [...string]
 
 						// Specifies which resource values should be controlled.
@@ -1879,9 +1877,7 @@ import (
 
 						// Specifies the maximum amount of resources that will be recommended
 						// for the container. The default is no maximum.
-						maxAllowed?: [string]: matchN(>=1, [int, string]) &
-						(int |
-							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						maxAllowed?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// memoryAggregationIntervalCount is the number of consecutive
 						// memoryAggregationIntervals which make up the memory aggregation window.
@@ -1898,22 +1894,16 @@ import (
 
 						// Specifies the minimal amount of resources that will be recommended
 						// for the container. The default is no minimum.
-						minAllowed?: [string]: matchN(>=1, [int, string]) &
-						(int |
-							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						minAllowed?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// Whether autoscaler is enabled for the container. The default is "Auto".
 						mode?: "Auto" | "Off"
 
 						// oomBumpUpRatio is the ratio to increase memory when OOM is detected.
-						oomBumpUpRatio?: matchN(>=1, [int, string]) &
-						(int |
-							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						oomBumpUpRatio?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// oomMinBumpUp is the minimum increase in memory when OOM is detected.
-						oomMinBumpUp?: matchN(>=1, [int, string]) &
-						(int |
-							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						oomMinBumpUp?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// startupBoost specifies the startup boost policy for the container.
 						// This overrides any pod-level startup boost policy.
@@ -1934,9 +1924,7 @@ import (
 								// quantity specifies the absolute resource quantity to be used as the
 								// resource request and limit during the boost phase.
 								// This field is required when Type is "Quantity".
-								quantity?: matchN(>=1, [int, string]) &
-								(int |
-									=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+								quantity?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 								// type specifies the kind of boost to apply.
 								// Supported values are: "Factor", "Quantity".
@@ -1984,10 +1972,14 @@ import (
 		// VLStorage defines vlstorage component configuration at victoria-logs cluster
 		vlstorage?: {
 			// Affinity If specified, the pod's scheduling constraints.
-			affinity?: {...}
+			affinity?: {
+				...
+			}
 
 			// ClaimTemplates allows adding additional VolumeClaimTemplates for StatefulSet
-			claimTemplates?: [...{...}]
+			claimTemplates?: [...{
+				...
+			}]
 
 			// ComponentVersion defines default images tag for this component.
 			// it can be overwritten with component specific image.tag value.
@@ -2022,7 +2014,9 @@ import (
 			// Specifies the DNS parameters of a pod.
 			// Parameters specified here will be merged to the generated DNS
 			// configuration based on DNSPolicy.
-			dnsConfig?: {...}
+			dnsConfig?: {
+				...
+			}
 
 			// DNSPolicy sets DNS policy for the pod
 			dnsPolicy?: string
@@ -2093,7 +2087,7 @@ import (
 			// Log entries with timestamps bigger than now+futureRetention are rejected
 			// during data ingestion; see
 			// https://docs.victoriametrics.com/victorialogs/#retention
-			futureRetention?: =~"^[0-9]+(h|d|w|y|M)?$"
+			futureRetention?: =~"^[0-9]+(h|d|w|y)?$"
 
 			// HostAliasesUnderScore provides mapping for ip and hostname,
 			// that would be propagated to pod,
@@ -2171,9 +2165,7 @@ import (
 						// For example, if autoscaling is configured with a memory consumption target of 100Mi,
 						// and scale-down and scale-up tolerances of 5% and 1% respectively, scaling will be
 						// triggered when the actual consumption falls below 95Mi or exceeds 101Mi.
-						tolerance?: matchN(>=1, [int, string]) &
-						(int |
-							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						tolerance?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 					}
 
 					// scaleUp is scaling policy for scaling Up.
@@ -2221,9 +2213,7 @@ import (
 						// For example, if autoscaling is configured with a memory consumption target of 100Mi,
 						// and scale-down and scale-up tolerances of 5% and 1% respectively, scaling will be
 						// triggered when the actual consumption falls below 95Mi or exceeds 101Mi.
-						tolerance?: matchN(>=1, [int, string]) &
-						(int |
-							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						tolerance?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 					}
 				}
 				maxReplicas?: int32 & int
@@ -2250,17 +2240,13 @@ import (
 
 							// averageValue is the target value of the average of the
 							// metric across all relevant pods (as a quantity)
-							averageValue?: matchN(>=1, [int, string]) &
-							(int |
-								=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+							averageValue?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 							// type represents whether the metric type is Utilization, Value, or AverageValue
 							type!: string
 
 							// value is the target value of the metric (as a quantity).
-							value?: matchN(>=1, [int, string]) &
-							(int |
-								=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+							value?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 						}
 					}
 
@@ -2313,17 +2299,13 @@ import (
 
 							// averageValue is the target value of the average of the
 							// metric across all relevant pods (as a quantity)
-							averageValue?: matchN(>=1, [int, string]) &
-							(int |
-								=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+							averageValue?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 							// type represents whether the metric type is Utilization, Value, or AverageValue
 							type!: string
 
 							// value is the target value of the metric (as a quantity).
-							value?: matchN(>=1, [int, string]) &
-							(int |
-								=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+							value?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 						}
 					}
 
@@ -2387,17 +2369,13 @@ import (
 
 							// averageValue is the target value of the average of the
 							// metric across all relevant pods (as a quantity)
-							averageValue?: matchN(>=1, [int, string]) &
-							(int |
-								=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+							averageValue?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 							// type represents whether the metric type is Utilization, Value, or AverageValue
 							type!: string
 
 							// value is the target value of the metric (as a quantity).
-							value?: matchN(>=1, [int, string]) &
-							(int |
-								=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+							value?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 						}
 					}
 
@@ -2448,17 +2426,13 @@ import (
 
 							// averageValue is the target value of the average of the
 							// metric across all relevant pods (as a quantity)
-							averageValue?: matchN(>=1, [int, string]) &
-							(int |
-								=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+							averageValue?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 							// type represents whether the metric type is Utilization, Value, or AverageValue
 							type!: string
 
 							// value is the target value of the metric (as a quantity).
-							value?: matchN(>=1, [int, string]) &
-							(int |
-								=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+							value?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 						}
 					}
 
@@ -2481,17 +2455,13 @@ import (
 
 							// averageValue is the target value of the average of the
 							// metric across all relevant pods (as a quantity)
-							averageValue?: matchN(>=1, [int, string]) &
-							(int |
-								=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+							averageValue?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 							// type represents whether the metric type is Utilization, Value, or AverageValue
 							type!: string
 
 							// value is the target value of the metric (as a quantity).
-							value?: matchN(>=1, [int, string]) &
-							(int |
-								=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+							value?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 						}
 					}
 
@@ -2539,7 +2509,9 @@ import (
 			}]
 
 			// LivenessProbe that will be added to CR pod
-			livenessProbe?: {...}
+			livenessProbe?: {
+				...
+			}
 
 			// LogFormat for VLStorage to be configured with.
 			// default or json
@@ -2563,28 +2535,10 @@ import (
 			// lets say, you have pod-0, pod-1, pod-2, pod-3. to exclude pod-0 and pod-3
 			// from insert routing, define nodeIDs: [0,3].
 			// Useful at storage expanding, when you want to rebalance some data at cluster.
-			//
-			// A node id listed in both MaintenanceInsertNodeIDs and
-			// MaintenanceSelectNodeIDs receives no traffic.
-			// With the default OnDelete rollingUpdateStrategy, the operator doesn't wait
-			// for its pod to become ready
-			// and defers changes to the pod and its volumes until the id is removed from either list.
-			// With RollingUpdate, Kubernetes OrderedReady pod management can still block
-			// reconciliation while the pod is not ready.
-			// See https://docs.victoriametrics.com/operator/resources/vlcluster/#pods-excluded-from-all-routing
 			maintenanceInsertNodeIDs?: [...int32 & int]
 
 			// MaintenanceSelectNodeIDs - excludes given node ids from select requests
 			// routing, must contain pod suffixes - for pod-0, id will be 0 and etc.
-			//
-			// A node id listed in both MaintenanceInsertNodeIDs and
-			// MaintenanceSelectNodeIDs receives no traffic.
-			// With the default OnDelete rollingUpdateStrategy, the operator doesn't wait
-			// for its pod to become ready
-			// and defers changes to the pod and its volumes until the id is removed from either list.
-			// With RollingUpdate, Kubernetes OrderedReady pod management can still block
-			// reconciliation while the pod is not ready.
-			// See https://docs.victoriametrics.com/operator/resources/vlcluster/#pods-excluded-from-all-routing
 			maintenanceSelectNodeIDs?: [...int32 & int]
 
 			// MinReadySeconds defines a minimum number of seconds to wait before starting update next pod
@@ -2894,7 +2848,9 @@ import (
 			}]
 
 			// ReadinessProbe that will be added to CR pod
-			readinessProbe?: {...}
+			readinessProbe?: {
+				...
+			}
 
 			// ReplicaCount is the expected size of the Application.
 			replicaCount?: int32 & int
@@ -2924,17 +2880,13 @@ import (
 
 				// Limits describes the maximum amount of compute resources allowed.
 				// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-				limits?: [string]: matchN(>=1, [int, string]) &
-				(int |
-					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 				// Requests describes the minimum amount of compute resources required.
 				// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 				// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 				// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-				requests?: [string]: matchN(>=1, [int, string]) &
-				(int |
-					=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+				requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 			}
 
 			// RetentionMaxDiskSpaceUsageBytes for the stored logs
@@ -2947,7 +2899,7 @@ import (
 
 			// RetentionPeriod for the stored logs
 			// https://docs.victoriametrics.com/victorialogs/#retention
-			retentionPeriod?: =~"^[0-9]+(h|d|w|y|M)?$"
+			retentionPeriod?: =~"^[0-9]+(h|d|w|y)?$"
 
 			// The number of old ReplicaSets to retain to allow rollback in deployment or
 			// maximum number of revisions that will be maintained in the Deployment revision history.
@@ -2984,10 +2936,14 @@ import (
 
 			// SecurityContext holds pod-level security attributes and common container settings.
 			// This defaults to the default PodSecurityContext.
-			securityContext?: {...}
+			securityContext?: {
+				...
+			}
 
 			// ServiceScrapeSpec that will be added to vlselect VMServiceScrape spec
-			serviceScrapeSpec?: {...}
+			serviceScrapeSpec?: {
+				...
+			}
 
 			// ServiceSpec that will be added to vlselect service spec
 			serviceSpec?: {
@@ -3016,7 +2972,9 @@ import (
 
 				// ServiceSpec describes the attributes that a user creates on a service.
 				// More info: https://kubernetes.io/docs/concepts/services-networking/service/
-				spec!: {...}
+				spec!: {
+					...
+				}
 
 				// UseAsDefault applies changes from given service definition to the main object Service
 				// Changing from headless service to clusterIP or loadbalancer may break
@@ -3025,7 +2983,9 @@ import (
 			}
 
 			// StartupProbe that will be added to CR pod
-			startupProbe?: {...}
+			startupProbe?: {
+				...
+			}
 
 			// Storage configures persistent volume for VLStorage
 			storage?: {
@@ -3055,13 +3015,13 @@ import (
 					// the SizeLimit specified here and the sum of memory limits of all containers in a pod.
 					// The default is nil which means that the limit is undefined.
 					// More info: https://kubernetes.io/docs/concepts/storage/volumes#emptydir
-					sizeLimit?: matchN(>=1, [int, string]) &
-					(int |
-						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					sizeLimit?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 				}
 
 				// A PVC spec to be used by the StatefulSets/Deployments.
-				volumeClaimTemplate?: {...}
+				volumeClaimTemplate?: {
+					...
+				}
 			}
 
 			// StorageDataPath - path to storage data
@@ -3208,7 +3168,7 @@ import (
 
 						// Specifies the type of recommendations that will be computed
 						// (and possibly applied) by VPA.
-						// If not specified, the default of [cpu, memory] will be used.
+						// If not specified, the default of [ResourceCPU, ResourceMemory] will be used.
 						controlledResources?: [...string]
 
 						// Specifies which resource values should be controlled.
@@ -3217,9 +3177,7 @@ import (
 
 						// Specifies the maximum amount of resources that will be recommended
 						// for the container. The default is no maximum.
-						maxAllowed?: [string]: matchN(>=1, [int, string]) &
-						(int |
-							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						maxAllowed?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// memoryAggregationIntervalCount is the number of consecutive
 						// memoryAggregationIntervals which make up the memory aggregation window.
@@ -3236,22 +3194,16 @@ import (
 
 						// Specifies the minimal amount of resources that will be recommended
 						// for the container. The default is no minimum.
-						minAllowed?: [string]: matchN(>=1, [int, string]) &
-						(int |
-							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						minAllowed?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// Whether autoscaler is enabled for the container. The default is "Auto".
 						mode?: "Auto" | "Off"
 
 						// oomBumpUpRatio is the ratio to increase memory when OOM is detected.
-						oomBumpUpRatio?: matchN(>=1, [int, string]) &
-						(int |
-							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						oomBumpUpRatio?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// oomMinBumpUp is the minimum increase in memory when OOM is detected.
-						oomMinBumpUp?: matchN(>=1, [int, string]) &
-						(int |
-							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						oomMinBumpUp?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 						// startupBoost specifies the startup boost policy for the container.
 						// This overrides any pod-level startup boost policy.
@@ -3272,9 +3224,7 @@ import (
 								// quantity specifies the absolute resource quantity to be used as the
 								// resource request and limit during the boost phase.
 								// This field is required when Type is "Quantity".
-								quantity?: matchN(>=1, [int, string]) &
-								(int |
-									=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+								quantity?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 								// type specifies the kind of boost to apply.
 								// Supported values are: "Factor", "Quantity".
@@ -3334,8 +3284,7 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message?: strings.MaxRunes(
-				32768,
-			)
+					32768)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -3350,20 +3299,19 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-				1024,
-			) & strings.MinRunes(
-				1,
-			)
+					1024) & strings.MinRunes(
+					1)
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// Type of condition in CamelCase or in name.namespace.resource.victoriametrics.com/CamelCase.
 			type!: strings.MaxRunes(
-				316,
-			)
+				316)
 		}]
-		lastAppliedSpec?: null | bool | number | string | [...] | {...}
+		lastAppliedSpec?: null | bool | number | string | [...] | {
+			...
+		}
 
 		// ObservedGeneration defines current generation picked by operator for the
 		// reconcile
@@ -3379,14 +3327,16 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?:   {...}
+		metadata?: {
+			...
+		}
 	}
 	apiVersion: "operator.victoriametrics.com/v1"
 	kind:       "VLCluster"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]:      string
+		labels?: [string]: string
 		annotations?: [string]: string
 		...
 	}

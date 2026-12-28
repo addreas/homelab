@@ -9,12 +9,12 @@ package nethelpers
 
 #enumOperationalState:
 	#OperStateUnknown |
-		#OperStateNotPresent |
-		#OperStateDown |
-		#OperStateLowerLayerDown |
-		#OperStateTesting |
-		#OperStateDormant |
-		#OperStateUp
+	#OperStateNotPresent |
+	#OperStateDown |
+	#OperStateLowerLayerDown |
+	#OperStateTesting |
+	#OperStateDormant |
+	#OperStateUp
 
 #values_OperationalState: {
 	OperStateUnknown:        #OperStateUnknown

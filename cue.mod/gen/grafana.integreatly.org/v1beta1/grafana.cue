@@ -22,7 +22,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?:     string
+	kind?: string
 	metadata?: {}
 
 	// GrafanaSpec defines the desired state of Grafana
@@ -34,8 +34,10 @@ import (
 
 			// If the operator should send it's request through the grafana instances
 			// ingress object instead of through the service.
-			preferIngress?: null | bool
-			timeout?:       null | int
+			preferIngress?:
+				null | bool
+			timeout?:
+				null | int
 
 			// TLS Configuration used to talk with the grafana instance.
 			tls?: {
@@ -83,13 +85,13 @@ import (
 					matchExpressions?: [...{
 						key!:      string
 						operator!: string
-						values?:   [...string]
+						values?: [...string]
 					}]
 					matchLabels?: [string]: string
 				}
 				strategy?: {
 					rollingUpdate?: {
-						maxSurge?:       matchN(>=1, [int, string]) & (int | string)
+						maxSurge?: matchN(>=1, [int, string]) & (int | string)
 						maxUnavailable?: matchN(>=1, [int, string]) & (int | string)
 					}
 					type?: string
@@ -108,12 +110,12 @@ import (
 										matchExpressions?: [...{
 											key!:      string
 											operator!: string
-											values?:   [...string]
+											values?: [...string]
 										}]
 										matchFields?: [...{
 											key!:      string
 											operator!: string
-											values?:   [...string]
+											values?: [...string]
 										}]
 									}
 									weight!: int32 & int
@@ -122,12 +124,12 @@ import (
 									matchExpressions?: [...{
 										key!:      string
 										operator!: string
-										values?:   [...string]
+										values?: [...string]
 									}]
 									matchFields?: [...{
 										key!:      string
 										operator!: string
-										values?:   [...string]
+										values?: [...string]
 									}]
 								}]
 							}
@@ -138,21 +140,21 @@ import (
 											matchExpressions?: [...{
 												key!:      string
 												operator!: string
-												values?:   [...string]
+												values?: [...string]
 											}]
 											matchLabels?: [string]: string
 										}
-										matchLabelKeys?:    [...string]
+										matchLabelKeys?: [...string]
 										mismatchLabelKeys?: [...string]
 										namespaceSelector?: {
 											matchExpressions?: [...{
 												key!:      string
 												operator!: string
-												values?:   [...string]
+												values?: [...string]
 											}]
 											matchLabels?: [string]: string
 										}
-										namespaces?:  [...string]
+										namespaces?: [...string]
 										topologyKey!: string
 									}
 									weight!: int32 & int
@@ -162,21 +164,21 @@ import (
 										matchExpressions?: [...{
 											key!:      string
 											operator!: string
-											values?:   [...string]
+											values?: [...string]
 										}]
 										matchLabels?: [string]: string
 									}
-									matchLabelKeys?:    [...string]
+									matchLabelKeys?: [...string]
 									mismatchLabelKeys?: [...string]
 									namespaceSelector?: {
 										matchExpressions?: [...{
 											key!:      string
 											operator!: string
-											values?:   [...string]
+											values?: [...string]
 										}]
 										matchLabels?: [string]: string
 									}
-									namespaces?:  [...string]
+									namespaces?: [...string]
 									topologyKey!: string
 								}]
 							}
@@ -187,21 +189,21 @@ import (
 											matchExpressions?: [...{
 												key!:      string
 												operator!: string
-												values?:   [...string]
+												values?: [...string]
 											}]
 											matchLabels?: [string]: string
 										}
-										matchLabelKeys?:    [...string]
+										matchLabelKeys?: [...string]
 										mismatchLabelKeys?: [...string]
 										namespaceSelector?: {
 											matchExpressions?: [...{
 												key!:      string
 												operator!: string
-												values?:   [...string]
+												values?: [...string]
 											}]
 											matchLabels?: [string]: string
 										}
-										namespaces?:  [...string]
+										namespaces?: [...string]
 										topologyKey!: string
 									}
 									weight!: int32 & int
@@ -211,28 +213,28 @@ import (
 										matchExpressions?: [...{
 											key!:      string
 											operator!: string
-											values?:   [...string]
+											values?: [...string]
 										}]
 										matchLabels?: [string]: string
 									}
-									matchLabelKeys?:    [...string]
+									matchLabelKeys?: [...string]
 									mismatchLabelKeys?: [...string]
 									namespaceSelector?: {
 										matchExpressions?: [...{
 											key!:      string
 											operator!: string
-											values?:   [...string]
+											values?: [...string]
 										}]
 										matchLabels?: [string]: string
 									}
-									namespaces?:  [...string]
+									namespaces?: [...string]
 									topologyKey!: string
 								}]
 							}
 						}
 						automountServiceAccountToken?: bool
 						containers?: [...{
-							args?:    [...string]
+							args?: [...string]
 							command?: [...string]
 							env?: [...{
 								name!:  string
@@ -255,9 +257,7 @@ import (
 									}
 									resourceFieldRef?: {
 										containerName?: string
-										divisor?: matchN(>=1, [int, string]) &
-										(int |
-											=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+										divisor?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 										resource!: string
 									}
 									secretKeyRef?: {
@@ -289,8 +289,8 @@ import (
 											name!:  string
 											value!: string
 										}]
-										path?:   string
-										port!:   matchN(>=1, [int, string]) & (int | string)
+										path?: string
+										port!: matchN(>=1, [int, string]) & (int | string)
 										scheme?: string
 									}
 									sleep?: seconds!: int64 & int
@@ -307,8 +307,8 @@ import (
 											name!:  string
 											value!: string
 										}]
-										path?:   string
-										port!:   matchN(>=1, [int, string]) & (int | string)
+										path?: string
+										port!: matchN(>=1, [int, string]) & (int | string)
 										scheme?: string
 									}
 									sleep?: seconds!: int64 & int
@@ -332,8 +332,8 @@ import (
 										name!:  string
 										value!: string
 									}]
-									path?:   string
-									port!:   matchN(>=1, [int, string]) & (int | string)
+									path?: string
+									port!: matchN(>=1, [int, string]) & (int | string)
 									scheme?: string
 								}
 								initialDelaySeconds?: int32 & int
@@ -367,8 +367,8 @@ import (
 										name!:  string
 										value!: string
 									}]
-									path?:   string
-									port!:   matchN(>=1, [int, string]) & (int | string)
+									path?: string
+									port!: matchN(>=1, [int, string]) & (int | string)
 									scheme?: string
 								}
 								initialDelaySeconds?: int32 & int
@@ -390,19 +390,15 @@ import (
 									name!:    string
 									request?: string
 								}]
-								limits?: [string]: matchN(>=1, [int, string]) &
-								(int |
-									=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
-								requests?: [string]: matchN(>=1, [int, string]) &
-								(int |
-									=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+								limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+								requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 							}
 							restartPolicy?: string
 							restartPolicyRules?: [...{
 								action!: string
 								exitCodes?: {
 									operator!: string
-									values?:   [...int32 & int]
+									values?: [...int32 & int]
 								}
 							}]
 							securityContext?: {
@@ -412,7 +408,7 @@ import (
 									type!:             string
 								}
 								capabilities?: {
-									add?:  [...string]
+									add?: [...string]
 									drop?: [...string]
 								}
 								privileged?:             bool
@@ -451,8 +447,8 @@ import (
 										name!:  string
 										value!: string
 									}]
-									path?:   string
-									port!:   matchN(>=1, [int, string]) & (int | string)
+									path?: string
+									port!: matchN(>=1, [int, string]) & (int | string)
 									scheme?: string
 								}
 								initialDelaySeconds?: int32 & int
@@ -496,7 +492,7 @@ import (
 						dnsPolicy?:          string
 						enableServiceLinks?: bool
 						ephemeralContainers?: [...{
-							args?:    [...string]
+							args?: [...string]
 							command?: [...string]
 							env?: [...{
 								name!:  string
@@ -519,9 +515,7 @@ import (
 									}
 									resourceFieldRef?: {
 										containerName?: string
-										divisor?: matchN(>=1, [int, string]) &
-										(int |
-											=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+										divisor?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 										resource!: string
 									}
 									secretKeyRef?: {
@@ -553,8 +547,8 @@ import (
 											name!:  string
 											value!: string
 										}]
-										path?:   string
-										port!:   matchN(>=1, [int, string]) & (int | string)
+										path?: string
+										port!: matchN(>=1, [int, string]) & (int | string)
 										scheme?: string
 									}
 									sleep?: seconds!: int64 & int
@@ -571,8 +565,8 @@ import (
 											name!:  string
 											value!: string
 										}]
-										path?:   string
-										port!:   matchN(>=1, [int, string]) & (int | string)
+										path?: string
+										port!: matchN(>=1, [int, string]) & (int | string)
 										scheme?: string
 									}
 									sleep?: seconds!: int64 & int
@@ -596,8 +590,8 @@ import (
 										name!:  string
 										value!: string
 									}]
-									path?:   string
-									port!:   matchN(>=1, [int, string]) & (int | string)
+									path?: string
+									port!: matchN(>=1, [int, string]) & (int | string)
 									scheme?: string
 								}
 								initialDelaySeconds?: int32 & int
@@ -631,8 +625,8 @@ import (
 										name!:  string
 										value!: string
 									}]
-									path?:   string
-									port!:   matchN(>=1, [int, string]) & (int | string)
+									path?: string
+									port!: matchN(>=1, [int, string]) & (int | string)
 									scheme?: string
 								}
 								initialDelaySeconds?: int32 & int
@@ -654,19 +648,15 @@ import (
 									name!:    string
 									request?: string
 								}]
-								limits?: [string]: matchN(>=1, [int, string]) &
-								(int |
-									=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
-								requests?: [string]: matchN(>=1, [int, string]) &
-								(int |
-									=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+								limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+								requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 							}
 							restartPolicy?: string
 							restartPolicyRules?: [...{
 								action!: string
 								exitCodes?: {
 									operator!: string
-									values?:   [...int32 & int]
+									values?: [...int32 & int]
 								}
 							}]
 							securityContext?: {
@@ -676,7 +666,7 @@ import (
 									type!:             string
 								}
 								capabilities?: {
-									add?:  [...string]
+									add?: [...string]
 									drop?: [...string]
 								}
 								privileged?:             bool
@@ -715,8 +705,8 @@ import (
 										name!:  string
 										value!: string
 									}]
-									path?:   string
-									port!:   matchN(>=1, [int, string]) & (int | string)
+									path?: string
+									port!: matchN(>=1, [int, string]) & (int | string)
 									scheme?: string
 								}
 								initialDelaySeconds?: int32 & int
@@ -752,16 +742,18 @@ import (
 						}]
 						hostAliases?: [...{
 							hostnames?: [...string]
-							ip!:        string
+							ip!: string
 						}]
-						hostIPC?:          bool
-						hostNetwork?:      bool
-						hostPID?:          bool
-						hostUsers?:        bool
-						hostname?:         string
-						imagePullSecrets?: [...{name?: string}]
+						hostIPC?:     bool
+						hostNetwork?: bool
+						hostPID?:     bool
+						hostUsers?:   bool
+						hostname?:    string
+						imagePullSecrets?: [...{
+							name?: string
+						}]
 						initContainers?: [...{
-							args?:    [...string]
+							args?: [...string]
 							command?: [...string]
 							env?: [...{
 								name!:  string
@@ -784,9 +776,7 @@ import (
 									}
 									resourceFieldRef?: {
 										containerName?: string
-										divisor?: matchN(>=1, [int, string]) &
-										(int |
-											=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+										divisor?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 										resource!: string
 									}
 									secretKeyRef?: {
@@ -818,8 +808,8 @@ import (
 											name!:  string
 											value!: string
 										}]
-										path?:   string
-										port!:   matchN(>=1, [int, string]) & (int | string)
+										path?: string
+										port!: matchN(>=1, [int, string]) & (int | string)
 										scheme?: string
 									}
 									sleep?: seconds!: int64 & int
@@ -836,8 +826,8 @@ import (
 											name!:  string
 											value!: string
 										}]
-										path?:   string
-										port!:   matchN(>=1, [int, string]) & (int | string)
+										path?: string
+										port!: matchN(>=1, [int, string]) & (int | string)
 										scheme?: string
 									}
 									sleep?: seconds!: int64 & int
@@ -861,8 +851,8 @@ import (
 										name!:  string
 										value!: string
 									}]
-									path?:   string
-									port!:   matchN(>=1, [int, string]) & (int | string)
+									path?: string
+									port!: matchN(>=1, [int, string]) & (int | string)
 									scheme?: string
 								}
 								initialDelaySeconds?: int32 & int
@@ -896,8 +886,8 @@ import (
 										name!:  string
 										value!: string
 									}]
-									path?:   string
-									port!:   matchN(>=1, [int, string]) & (int | string)
+									path?: string
+									port!: matchN(>=1, [int, string]) & (int | string)
 									scheme?: string
 								}
 								initialDelaySeconds?: int32 & int
@@ -919,19 +909,15 @@ import (
 									name!:    string
 									request?: string
 								}]
-								limits?: [string]: matchN(>=1, [int, string]) &
-								(int |
-									=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
-								requests?: [string]: matchN(>=1, [int, string]) &
-								(int |
-									=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+								limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+								requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 							}
 							restartPolicy?: string
 							restartPolicyRules?: [...{
 								action!: string
 								exitCodes?: {
 									operator!: string
-									values?:   [...int32 & int]
+									values?: [...int32 & int]
 								}
 							}]
 							securityContext?: {
@@ -941,7 +927,7 @@ import (
 									type!:             string
 								}
 								capabilities?: {
-									add?:  [...string]
+									add?: [...string]
 									drop?: [...string]
 								}
 								privileged?:             bool
@@ -980,8 +966,8 @@ import (
 										name!:  string
 										value!: string
 									}]
-									path?:   string
-									port!:   matchN(>=1, [int, string]) & (int | string)
+									path?: string
+									port!: matchN(>=1, [int, string]) & (int | string)
 									scheme?: string
 								}
 								initialDelaySeconds?: int32 & int
@@ -1017,16 +1003,16 @@ import (
 						nodeName?: string
 						nodeSelector?: [string]: string
 						os?: name!:              string
-						overhead?: [string]: matchN(>=1, [int, string]) &
-						(int |
-							=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+						overhead?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 						preemptionPolicy?:  string
 						priority?:          int32 & int
 						priorityClassName?: string
-						readinessGates?:    [...{conditionType!: string}]
-						restartPolicy?:     string
-						runtimeClassName?:  string
-						schedulerName?:     string
+						readinessGates?: [...{
+							conditionType!: string
+						}]
+						restartPolicy?:    string
+						runtimeClassName?: string
+						schedulerName?:    string
 						securityContext?: {
 							appArmorProfile?: {
 								localhostProfile?: string
@@ -1048,7 +1034,7 @@ import (
 								localhostProfile?: string
 								type!:             string
 							}
-							supplementalGroups?:       [...int64 & int]
+							supplementalGroups?: [...int64 & int]
 							supplementalGroupsPolicy?: string
 							sysctls?: [...{
 								name!:  string
@@ -1079,11 +1065,11 @@ import (
 								matchExpressions?: [...{
 									key!:      string
 									operator!: string
-									values?:   [...string]
+									values?: [...string]
 								}]
 								matchLabels?: [string]: string
 							}
-							matchLabelKeys?:     [...string]
+							matchLabelKeys?: [...string]
 							maxSkew!:            int32 & int
 							minDomains?:         int32 & int
 							nodeAffinityPolicy?: string
@@ -1112,7 +1098,7 @@ import (
 								shareName!:  string
 							}
 							cephfs?: {
-								monitors!:   [...string]
+								monitors!: [...string]
 								path?:       string
 								readOnly?:   bool
 								secretFile?: string
@@ -1153,18 +1139,14 @@ import (
 									path!: string
 									resourceFieldRef?: {
 										containerName?: string
-										divisor?: matchN(>=1, [int, string]) &
-										(int |
-											=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+										divisor?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 										resource!: string
 									}
 								}]
 							}
 							emptyDir?: {
 								medium?: string
-								sizeLimit?: matchN(>=1, [int, string]) &
-								(int |
-									=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+								sizeLimit?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 							}
 							ephemeral?: volumeClaimTemplate?: {
 								metadata?: {}
@@ -1182,18 +1164,14 @@ import (
 										namespace?: string
 									}
 									resources?: {
-										limits?: [string]: matchN(>=1, [int, string]) &
-										(int |
-											=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
-										requests?: [string]: matchN(>=1, [int, string]) &
-										(int |
-											=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+										limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+										requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 									}
 									selector?: {
 										matchExpressions?: [...{
 											key!:      string
 											operator!: string
-											values?:   [...string]
+											values?: [...string]
 										}]
 										matchLabels?: [string]: string
 									}
@@ -1204,11 +1182,11 @@ import (
 								}
 							}
 							fc?: {
-								fsType?:     string
-								lun?:        int32 & int
-								readOnly?:   bool
+								fsType?:   string
+								lun?:      int32 & int
+								readOnly?: bool
 								targetWWNs?: [...string]
-								wwids?:      [...string]
+								wwids?: [...string]
 							}
 							flexVolume?: {
 								driver!: string
@@ -1253,8 +1231,8 @@ import (
 								iqn!:               string
 								iscsiInterface?:    string
 								lun!:               int32 & int
-								portals?:           [...string]
-								readOnly?:          bool
+								portals?: [...string]
+								readOnly?: bool
 								secretRef?: name?: string
 								targetPortal!: string
 							}
@@ -1285,7 +1263,7 @@ import (
 											matchExpressions?: [...{
 												key!:      string
 												operator!: string
-												values?:   [...string]
+												values?: [...string]
 											}]
 											matchLabels?: [string]: string
 										}
@@ -1312,9 +1290,7 @@ import (
 										path!: string
 										resourceFieldRef?: {
 											containerName?: string
-											divisor?: matchN(>=1, [int, string]) &
-											(int |
-												=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+											divisor?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 											resource!: string
 										}
 									}]
@@ -1352,9 +1328,9 @@ import (
 								volume!:   string
 							}
 							rbd?: {
-								fsType?:   string
-								image!:    string
-								keyring?:  string
+								fsType?:  string
+								image!:   string
+								keyring?: string
 								monitors!: [...string]
 								pool?:     string
 								readOnly?: bool
@@ -1549,12 +1525,8 @@ import (
 				//
 				// Support: Core
 				hostnames?: list.MaxItems(16) & [...strings.MaxRunes(
-					253,
-				) &
-				strings.MinRunes(
-					1,
-				) &
-				=~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"]
+					253) & strings.MinRunes(
+					1) & =~"^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"]
 
 				// ParentRefs references the resources (usually Gateways) that a Route wants
 				// to be attached to. Note that the referenced parent resource needs to
@@ -1663,9 +1635,7 @@ import (
 					//
 					// Support: Core
 					group?: strings.MaxRunes(
-						253,
-					) &
-					=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Kind is kind of the referent.
 					//
@@ -1676,21 +1646,15 @@ import (
 					//
 					// Support for other resources is Implementation-Specific.
 					kind?: strings.MaxRunes(
-						63,
-					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+						63) & strings.MinRunes(
+						1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 					// Name is the name of the referent.
 					//
 					// Support: Core
 					name!: strings.MaxRunes(
-						253,
-					) & strings.MinRunes(
-						1,
-					)
+						253) & strings.MinRunes(
+						1)
 
 					// Namespace is the namespace of the referent. When unspecified, this refers
 					// to the local namespace of the Route.
@@ -1715,12 +1679,8 @@ import (
 					//
 					// Support: Core
 					namespace?: strings.MaxRunes(
-						63,
-					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+							63) & strings.MinRunes(
+							1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 					// Port is the network port this Route targets. It can be interpreted
 					// differently based on the type of parent resource.
@@ -1779,12 +1739,8 @@ import (
 					//
 					// Support: Core
 					sectionName?: strings.MaxRunes(
-						253,
-					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							253) & strings.MinRunes(
+							1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 				}]
 
 				// Rules are a list of HTTP matchers, filters and actions.
@@ -1792,7 +1748,7 @@ import (
 				// <gateway:experimental:validation:XValidation:message="Rule name must be
 				// unique within the route",rule="self.all(l1, !has(l1.name) ||
 				// self.exists_one(l2, has(l2.name) && l1.name == l2.name))">
-				rules?: list.MaxItems(16) & list.MinItems(1) & [...{
+				rules?: list.MaxItems(16) & [...{
 					// BackendRefs defines the backend(s) where matching requests should be
 					// sent.
 					//
@@ -1892,12 +1848,8 @@ import (
 								//
 								// Support: Extended
 								allowHeaders?: list.MaxItems(64) & [...strings.MaxRunes(
-									256,
-								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"]
+									256) & strings.MinRunes(
+									1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"]
 
 								// AllowMethods indicates which HTTP methods are supported for accessing the
 								// requested resource.
@@ -1939,18 +1891,7 @@ import (
 								// the gateway must omit the `Access-Control-Allow-Methods` response header.
 								//
 								// Support: Extended
-								allowMethods?: list.MaxItems(9) & [
-									..."GET" |
-										"HEAD" |
-										"POST" |
-										"PUT" |
-										"DELETE" |
-										"CONNECT" |
-										"OPTIONS" |
-										"TRACE" |
-										"PATCH" |
-										"*",
-								]
+								allowMethods?: list.MaxItems(9) & [..."GET" | "HEAD" | "POST" | "PUT" | "DELETE" | "CONNECT" | "OPTIONS" | "TRACE" | "PATCH" | "*"]
 
 								// AllowOrigins indicates whether the response can be shared with requested
 								// resource from the given `Origin`.
@@ -2011,12 +1952,8 @@ import (
 								//
 								// Support: Extended
 								allowOrigins?: list.MaxItems(64) & [...strings.MaxRunes(
-									253,
-								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"(^\\*$)|(^(http(s)?):\\/\\/(((\\*\\.)?([a-zA-Z0-9\\-]+\\.)*[a-zA-Z0-9-]+|\\*)(:([0-9]{1,5}))?)$)"]
+									253) & strings.MinRunes(
+									1) & =~"(^\\*$)|(^(http(s)?):\\/\\/(((\\*\\.)?([a-zA-Z0-9\\-]+\\.)*[a-zA-Z0-9-]+|\\*)(:([0-9]{1,5}))?)$)"]
 
 								// ExposeHeaders indicates which HTTP response headers can be exposed
 								// to client-side scripts in response to a cross-origin request.
@@ -2056,12 +1993,8 @@ import (
 								//
 								// Support: Extended
 								exposeHeaders?: list.MaxItems(64) & [...strings.MaxRunes(
-									256,
-								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"]
+									256) & strings.MinRunes(
+									1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"]
 
 								// MaxAge indicates the duration (in seconds) for the client to cache the
 								// results of a "preflight" request.
@@ -2090,25 +2023,17 @@ import (
 								// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 								// When unspecified or empty string, core API group is inferred.
 								group!: strings.MaxRunes(
-									253,
-								) &
-								=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// Kind is kind of the referent. For example "HTTPRoute" or "Service".
 								kind!: strings.MaxRunes(
-									63,
-								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+									63) & strings.MinRunes(
+									1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 								// Name is the name of the referent.
 								name!: strings.MaxRunes(
-									253,
-								) & strings.MinRunes(
-									1,
-								)
+									253) & strings.MinRunes(
+									1)
 							}
 
 							// ExternalAuth configures settings related to sending request details
@@ -2135,9 +2060,7 @@ import (
 									// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 									// When unspecified or empty string, core API group is inferred.
 									group?: strings.MaxRunes(
-										253,
-									) &
-									=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+										253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 									// Kind is the Kubernetes resource kind of the referent. For example
 									// "Service".
@@ -2154,19 +2077,13 @@ import (
 									//
 									// Support: Implementation-specific (Services with type ExternalName)
 									kind?: strings.MaxRunes(
-										63,
-									) &
-									strings.MinRunes(
-										1,
-									) &
-									=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+										63) & strings.MinRunes(
+										1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 									// Name is the name of the referent.
 									name!: strings.MaxRunes(
-										253,
-									) & strings.MinRunes(
-										1,
-									)
+										253) & strings.MinRunes(
+										1)
 
 									// Namespace is the namespace of the backend. When unspecified, the local
 									// namespace is inferred.
@@ -2178,12 +2095,8 @@ import (
 									//
 									// Support: Core
 									namespace?: strings.MaxRunes(
-										63,
-									) &
-									strings.MinRunes(
-										1,
-									) &
-									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+											63) & strings.MinRunes(
+											1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 									// Port specifies the destination port number to use for this resource.
 									// Port is required when the referent is a Kubernetes Service. In this
@@ -2284,9 +2197,7 @@ import (
 									// Even with the validation, implementations MUST sanitize this input before using it
 									// directly.
 									path?: strings.MaxRunes(
-										1024,
-									) &
-									=~"^(?:[-A-Za-z0-9/._~!$&'()*+,;=:@]|[%][0-9a-fA-F]{2})+$"
+										1024) & =~"^(?:[-A-Za-z0-9/._~!$&'()*+,;=:@]|[%][0-9a-fA-F]{2})+$"
 								}
 
 								// ExternalAuthProtocol describes which protocol to use when communicating with an
@@ -2338,12 +2249,8 @@ import (
 									// case-insensitivity of header names, "foo" and "Foo" are considered
 									// equivalent.
 									name!: strings.MaxRunes(
-										256,
-									) &
-									strings.MinRunes(
-										1,
-									) &
-									=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+										256) & strings.MinRunes(
+										1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 									// Value is the value of HTTP Header to be matched.
 									// <gateway:experimental:description>
@@ -2353,10 +2260,8 @@ import (
 									//
 									// <gateway:experimental:validation:Pattern=`^[!-~]+([\t ]?[!-~]+)*$`>
 									value!: strings.MaxRunes(
-										4096,
-									) & strings.MinRunes(
-										1,
-									)
+										4096) & strings.MinRunes(
+										1)
 								}]
 
 								// Remove the given header(s) from the HTTP request before the action. The
@@ -2403,12 +2308,8 @@ import (
 									// case-insensitivity of header names, "foo" and "Foo" are considered
 									// equivalent.
 									name!: strings.MaxRunes(
-										256,
-									) &
-									strings.MinRunes(
-										1,
-									) &
-									=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+										256) & strings.MinRunes(
+										1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 									// Value is the value of HTTP Header to be matched.
 									// <gateway:experimental:description>
@@ -2418,10 +2319,8 @@ import (
 									//
 									// <gateway:experimental:validation:Pattern=`^[!-~]+([\t ]?[!-~]+)*$`>
 									value!: strings.MaxRunes(
-										4096,
-									) & strings.MinRunes(
-										1,
-									)
+										4096) & strings.MinRunes(
+										1)
 								}]
 							}
 
@@ -2466,9 +2365,7 @@ import (
 									// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 									// When unspecified or empty string, core API group is inferred.
 									group?: strings.MaxRunes(
-										253,
-									) &
-									=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+										253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 									// Kind is the Kubernetes resource kind of the referent. For example
 									// "Service".
@@ -2485,19 +2382,13 @@ import (
 									//
 									// Support: Implementation-specific (Services with type ExternalName)
 									kind?: strings.MaxRunes(
-										63,
-									) &
-									strings.MinRunes(
-										1,
-									) &
-									=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+										63) & strings.MinRunes(
+										1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 									// Name is the name of the referent.
 									name!: strings.MaxRunes(
-										253,
-									) & strings.MinRunes(
-										1,
-									)
+										253) & strings.MinRunes(
+										1)
 
 									// Namespace is the namespace of the backend. When unspecified, the local
 									// namespace is inferred.
@@ -2509,12 +2400,8 @@ import (
 									//
 									// Support: Core
 									namespace?: strings.MaxRunes(
-										63,
-									) &
-									strings.MinRunes(
-										1,
-									) &
-									=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+											63) & strings.MinRunes(
+											1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 									// Port specifies the destination port number to use for this resource.
 									// Port is required when the referent is a Kubernetes Service. In this
@@ -2554,12 +2441,8 @@ import (
 								//
 								// Support: Core
 								hostname?: strings.MaxRunes(
-									253,
-								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+										253) & strings.MinRunes(
+										1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// Path defines parameters used to modify the path of the incoming request.
 								// The modified path is then used to construct the `Location` header. When
@@ -2570,8 +2453,7 @@ import (
 									// ReplaceFullPath specifies the value with which to replace the full path
 									// of a request during a rewrite or redirect.
 									replaceFullPath?: strings.MaxRunes(
-										1024,
-									)
+												1024)
 
 									// ReplacePrefixMatch specifies the value with which to replace the prefix
 									// match of a request during a rewrite or redirect. For example, a request
@@ -2590,8 +2472,7 @@ import (
 									//
 									// Request Path | Prefix Match | Replace Prefix | Modified Path
 									replacePrefixMatch?: strings.MaxRunes(
-										1024,
-									)
+												1024)
 
 									// Type defines the type of path modifier. Additional types may be
 									// added in a future release of the API.
@@ -2655,7 +2536,7 @@ import (
 								// Reason of `UnsupportedValue`.
 								//
 								// Support: Core
-								statusCode?: (==301 | ==302 | ==303 | ==307 | ==308) & int
+								statusCode?: (301 | 302 | 303 | 307 | 308) & int
 							}
 
 							// ResponseHeaderModifier defines a schema for a filter that modifies response
@@ -2689,12 +2570,8 @@ import (
 									// case-insensitivity of header names, "foo" and "Foo" are considered
 									// equivalent.
 									name!: strings.MaxRunes(
-										256,
-									) &
-									strings.MinRunes(
-										1,
-									) &
-									=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+										256) & strings.MinRunes(
+										1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 									// Value is the value of HTTP Header to be matched.
 									// <gateway:experimental:description>
@@ -2704,10 +2581,8 @@ import (
 									//
 									// <gateway:experimental:validation:Pattern=`^[!-~]+([\t ]?[!-~]+)*$`>
 									value!: strings.MaxRunes(
-										4096,
-									) & strings.MinRunes(
-										1,
-									)
+										4096) & strings.MinRunes(
+										1)
 								}]
 
 								// Remove the given header(s) from the HTTP request before the action. The
@@ -2754,12 +2629,8 @@ import (
 									// case-insensitivity of header names, "foo" and "Foo" are considered
 									// equivalent.
 									name!: strings.MaxRunes(
-										256,
-									) &
-									strings.MinRunes(
-										1,
-									) &
-									=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+										256) & strings.MinRunes(
+										1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 									// Value is the value of HTTP Header to be matched.
 									// <gateway:experimental:description>
@@ -2769,10 +2640,8 @@ import (
 									//
 									// <gateway:experimental:validation:Pattern=`^[!-~]+([\t ]?[!-~]+)*$`>
 									value!: strings.MaxRunes(
-										4096,
-									) & strings.MinRunes(
-										1,
-									)
+										4096) & strings.MinRunes(
+										1)
 								}]
 							}
 
@@ -2810,13 +2679,7 @@ import (
 							// Reason of `UnsupportedValue`.
 							//
 							// <gateway:experimental:validation:Enum=RequestHeaderModifier;ResponseHeaderModifier;RequestMirror;RequestRedirect;URLRewrite;ExtensionRef;CORS;ExternalAuth>
-							type!: "RequestHeaderModifier" |
-								"ResponseHeaderModifier" |
-								"RequestMirror" |
-								"RequestRedirect" |
-								"URLRewrite" |
-								"ExtensionRef" |
-								"CORS"
+							type!: "RequestHeaderModifier" | "ResponseHeaderModifier" | "RequestMirror" | "RequestRedirect" | "URLRewrite" | "ExtensionRef" | "CORS"
 
 							// URLRewrite defines a schema for a filter that modifies a request during forwarding.
 							//
@@ -2827,12 +2690,8 @@ import (
 								//
 								// Support: Extended
 								hostname?: strings.MaxRunes(
-									253,
-								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+										253) & strings.MinRunes(
+										1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// Path defines a path rewrite.
 								//
@@ -2841,8 +2700,7 @@ import (
 									// ReplaceFullPath specifies the value with which to replace the full path
 									// of a request during a rewrite or redirect.
 									replaceFullPath?: strings.MaxRunes(
-										1024,
-									)
+												1024)
 
 									// ReplacePrefixMatch specifies the value with which to replace the prefix
 									// match of a request during a rewrite or redirect. For example, a request
@@ -2861,8 +2719,7 @@ import (
 									//
 									// Request Path | Prefix Match | Replace Prefix | Modified Path
 									replacePrefixMatch?: strings.MaxRunes(
-										1024,
-									)
+												1024)
 
 									// Type defines the type of path modifier. Additional types may be
 									// added in a future release of the API.
@@ -2881,9 +2738,7 @@ import (
 						// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 						// When unspecified or empty string, core API group is inferred.
 						group?: strings.MaxRunes(
-							253,
-						) &
-						=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+							253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 						// Kind is the Kubernetes resource kind of the referent. For example
 						// "Service".
@@ -2900,19 +2755,13 @@ import (
 						//
 						// Support: Implementation-specific (Services with type ExternalName)
 						kind?: strings.MaxRunes(
-							63,
-						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+							63) & strings.MinRunes(
+							1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 						// Name is the name of the referent.
 						name!: strings.MaxRunes(
-							253,
-						) & strings.MinRunes(
-							1,
-						)
+							253) & strings.MinRunes(
+							1)
 
 						// Namespace is the namespace of the backend. When unspecified, the local
 						// namespace is inferred.
@@ -2924,12 +2773,8 @@ import (
 						//
 						// Support: Core
 						namespace?: strings.MaxRunes(
-							63,
-						) &
-						strings.MinRunes(
-							1,
-						) &
-						=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+								63) & strings.MinRunes(
+								1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 						// Port specifies the destination port number to use for this resource.
 						// Port is required when the referent is a Kubernetes Service. In this
@@ -3048,12 +2893,8 @@ import (
 							//
 							// Support: Extended
 							allowHeaders?: list.MaxItems(64) & [...strings.MaxRunes(
-								256,
-							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"]
+								256) & strings.MinRunes(
+								1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"]
 
 							// AllowMethods indicates which HTTP methods are supported for accessing the
 							// requested resource.
@@ -3095,18 +2936,7 @@ import (
 							// the gateway must omit the `Access-Control-Allow-Methods` response header.
 							//
 							// Support: Extended
-							allowMethods?: list.MaxItems(9) & [
-								..."GET" |
-									"HEAD" |
-									"POST" |
-									"PUT" |
-									"DELETE" |
-									"CONNECT" |
-									"OPTIONS" |
-									"TRACE" |
-									"PATCH" |
-									"*",
-							]
+							allowMethods?: list.MaxItems(9) & [..."GET" | "HEAD" | "POST" | "PUT" | "DELETE" | "CONNECT" | "OPTIONS" | "TRACE" | "PATCH" | "*"]
 
 							// AllowOrigins indicates whether the response can be shared with requested
 							// resource from the given `Origin`.
@@ -3167,12 +2997,8 @@ import (
 							//
 							// Support: Extended
 							allowOrigins?: list.MaxItems(64) & [...strings.MaxRunes(
-								253,
-							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"(^\\*$)|(^(http(s)?):\\/\\/(((\\*\\.)?([a-zA-Z0-9\\-]+\\.)*[a-zA-Z0-9-]+|\\*)(:([0-9]{1,5}))?)$)"]
+								253) & strings.MinRunes(
+								1) & =~"(^\\*$)|(^(http(s)?):\\/\\/(((\\*\\.)?([a-zA-Z0-9\\-]+\\.)*[a-zA-Z0-9-]+|\\*)(:([0-9]{1,5}))?)$)"]
 
 							// ExposeHeaders indicates which HTTP response headers can be exposed
 							// to client-side scripts in response to a cross-origin request.
@@ -3212,12 +3038,8 @@ import (
 							//
 							// Support: Extended
 							exposeHeaders?: list.MaxItems(64) & [...strings.MaxRunes(
-								256,
-							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"]
+								256) & strings.MinRunes(
+								1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"]
 
 							// MaxAge indicates the duration (in seconds) for the client to cache the
 							// results of a "preflight" request.
@@ -3246,25 +3068,17 @@ import (
 							// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 							// When unspecified or empty string, core API group is inferred.
 							group!: strings.MaxRunes(
-								253,
-							) &
-							=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+								253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Kind is kind of the referent. For example "HTTPRoute" or "Service".
 							kind!: strings.MaxRunes(
-								63,
-							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+								63) & strings.MinRunes(
+								1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 							// Name is the name of the referent.
 							name!: strings.MaxRunes(
-								253,
-							) & strings.MinRunes(
-								1,
-							)
+								253) & strings.MinRunes(
+								1)
 						}
 
 						// ExternalAuth configures settings related to sending request details
@@ -3291,9 +3105,7 @@ import (
 								// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 								// When unspecified or empty string, core API group is inferred.
 								group?: strings.MaxRunes(
-									253,
-								) &
-								=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// Kind is the Kubernetes resource kind of the referent. For example
 								// "Service".
@@ -3310,19 +3122,13 @@ import (
 								//
 								// Support: Implementation-specific (Services with type ExternalName)
 								kind?: strings.MaxRunes(
-									63,
-								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+									63) & strings.MinRunes(
+									1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 								// Name is the name of the referent.
 								name!: strings.MaxRunes(
-									253,
-								) & strings.MinRunes(
-									1,
-								)
+									253) & strings.MinRunes(
+									1)
 
 								// Namespace is the namespace of the backend. When unspecified, the local
 								// namespace is inferred.
@@ -3334,12 +3140,8 @@ import (
 								//
 								// Support: Core
 								namespace?: strings.MaxRunes(
-									63,
-								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+										63) & strings.MinRunes(
+										1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 								// Port specifies the destination port number to use for this resource.
 								// Port is required when the referent is a Kubernetes Service. In this
@@ -3440,9 +3242,7 @@ import (
 								// Even with the validation, implementations MUST sanitize this input before using it
 								// directly.
 								path?: strings.MaxRunes(
-									1024,
-								) &
-								=~"^(?:[-A-Za-z0-9/._~!$&'()*+,;=:@]|[%][0-9a-fA-F]{2})+$"
+									1024) & =~"^(?:[-A-Za-z0-9/._~!$&'()*+,;=:@]|[%][0-9a-fA-F]{2})+$"
 							}
 
 							// ExternalAuthProtocol describes which protocol to use when communicating with an
@@ -3494,12 +3294,8 @@ import (
 								// case-insensitivity of header names, "foo" and "Foo" are considered
 								// equivalent.
 								name!: strings.MaxRunes(
-									256,
-								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+									256) & strings.MinRunes(
+									1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 								// Value is the value of HTTP Header to be matched.
 								// <gateway:experimental:description>
@@ -3509,10 +3305,8 @@ import (
 								//
 								// <gateway:experimental:validation:Pattern=`^[!-~]+([\t ]?[!-~]+)*$`>
 								value!: strings.MaxRunes(
-									4096,
-								) & strings.MinRunes(
-									1,
-								)
+									4096) & strings.MinRunes(
+									1)
 							}]
 
 							// Remove the given header(s) from the HTTP request before the action. The
@@ -3559,12 +3353,8 @@ import (
 								// case-insensitivity of header names, "foo" and "Foo" are considered
 								// equivalent.
 								name!: strings.MaxRunes(
-									256,
-								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+									256) & strings.MinRunes(
+									1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 								// Value is the value of HTTP Header to be matched.
 								// <gateway:experimental:description>
@@ -3574,10 +3364,8 @@ import (
 								//
 								// <gateway:experimental:validation:Pattern=`^[!-~]+([\t ]?[!-~]+)*$`>
 								value!: strings.MaxRunes(
-									4096,
-								) & strings.MinRunes(
-									1,
-								)
+									4096) & strings.MinRunes(
+									1)
 							}]
 						}
 
@@ -3622,9 +3410,7 @@ import (
 								// Group is the group of the referent. For example, "gateway.networking.k8s.io".
 								// When unspecified or empty string, core API group is inferred.
 								group?: strings.MaxRunes(
-									253,
-								) &
-								=~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									253) & =~"^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 								// Kind is the Kubernetes resource kind of the referent. For example
 								// "Service".
@@ -3641,19 +3427,13 @@ import (
 								//
 								// Support: Implementation-specific (Services with type ExternalName)
 								kind?: strings.MaxRunes(
-									63,
-								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
+									63) & strings.MinRunes(
+									1) & =~"^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$"
 
 								// Name is the name of the referent.
 								name!: strings.MaxRunes(
-									253,
-								) & strings.MinRunes(
-									1,
-								)
+									253) & strings.MinRunes(
+									1)
 
 								// Namespace is the namespace of the backend. When unspecified, the local
 								// namespace is inferred.
@@ -3665,12 +3445,8 @@ import (
 								//
 								// Support: Core
 								namespace?: strings.MaxRunes(
-									63,
-								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
+										63) & strings.MinRunes(
+										1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?$"
 
 								// Port specifies the destination port number to use for this resource.
 								// Port is required when the referent is a Kubernetes Service. In this
@@ -3710,12 +3486,8 @@ import (
 							//
 							// Support: Core
 							hostname?: strings.MaxRunes(
-								253,
-							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									253) & strings.MinRunes(
+									1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Path defines parameters used to modify the path of the incoming request.
 							// The modified path is then used to construct the `Location` header. When
@@ -3726,8 +3498,7 @@ import (
 								// ReplaceFullPath specifies the value with which to replace the full path
 								// of a request during a rewrite or redirect.
 								replaceFullPath?: strings.MaxRunes(
-									1024,
-								)
+											1024)
 
 								// ReplacePrefixMatch specifies the value with which to replace the prefix
 								// match of a request during a rewrite or redirect. For example, a request
@@ -3746,8 +3517,7 @@ import (
 								//
 								// Request Path | Prefix Match | Replace Prefix | Modified Path
 								replacePrefixMatch?: strings.MaxRunes(
-									1024,
-								)
+											1024)
 
 								// Type defines the type of path modifier. Additional types may be
 								// added in a future release of the API.
@@ -3811,7 +3581,7 @@ import (
 							// Reason of `UnsupportedValue`.
 							//
 							// Support: Core
-							statusCode?: (==301 | ==302 | ==303 | ==307 | ==308) & int
+							statusCode?: (301 | 302 | 303 | 307 | 308) & int
 						}
 
 						// ResponseHeaderModifier defines a schema for a filter that modifies response
@@ -3845,12 +3615,8 @@ import (
 								// case-insensitivity of header names, "foo" and "Foo" are considered
 								// equivalent.
 								name!: strings.MaxRunes(
-									256,
-								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+									256) & strings.MinRunes(
+									1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 								// Value is the value of HTTP Header to be matched.
 								// <gateway:experimental:description>
@@ -3860,10 +3626,8 @@ import (
 								//
 								// <gateway:experimental:validation:Pattern=`^[!-~]+([\t ]?[!-~]+)*$`>
 								value!: strings.MaxRunes(
-									4096,
-								) & strings.MinRunes(
-									1,
-								)
+									4096) & strings.MinRunes(
+									1)
 							}]
 
 							// Remove the given header(s) from the HTTP request before the action. The
@@ -3910,12 +3674,8 @@ import (
 								// case-insensitivity of header names, "foo" and "Foo" are considered
 								// equivalent.
 								name!: strings.MaxRunes(
-									256,
-								) &
-								strings.MinRunes(
-									1,
-								) &
-								=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+									256) & strings.MinRunes(
+									1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 								// Value is the value of HTTP Header to be matched.
 								// <gateway:experimental:description>
@@ -3925,10 +3685,8 @@ import (
 								//
 								// <gateway:experimental:validation:Pattern=`^[!-~]+([\t ]?[!-~]+)*$`>
 								value!: strings.MaxRunes(
-									4096,
-								) & strings.MinRunes(
-									1,
-								)
+									4096) & strings.MinRunes(
+									1)
 							}]
 						}
 
@@ -3966,13 +3724,7 @@ import (
 						// Reason of `UnsupportedValue`.
 						//
 						// <gateway:experimental:validation:Enum=RequestHeaderModifier;ResponseHeaderModifier;RequestMirror;RequestRedirect;URLRewrite;ExtensionRef;CORS;ExternalAuth>
-						type!: "RequestHeaderModifier" |
-							"ResponseHeaderModifier" |
-							"RequestMirror" |
-							"RequestRedirect" |
-							"URLRewrite" |
-							"ExtensionRef" |
-							"CORS"
+						type!: "RequestHeaderModifier" | "ResponseHeaderModifier" | "RequestMirror" | "RequestRedirect" | "URLRewrite" | "ExtensionRef" | "CORS"
 
 						// URLRewrite defines a schema for a filter that modifies a request during forwarding.
 						//
@@ -3983,12 +3735,8 @@ import (
 							//
 							// Support: Extended
 							hostname?: strings.MaxRunes(
-								253,
-							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+									253) & strings.MinRunes(
+									1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 							// Path defines a path rewrite.
 							//
@@ -3997,8 +3745,7 @@ import (
 								// ReplaceFullPath specifies the value with which to replace the full path
 								// of a request during a rewrite or redirect.
 								replaceFullPath?: strings.MaxRunes(
-									1024,
-								)
+											1024)
 
 								// ReplacePrefixMatch specifies the value with which to replace the prefix
 								// match of a request during a rewrite or redirect. For example, a request
@@ -4017,8 +3764,7 @@ import (
 								//
 								// Request Path | Prefix Match | Replace Prefix | Modified Path
 								replacePrefixMatch?: strings.MaxRunes(
-									1024,
-								)
+											1024)
 
 								// Type defines the type of path modifier. Additional types may be
 								// added in a future release of the API.
@@ -4110,12 +3856,8 @@ import (
 							// https://www.rfc-editor.org/rfc/rfc7230.html#section-3.2.2 regarding
 							// processing a repeated header, with special handling for "Set-Cookie".
 							name!: strings.MaxRunes(
-								256,
-							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+								256) & strings.MinRunes(
+								1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 							// Type specifies how to match against the value of the header.
 							//
@@ -4137,10 +3879,8 @@ import (
 							//
 							// <gateway:experimental:validation:Pattern=`^[!-~]+([\t ]?[!-~]+)*$`>
 							value!: strings.MaxRunes(
-								4096,
-							) & strings.MinRunes(
-								1,
-							)
+								4096) & strings.MinRunes(
+								1)
 						}]
 
 						// Method specifies HTTP method matcher.
@@ -4162,8 +3902,7 @@ import (
 
 							// Value of the HTTP path to match against.
 							value?: strings.MaxRunes(
-								1024,
-							)
+								1024)
 						}
 
 						// QueryParams specifies HTTP query parameter matchers. Multiple match
@@ -4190,12 +3929,8 @@ import (
 							// Users SHOULD NOT route traffic based on repeated query params to guard
 							// themselves against potential differences in the implementations.
 							name!: strings.MaxRunes(
-								256,
-							) &
-							strings.MinRunes(
-								1,
-							) &
-							=~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
+								256) & strings.MinRunes(
+								1) & =~"^[A-Za-z0-9!#$%&'*+\\-.^_\\x60|~]+$"
 
 							// Type specifies how to match against the value of the query parameter.
 							//
@@ -4211,10 +3946,8 @@ import (
 
 							// Value is the value of HTTP query param to be matched.
 							value!: strings.MaxRunes(
-								1024,
-							) & strings.MinRunes(
-								1,
-							)
+								1024) & strings.MinRunes(
+								1)
 						}]
 					}]
 
@@ -4222,12 +3955,8 @@ import (
 					//
 					// Support: Extended
 					name?: strings.MaxRunes(
-						253,
-					) &
-					strings.MinRunes(
-						1,
-					) &
-					=~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
+						253) & strings.MinRunes(
+						1) & =~"^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$"
 
 					// Retry defines the configuration for when to retry an HTTP request.
 					//
@@ -4340,8 +4069,7 @@ import (
 						//
 						// Support: Implementation-specific
 						sessionName?: strings.MaxRunes(
-							128,
-						)
+								128)
 
 						// Type defines the type of session persistence such as through
 						// the use of a header or cookie. Defaults to cookie based session
@@ -4402,7 +4130,7 @@ import (
 						// Support: Extended
 						request?: =~"^([0-9]{1,5}(h|m|s|ms)){1,4}$"
 					}
-				}]
+				}] & [_, ...]
 
 				// UseDefaultGateways indicates the default Gateway scope to use for this
 				// Route. If unset (the default) or set to None, the Route will not be
@@ -4702,17 +4430,13 @@ import (
 
 					// Limits describes the maximum amount of compute resources allowed.
 					// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-					limits?: [string]: matchN(>=1, [int, string]) &
-					(int |
-						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// Requests describes the minimum amount of compute resources required.
 					// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 					// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 					// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-					requests?: [string]: matchN(>=1, [int, string]) &
-					(int |
-						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 				}
 
 				// A label selector is a label query over a set of resources. The result of matchLabels and
@@ -4770,8 +4494,7 @@ import (
 
 					// name of the service/target that is being referred to. e.g. name of the service
 					name!: strings.MinRunes(
-						1,
-					)
+						1)
 
 					// weight as an integer between 0 and 256, default 100, that specifies the target's relative weight
 					// against other target reference objects. 0 suppresses requests to this backend.
@@ -4860,8 +4583,7 @@ import (
 
 					// name of the service/target that is being referred to. e.g. name of the service
 					name!: strings.MinRunes(
-						1,
-					)
+						1)
 
 					// weight as an integer between 0 and 256, default 100, that specifies the target's relative weight
 					// against other target reference objects. 0 suppresses requests to this backend.
@@ -5239,7 +4961,7 @@ import (
 
 	// GrafanaStatus defines the observed state of Grafana
 	status?: {
-		adminUrl?:        string
+		adminUrl?: string
 		alertRuleGroups?: [...string]
 		conditions?: [...{
 			// lastTransitionTime is the last time the condition transitioned from one status to another.
@@ -5250,8 +4972,7 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message!: strings.MaxRunes(
-				32768,
-			)
+					32768)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -5266,50 +4987,46 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-				1024,
-			) &
-			strings.MinRunes(
-				1,
-			) &
-			=~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
+					1024) & strings.MinRunes(
+					1) & =~"^[A-Za-z]([A-Za-z0-9_,:]*[A-Za-z0-9_])?$"
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// type of condition in CamelCase or in foo.example.com/CamelCase.
 			type!: strings.MaxRunes(
-				316,
-			) &
-			=~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
+				316) & =~"^([a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*/)?(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])$"
 		}]
-		contactPoints?:         [...string]
-		dashboards?:            [...string]
-		datasources?:           [...string]
-		folders?:               [...string]
-		lastMessage?:           string
-		libraryPanels?:         [...string]
-		manifests?:             [...string]
-		muteTimings?:           [...string]
+		contactPoints?: [...string]
+		dashboards?: [...string]
+		datasources?: [...string]
+		folders?: [...string]
+		lastMessage?: string
+		libraryPanels?: [...string]
+		manifests?: [...string]
+		muteTimings?: [...string]
 		notificationTemplates?: [...string]
-		replicas?:              int32 & int
-		selector?:              string
-		serviceaccounts?:       [...string]
-		stage?:                 string
-		stageStatus?:           string
-		version?:               string
+		replicas?: int32 & int
+		selector?: string
+		serviceaccounts?: [...string]
+		stage?:       string
+		stageStatus?: string
+		version?:     string
 	}
 
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?:   {...}
+		metadata?: {
+			...
+		}
 	}
 	apiVersion: "grafana.integreatly.org/v1beta1"
 	kind:       "Grafana"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]:      string
+		labels?: [string]: string
 		annotations?: [string]: string
 		...
 	}

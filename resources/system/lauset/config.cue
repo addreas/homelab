@@ -110,7 +110,7 @@ let kratos_config = #KratosConfigSchema & {
 
 	hashers: {
 		algorithm: "bcrypt"
-		bcrypt:    {}
+		bcrypt: {}
 	}
 
 	identity: {

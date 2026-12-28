@@ -22,7 +22,7 @@ _#maxSwapVolumeNameLength: int & 34
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/SwapVolumeConfig
 #SwapVolumeConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     Name of the volume.

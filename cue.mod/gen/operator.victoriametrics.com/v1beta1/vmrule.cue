@@ -21,7 +21,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?:     string
+	kind?: string
 	metadata?: {}
 
 	// VMRuleSpec defines the desired state of VMRule
@@ -122,11 +122,8 @@ import (
 			// See more details [here](https://docs.victoriametrics.com/victoriametrics/vmalert/#multitenancy).
 			tenant?: string
 
-			// Type defines datasource type for vmalert
-			// possible values:
-			// - prometheus
-			// - graphite
-			// - vlogs
+			// Type defines datasource type for enterprise version of vmalert
+			// possible values - prometheus,graphite,vlogs
 			type?: string
 		}]
 	}
@@ -150,8 +147,7 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message?: strings.MaxRunes(
-				32768,
-			)
+					32768)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -166,18 +162,15 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-				1024,
-			) & strings.MinRunes(
-				1,
-			)
+					1024) & strings.MinRunes(
+					1)
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// Type of condition in CamelCase or in name.namespace.resource.victoriametrics.com/CamelCase.
 			type!: strings.MaxRunes(
-				316,
-			)
+				316)
 		}]
 
 		// ObservedGeneration defines current generation picked by operator for the
@@ -194,14 +187,16 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?:   {...}
+		metadata?: {
+			...
+		}
 	}
 	apiVersion: "operator.victoriametrics.com/v1beta1"
 	kind:       "VMRule"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]:      string
+		labels?: [string]: string
 		annotations?: [string]: string
 		...
 	}

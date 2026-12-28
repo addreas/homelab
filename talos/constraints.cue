@@ -5,23 +5,21 @@ import (
 	factory "github.com/siderolabs/image-factory/pkg/schematic"
 )
 
-#Role: =~strings.Join([for role, _ in t.Role {
-	role
-}], "|")
+#Role: =~strings.Join([for role, _ in t.Role {role}], "|")
 
 #NodeSpec: {
 	// inputs
-	mac:   string
-	ip?:   string
+	mac: string
+	ip?: string
 	roles: [...#Role]
 
 	// derived outputs
-	hostname:  string
-	patches:   [...]
+	hostname: string
+	patches: [...]
 	schematic: factory.#Schematic
 }
 
-t: Node: [string]~(name,_): #NodeSpec & {
+t: Node: [name=string]: #NodeSpec & {
 	roles: _
 
 	hostname: name
@@ -29,27 +27,23 @@ t: Node: [string]~(name,_): #NodeSpec & {
 	patches: [
 		for r in roles
 		if t.Role[r].patches != _|_
-		for p in t.Role[r].patches {
-			p
-		}, {
+		for p in t.Role[r].patches {p}, {
 			apiVersion: "v1alpha1"
 			kind:       "HostnameConfig"
 			hostname:   name
 			auto:       "off"
-		},
-	]
+		}]
 
 	schematic: (#MergeAppend & {
 		in: [
 			for r in roles
 			if t.Role[r].schematic != _|_ {
 				t.Role[r].schematic
-			}
-		]
+			}]
 	}).out
 }
 
-t: Role: [string]: patches?:   [...]
+t: Role: [string]: patches?: [...]
 t: Role: [string]: schematic?: factory.#Schematic
 
 _check: ""

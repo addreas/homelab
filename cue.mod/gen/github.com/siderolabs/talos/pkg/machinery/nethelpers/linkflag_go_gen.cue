@@ -12,24 +12,24 @@ package nethelpers
 
 #enumLinkFlag:
 	#LinkUp |
-		#LinkBroadcast |
-		#LinkDebug |
-		#LinkLoopback |
-		#LinkPointToPoint |
-		#LinkNoTrailers |
-		#LinkRunning |
-		#LinkNoArp |
-		#LinkPromisc |
-		#LinkAllMulti |
-		#LinkMaster |
-		#LinkSlave |
-		#LinkMulticast |
-		#LinkPortsel |
-		#LinKAutoMedia |
-		#LinkDynamic |
-		#LinkLowerUp |
-		#LinkDormant |
-		#LinkEcho
+	#LinkBroadcast |
+	#LinkDebug |
+	#LinkLoopback |
+	#LinkPointToPoint |
+	#LinkNoTrailers |
+	#LinkRunning |
+	#LinkNoArp |
+	#LinkPromisc |
+	#LinkAllMulti |
+	#LinkMaster |
+	#LinkSlave |
+	#LinkMulticast |
+	#LinkPortsel |
+	#LinKAutoMedia |
+	#LinkDynamic |
+	#LinkLowerUp |
+	#LinkDormant |
+	#LinkEcho
 
 #values_LinkFlag: {
 	LinkUp:           #LinkUp

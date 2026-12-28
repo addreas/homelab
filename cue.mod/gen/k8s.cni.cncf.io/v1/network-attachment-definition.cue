@@ -13,7 +13,7 @@ package v1
 	// Servers may infer this from the endpoint the client submits requests to.
 	// Cannot be updated. In CamelCase. More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?:     string
+	kind?: string
 	metadata?: {}
 
 	// NetworkAttachmentDefinition spec defines the desired state of a network attachment
@@ -25,14 +25,16 @@ package v1
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?:   {...}
+		metadata?: {
+			...
+		}
 	}
 	apiVersion: "k8s.cni.cncf.io/v1"
 	kind:       "NetworkAttachmentDefinition"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]:      string
+		labels?: [string]: string
 		annotations?: [string]: string
 		...
 	}

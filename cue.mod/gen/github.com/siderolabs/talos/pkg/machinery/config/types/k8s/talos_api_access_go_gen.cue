@@ -16,7 +16,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/KubeTalosAPIAccessConfig
 #KubeTalosAPIAccessConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     The list of Talos API roles which can be granted for access from Kubernetes pods.

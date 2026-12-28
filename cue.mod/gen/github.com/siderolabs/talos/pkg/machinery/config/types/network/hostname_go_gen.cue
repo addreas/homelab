@@ -20,7 +20,7 @@ import (
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/HostnameConfig
 #HostnameConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     A method to automatically generate a hostname for the machine.

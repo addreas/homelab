@@ -9,12 +9,12 @@ package nethelpers
 
 #enumBGPSessionState:
 	#BGPSessionStateUnknown |
-		#BGPSessionStateIdle |
-		#BGPSessionStateConnect |
-		#BGPSessionStateActive |
-		#BGPSessionStateOpenSent |
-		#BGPSessionStateOpenConfirm |
-		#BGPSessionStateEstablished
+	#BGPSessionStateIdle |
+	#BGPSessionStateConnect |
+	#BGPSessionStateActive |
+	#BGPSessionStateOpenSent |
+	#BGPSessionStateOpenConfirm |
+	#BGPSessionStateEstablished
 
 #values_BGPSessionState: {
 	BGPSessionStateUnknown:     #BGPSessionStateUnknown

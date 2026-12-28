@@ -21,13 +21,15 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?:     string
+	kind?: string
 	metadata?: {}
 
 	// VMAlertSpec defines the desired state of VMAlert
 	spec?: {
 		// Affinity If specified, the pod's scheduling constraints.
-		affinity?: {...}
+		affinity?: {
+			...
+		}
 
 		// ComponentVersion defines default images tag for all components.
 		// it can be overwritten with component specific image.tag value.
@@ -91,17 +93,13 @@ import (
 
 			// Limits describes the maximum amount of compute resources allowed.
 			// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-			limits?: [string]: matchN(>=1, [int, string]) &
-			(int |
-				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 			// Requests describes the minimum amount of compute resources required.
 			// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 			// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 			// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-			requests?: [string]: matchN(>=1, [int, string]) &
-			(int |
-				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 		}
 
 		// Containers property allows to inject additions sidecars or to patch existing containers.
@@ -188,7 +186,9 @@ import (
 			}
 
 			// TLSConfig specifies TLSConfig configuration parameters.
-			tlsConfig?: {...}
+			tlsConfig?: {
+				...
+			}
 
 			// Victoria Metrics or VMSelect url. Required parameter. E.g. http://127.0.0.1:8428
 			url!: string
@@ -211,7 +211,9 @@ import (
 		// Specifies the DNS parameters of a pod.
 		// Parameters specified here will be merged to the generated DNS
 		// configuration based on DNSPolicy.
-		dnsConfig?: {...}
+		dnsConfig?: {
+			...
+		}
 
 		// DNSPolicy sets DNS policy for the pod
 		dnsPolicy?: string
@@ -356,35 +358,15 @@ import (
 		// Using license key is supported starting from VictoriaMetrics v1.94.0.
 		// See [here](https://docs.victoriametrics.com/victoriametrics/enterprise/)
 		license?: {
-			// AcceptEULA accepts the [ESA](https://victoriametrics.com/legal/esa/) and
-			// enables enterprise features without a license key.
-			// The operator passes it to the components as the `-eula` command-line flag.
-			// Requires VictoriaMetrics v1.156.0 (LTS v1.148.9 and v1.136.23), VictoriaLogs
-			// v1.54.0 or vmanomaly v1.33.0 and newer.
-			// Use key or keyRef for older versions.
-			acceptEULA?: bool
-
 			// Enforce offline verification of the license key.
-			// It has no effect starting from VictoriaMetrics v1.156.0 (LTS v1.148.9 and
-			// v1.136.23) and VictoriaLogs v1.54.0.
 			forceOffline?: bool
 
 			// Enterprise license key. This flag is available only in [VictoriaMetrics
 			// enterprise](https://docs.victoriametrics.com/victoriametrics/enterprise/).
 			// To request a trial license, [go to](https://victoriametrics.com/products/enterprise/trial)
-			// Starting from VictoriaMetrics v1.156.0 (LTS v1.148.9 and v1.136.23) and
-			// VictoriaLogs v1.54.0, license keys are no longer verified
-			// and the `-license` flag is treated as `-eula`, which accepts the
-			// [ESA](https://victoriametrics.com/legal/esa/).
-			// Use acceptEULA instead for these versions.
 			key?: string
 
 			// KeyRef is reference to secret with license key for enterprise features.
-			// Starting from VictoriaMetrics v1.156.0 (LTS v1.148.9 and v1.136.23) and
-			// VictoriaLogs v1.54.0, license keys are no longer verified
-			// and the `-licenseFile` flag is treated as `-eula`, which accepts the
-			// [ESA](https://victoriametrics.com/legal/esa/).
-			// Use acceptEULA instead for these versions.
 			keyRef?: {
 				// The key of the secret to select from. Must be a valid secret key.
 				key!: string
@@ -402,13 +384,13 @@ import (
 
 			// Interval to be used for checking for license key changes. Note that this is
 			// only applicable when using KeyRef.
-			// It has no effect starting from VictoriaMetrics v1.156.0 (LTS v1.148.9 and
-			// v1.136.23) and VictoriaLogs v1.54.0.
 			reloadInterval?: string
 		}
 
 		// LivenessProbe that will be added to CR pod
-		livenessProbe?: {...}
+		livenessProbe?: {
+			...
+		}
 
 		// LogFormat for VMAlert to be configured with.
 		// default or json
@@ -775,7 +757,9 @@ import (
 			}
 
 			// TLSConfig specifies TLSConfig configuration parameters.
-			tlsConfig?: {...}
+			tlsConfig?: {
+				...
+			}
 
 			// AlertManager url. E.g. http://127.0.0.1:9093
 			url?: string
@@ -921,7 +905,9 @@ import (
 			}
 
 			// TLSConfig specifies TLSConfig configuration parameters.
-			tlsConfig?: {...}
+			tlsConfig?: {
+				...
+			}
 
 			// AlertManager url. E.g. http://127.0.0.1:9093
 			url?: string
@@ -998,7 +984,9 @@ import (
 		}]
 
 		// ReadinessProbe that will be added to CR pod
-		readinessProbe?: {...}
+		readinessProbe?: {
+			...
+		}
 
 		// RemoteRead Optional URL to read vmalert state (persisted via RemoteWrite)
 		// This configuration only makes sense if alerts state has been successfully
@@ -1087,7 +1075,9 @@ import (
 			}
 
 			// TLSConfig specifies TLSConfig configuration parameters.
-			tlsConfig?: {...}
+			tlsConfig?: {
+				...
+			}
 
 			// URL of the endpoint to send samples to.
 			url!: string
@@ -1187,7 +1177,9 @@ import (
 			}
 
 			// TLSConfig specifies TLSConfig configuration parameters.
-			tlsConfig?: {...}
+			tlsConfig?: {
+				...
+			}
 
 			// URL of the endpoint to send samples to.
 			url!: string
@@ -1221,17 +1213,13 @@ import (
 
 			// Limits describes the maximum amount of compute resources allowed.
 			// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-			limits?: [string]: matchN(>=1, [int, string]) &
-			(int |
-				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			limits?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 			// Requests describes the minimum amount of compute resources required.
 			// If Requests is omitted for a container, it defaults to Limits if that is explicitly specified,
 			// otherwise to an implementation-defined value. Requests cannot exceed Limits.
 			// More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
-			requests?: [string]: matchN(>=1, [int, string]) &
-			(int |
-				=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+			requests?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 		}
 
 		// The number of old ReplicaSets to retain to allow rollback in deployment or
@@ -1346,7 +1334,9 @@ import (
 
 		// SecurityContext holds pod-level security attributes and common container settings.
 		// This defaults to the default PodSecurityContext.
-		securityContext?: {...}
+		securityContext?: {
+			...
+		}
 
 		// SelectAllByDefault changes default behavior for empty CRD selectors, such RuleSelector.
 		// with selectAllByDefault: true and empty serviceScrapeSelector and RuleNamespaceSelector
@@ -1358,7 +1348,9 @@ import (
 		serviceAccountName?: string
 
 		// ServiceScrapeSpec that will be added to vmalert VMServiceScrape spec
-		serviceScrapeSpec?: {...}
+		serviceScrapeSpec?: {
+			...
+		}
 
 		// ServiceSpec that will be added to vmalert service spec
 		serviceSpec?: {
@@ -1387,7 +1379,9 @@ import (
 
 			// ServiceSpec describes the attributes that a user creates on a service.
 			// More info: https://kubernetes.io/docs/concepts/services-networking/service/
-			spec!: {...}
+			spec!: {
+				...
+			}
 
 			// UseAsDefault applies changes from given service definition to the main object Service
 			// Changing from headless service to clusterIP or loadbalancer may break
@@ -1396,7 +1390,9 @@ import (
 		}
 
 		// StartupProbe that will be added to CR pod
-		startupProbe?: {...}
+		startupProbe?: {
+			...
+		}
 
 		// TerminationGracePeriodSeconds period for container graceful termination
 		terminationGracePeriodSeconds?: int64 & int
@@ -1551,7 +1547,7 @@ import (
 
 					// Specifies the type of recommendations that will be computed
 					// (and possibly applied) by VPA.
-					// If not specified, the default of [cpu, memory] will be used.
+					// If not specified, the default of [ResourceCPU, ResourceMemory] will be used.
 					controlledResources?: [...string]
 
 					// Specifies which resource values should be controlled.
@@ -1560,9 +1556,7 @@ import (
 
 					// Specifies the maximum amount of resources that will be recommended
 					// for the container. The default is no maximum.
-					maxAllowed?: [string]: matchN(>=1, [int, string]) &
-					(int |
-						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					maxAllowed?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// memoryAggregationIntervalCount is the number of consecutive
 					// memoryAggregationIntervals which make up the memory aggregation window.
@@ -1579,22 +1573,16 @@ import (
 
 					// Specifies the minimal amount of resources that will be recommended
 					// for the container. The default is no minimum.
-					minAllowed?: [string]: matchN(>=1, [int, string]) &
-					(int |
-						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					minAllowed?: [string]: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// Whether autoscaler is enabled for the container. The default is "Auto".
 					mode?: "Auto" | "Off"
 
 					// oomBumpUpRatio is the ratio to increase memory when OOM is detected.
-					oomBumpUpRatio?: matchN(>=1, [int, string]) &
-					(int |
-						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					oomBumpUpRatio?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// oomMinBumpUp is the minimum increase in memory when OOM is detected.
-					oomMinBumpUp?: matchN(>=1, [int, string]) &
-					(int |
-						=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+					oomMinBumpUp?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 					// startupBoost specifies the startup boost policy for the container.
 					// This overrides any pod-level startup boost policy.
@@ -1615,9 +1603,7 @@ import (
 							// quantity specifies the absolute resource quantity to be used as the
 							// resource request and limit during the boost phase.
 							// This field is required when Type is "Quantity".
-							quantity?: matchN(>=1, [int, string]) &
-							(int |
-								=~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
+							quantity?: matchN(>=1, [int, string]) & (int | =~"^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$")
 
 							// type specifies the kind of boost to apply.
 							// Supported values are: "Factor", "Quantity".
@@ -1676,8 +1662,7 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message?: strings.MaxRunes(
-				32768,
-			)
+					32768)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -1692,20 +1677,19 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-				1024,
-			) & strings.MinRunes(
-				1,
-			)
+					1024) & strings.MinRunes(
+					1)
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// Type of condition in CamelCase or in name.namespace.resource.victoriametrics.com/CamelCase.
 			type!: strings.MaxRunes(
-				316,
-			)
+				316)
 		}]
-		lastAppliedSpec?: null | bool | number | string | [...] | {...}
+		lastAppliedSpec?: null | bool | number | string | [...] | {
+			...
+		}
 
 		// ObservedGeneration defines current generation picked by operator for the
 		// reconcile
@@ -1721,14 +1705,16 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?:   {...}
+		metadata?: {
+			...
+		}
 	}
 	apiVersion: "operator.victoriametrics.com/v1beta1"
 	kind:       "VMAlert"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]:      string
+		labels?: [string]: string
 		annotations?: [string]: string
 		...
 	}

@@ -23,7 +23,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/FilesystemTrimConfig
 #FilesystemTrimConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     The interval at which the filesystems are trimmed.

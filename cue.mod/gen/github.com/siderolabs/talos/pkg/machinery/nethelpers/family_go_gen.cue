@@ -9,7 +9,7 @@ package nethelpers
 
 #enumFamily:
 	#FamilyInet4 |
-		#FamilyInet6
+	#FamilyInet6
 
 #values_Family: {
 	FamilyInet4: #FamilyInet4

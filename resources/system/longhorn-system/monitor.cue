@@ -5,11 +5,9 @@ k: GrafanaDashboard: "longhorn": spec: grafanaCom: id: 16888
 k: CiliumNetworkPolicy: "longhorn-prometheus-scrape": spec: {
 	endpointSelector: matchLabels: app: "longhorn-manager"
 	ingress: [{
-		fromEndpoints: [{
-			matchLabels: {
-				"k8s:io.kubernetes.pod.namespace": "monitoring"
-			}
-		}]
+		fromEndpoints: [{matchLabels: {
+			"k8s:io.kubernetes.pod.namespace": "monitoring"
+		}}]
 		toPorts: [{ports: [{port: "9500", protocol: "TCP"}]}]
 	}]
 }

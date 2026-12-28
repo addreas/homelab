@@ -28,8 +28,8 @@ k: HTTPRoute: "example-app": spec: {
 					port:      80
 				}
 				http: {
-					path:                   "/check"
-					allowedHeaders:         ["Cookie"]
+					path: "/check"
+					allowedHeaders: ["Cookie"]
 					allowedResponseHeaders: ["Location"]
 				}
 			}

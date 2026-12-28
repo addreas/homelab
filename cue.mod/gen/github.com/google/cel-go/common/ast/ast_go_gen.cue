@@ -16,9 +16,9 @@ import "github.com/google/cel-go/common/types/ref"
 // ReferenceInfo contains a CEL native representation of an identifier reference which may refer to
 // either a qualified identifier name, a set of overload ids, or a constant value from an enum.
 #ReferenceInfo: {
-	Name:        string
+	Name: string
 	OverloadIDs: [...string] @go(,[]string)
-	Value:       ref.#Val
+	Value: ref.#Val
 }
 
 // Extension represents a versioned, optional feature present in the AST that affects CEL component behavior.
@@ -49,8 +49,8 @@ import "github.com/google/cel-go/common/types/ref"
 
 #enumExtensionComponent:
 	#ComponentParser |
-		#ComponentTypeChecker |
-		#ComponentRuntime
+	#ComponentTypeChecker |
+	#ComponentRuntime
 
 #values_ExtensionComponent: {
 	ComponentParser:      #ComponentParser

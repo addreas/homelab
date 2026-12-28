@@ -16,7 +16,7 @@ package v1beta2
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?:     string
+	kind?: string
 	metadata?: {}
 
 	// BackingImageSpec defines the desired state of the Longhorn backing image
@@ -33,9 +33,9 @@ package v1beta2
 		// file on different disks.
 		disks?: [string]: string
 		minNumberOfCopies?: int
-		nodeSelector?:      [...string]
-		secret?:            string
-		secretNamespace?:   string
+		nodeSelector?: [...string]
+		secret?:          string
+		secretNamespace?: string
 		sourceParameters?: [string]: string
 		sourceType?: "download" | "upload" | "export-from-volume" | "restore" | "clone"
 	}
@@ -43,17 +43,21 @@ package v1beta2
 	// BackingImageStatus defines the observed state of the Longhorn backing image status
 	status?: {
 		checksum?: string
-		diskFileStatusMap?: null | {
-			[string]: {
-				dataEngine?:              "v1" | "v2"
-				lastStateTransitionTime?: string
-				message?:                 string
-				progress?:                int
-				state?:                   string
+		diskFileStatusMap?:
+			null | {
+				[string]: {
+					dataEngine?:              "v1" | "v2"
+					lastStateTransitionTime?: string
+					message?:                 string
+					progress?:                int
+					state?:                   string
+				}
 			}
-		}
-		diskLastRefAtMap?: null | {[string]: string}
-		ownerID?:          string
+		diskLastRefAtMap?:
+			null | {
+				[string]: string
+			}
+		ownerID?: string
 
 		// Real size of image in bytes, which may be smaller than the size when the file
 		// is a sparse file. Will be zero until known (e.g. while a backing image is
@@ -74,14 +78,16 @@ package v1beta2
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?:   {...}
+		metadata?: {
+			...
+		}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "BackingImage"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]:      string
+		labels?: [string]: string
 		annotations?: [string]: string
 		...
 	}

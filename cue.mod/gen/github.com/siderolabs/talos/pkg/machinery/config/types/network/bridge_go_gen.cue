@@ -19,7 +19,7 @@ import (
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/BridgeConfig
 #BridgeConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     Name of the bridge link (interface) to be created.
@@ -58,7 +58,7 @@ import (
 	//     Bridge VLAN configuration.
 	vlan?: #BridgeVLANConfig @go(BridgeVLAN)
 
-	#CommonLinkConfig...
+	#CommonLinkConfig
 }
 
 // BridgeSTPConfig is a bridge STP (Spanning Tree Protocol) configuration.

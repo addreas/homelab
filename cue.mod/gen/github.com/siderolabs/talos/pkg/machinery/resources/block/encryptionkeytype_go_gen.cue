@@ -9,9 +9,9 @@ package block
 
 #enumEncryptionKeyType:
 	#EncryptionKeyStatic |
-		#EncryptionKeyNodeID |
-		#EncryptionKeyKMS |
-		#EncryptionKeyTPM
+	#EncryptionKeyNodeID |
+	#EncryptionKeyKMS |
+	#EncryptionKeyTPM
 
 #values_EncryptionKeyType: {
 	EncryptionKeyStatic: #EncryptionKeyStatic

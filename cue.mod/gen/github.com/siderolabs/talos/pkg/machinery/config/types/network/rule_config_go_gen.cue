@@ -19,7 +19,7 @@ import (
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/NetworkRuleConfig
 #RuleConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     Name of the config document.

@@ -4,8 +4,8 @@ k: StatefulSet: prowlarr: spec: {
 	template: {
 		metadata: labels: "vpn-egress": "client"
 		spec: containers: [{
-			name:    "prowlarr"
-			image:   "lscr.io/linuxserver/prowlarr:2.6.5.5623-ls162"
+			name:  "prowlarr"
+			image: "lscr.io/linuxserver/prowlarr:2.6.5.5623-ls162"
 			command: ["app/prowlarr/bin/Prowlarr", "-nobrowser", "-data=/config"]
 			env: [{
 				name:  "TMPDIR"

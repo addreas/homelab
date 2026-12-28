@@ -1,6 +1,6 @@
 package kube
 
-k: CueExport: [string]~(Name,_): spec: {
+k: CueExport: [Name=string]: spec: {
 	interval: _ | *"30m"
 	sourceRef: _ | *{
 		kind:      "GitRepository"
@@ -13,7 +13,7 @@ k: GitRepository: [string]: spec: interval: _ | *"1h"
 
 k: HelmRepository: [string]: spec: interval: _ | *"1h"
 
-k: HelmRelease: [string]~(Name,_): {
+k: HelmRelease: [Name=string]: {
 	metadata: namespace: string
 	spec: {
 		interval: _ | *"1h"
@@ -28,7 +28,7 @@ k: HelmRelease: [string]~(Name,_): {
 	}
 }
 
-k: Kustomization: [string]~(Name,_): spec: {
+k: Kustomization: [Name=string]: spec: {
 	interval: _ | *"1h"
 	prune:    _ | *true
 	sourceRef: _ | *{

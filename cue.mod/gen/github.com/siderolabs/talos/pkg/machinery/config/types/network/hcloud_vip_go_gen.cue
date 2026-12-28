@@ -20,7 +20,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/HCloudVIPConfig
 #HCloudVIPConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//    IP address to be advertised as a Layer 2 VIP.

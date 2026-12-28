@@ -9,9 +9,9 @@ package nethelpers
 
 #enumProtocol:
 	#ProtocolICMP |
-		#ProtocolTCP |
-		#ProtocolUDP |
-		#ProtocolICMPv6
+	#ProtocolTCP |
+	#ProtocolUDP |
+	#ProtocolICMPv6
 
 #values_Protocol: {
 	ProtocolICMP:   #ProtocolICMP

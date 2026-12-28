@@ -9,7 +9,7 @@ package block
 
 #enumEncryptionProviderType:
 	#EncryptionProviderNone |
-		#EncryptionProviderLUKS2
+	#EncryptionProviderLUKS2
 
 #values_EncryptionProviderType: {
 	EncryptionProviderNone:  #EncryptionProviderNone

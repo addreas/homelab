@@ -19,7 +19,7 @@ import (
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/LinkConfig
 #LinkConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     Name of the link (interface).
@@ -32,7 +32,7 @@ import (
 	//   schemaRequired: true
 	name: string @go(MetaName)
 
-	#CommonLinkConfig...
+	#CommonLinkConfig
 }
 
 // CommonLinkConfig is common configuration for network links, and logical links.

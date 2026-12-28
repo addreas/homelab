@@ -19,7 +19,7 @@ import (
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/VLANConfig
 #VLANConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     Name of the VLAN link (interface) to be created.
@@ -61,5 +61,5 @@ import (
 	//   schemaRequired: true
 	parent?: string @go(ParentLinkConfig)
 
-	#CommonLinkConfig...
+	#CommonLinkConfig
 }

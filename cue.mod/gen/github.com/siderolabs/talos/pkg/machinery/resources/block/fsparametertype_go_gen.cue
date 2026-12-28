@@ -9,8 +9,8 @@ package block
 
 #enumFSParameterType:
 	#FSParameterTypeStringValue |
-		#FSParameterTypeBooleanValue |
-		#FSParameterTypeBinaryValue
+	#FSParameterTypeBooleanValue |
+	#FSParameterTypeBinaryValue
 
 #values_FSParameterType: {
 	FSParameterTypeStringValue:  #FSParameterTypeStringValue

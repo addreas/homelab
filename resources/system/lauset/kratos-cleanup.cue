@@ -7,9 +7,9 @@ k: CronJob: "kratos-cleanup": spec: {
 		backoffLimit: 3
 		template: spec: {
 			containers: [{
-				image:   _images.kratos
+				image: _images.kratos
 				command: ["kratos"]
-				args:    ["cleanup", "sql"]
+				args: ["cleanup", "sql"]
 				env: [{
 					name: "DSN"
 					valueFrom: secretKeyRef: {

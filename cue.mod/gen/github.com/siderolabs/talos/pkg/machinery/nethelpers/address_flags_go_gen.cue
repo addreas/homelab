@@ -17,17 +17,17 @@ package nethelpers
 
 #enumAddressFlag:
 	#AddressTemporary |
-		#AddressNoDAD |
-		#AddressOptimistic |
-		#AddressDADFailed |
-		#AddressHome |
-		#AddressDeprecated |
-		#AddressTentative |
-		#AddressPermanent |
-		#AddressManagementTemp |
-		#AddressNoPrefixRoute |
-		#AddressMCAutoJoin |
-		#AddressStablePrivacy
+	#AddressNoDAD |
+	#AddressOptimistic |
+	#AddressDADFailed |
+	#AddressHome |
+	#AddressDeprecated |
+	#AddressTentative |
+	#AddressPermanent |
+	#AddressManagementTemp |
+	#AddressNoPrefixRoute |
+	#AddressMCAutoJoin |
+	#AddressStablePrivacy
 
 #values_AddressFlag: {
 	AddressTemporary:      #AddressTemporary

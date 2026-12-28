@@ -6,8 +6,8 @@ k: Deployment: hydra: spec: template: spec: {
 		configMap: name: "hydra"
 	}]
 	initContainers: [{
-		name:    "migrate"
-		image:   _images.hydra
+		name:  "migrate"
+		image: _images.hydra
 		command: ["hydra"]
 		args: [
 			"migrate",
@@ -26,7 +26,7 @@ k: Deployment: hydra: spec: template: spec: {
 		}]
 	}]
 	containers: [_probes & {
-		image:   _images.hydra
+		image: _images.hydra
 		command: ["hydra"]
 		args: [
 			"serve",

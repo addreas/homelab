@@ -53,9 +53,9 @@ import "github.com/siderolabs/talos/pkg/machinery/imager/imageropts"
 
 // Overlay represents the overlay options for image generation.
 #Overlay: {
-	image:    string @go(Image)
-	name:     string @go(Name)
-	options?: {...}  @go(Options,map[string]any)
+	image: string @go(Image)
+	name:  string @go(Name)
+	options?: {...} @go(Options,map[string]any)
 }
 
 // SecureBootCustomization represents the secure boot options for the image.

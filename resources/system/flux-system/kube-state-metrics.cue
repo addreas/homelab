@@ -16,8 +16,8 @@ package kube
 		}
 		labelsFromPath: {
 			exported_namespace: ["metadata", "namespace"]
-			ready:              ["status", "conditions", "[type=Ready]", "status"]
-			suspended:          ["spec", "suspend"]
+			ready: ["status", "conditions", "[type=Ready]", "status"]
+			suspended: ["spec", "suspend"]
 			...
 		}
 	}]
@@ -35,7 +35,7 @@ k: HelmRelease: "kube-state-metrics-flux": spec: {
 	}
 	values: {
 		collectors: []
-		extraArgs:  ["--custom-resource-state-only=true"]
+		extraArgs: ["--custom-resource-state-only=true"]
 		prometheus: monitor: {
 			enabled:     true
 			honorLabels: true
@@ -74,7 +74,7 @@ k: HelmRelease: "kube-state-metrics-flux": spec: {
 					metrics: [{
 						help: "The current state of a Flux Kustomization resource."
 						labelsFromPath: {
-							revision:    ["status", "lastAppliedRevision"]
+							revision: ["status", "lastAppliedRevision"]
 							source_name: ["spec", "sourceRef", "name"]
 						}
 					}]
@@ -84,10 +84,10 @@ k: HelmRelease: "kube-state-metrics-flux": spec: {
 					metrics: [{
 						help: "The current state of a Flux HelmRelease resource."
 						labelsFromPath: {
-							revision:          ["status", "history", "0", "chartVersion"]
-							chart_name:        ["status", "history", "0", "chartName"]
+							revision: ["status", "history", "0", "chartVersion"]
+							chart_name: ["status", "history", "0", "chartName"]
 							chart_app_version: ["status", "history", "0", "appVersion"]
-							chart_ref_name:    ["spec", "chartRef", "name"]
+							chart_ref_name: ["spec", "chartRef", "name"]
 							chart_source_name: ["spec", "chart", "spec", "sourceRef", "name"]
 						}
 					}]
@@ -98,7 +98,7 @@ k: HelmRelease: "kube-state-metrics-flux": spec: {
 						help: "The current state of a Flux GitRepository resource."
 						labelsFromPath: {
 							revision: ["status", "artifact", "revision"]
-							url:      ["spec", "url"]
+							url: ["spec", "url"]
 						}
 					}]
 				},
@@ -107,8 +107,8 @@ k: HelmRelease: "kube-state-metrics-flux": spec: {
 					metrics: [{
 						help: "The current state of a Flux Bucket resource."
 						labelsFromPath: {
-							revision:    ["status", "artifact", "revision"]
-							endpoint:    ["spec", "endpoint"]
+							revision: ["status", "artifact", "revision"]
+							endpoint: ["spec", "endpoint"]
 							bucket_name: ["spec", "bucketName"]
 						}
 					}]
@@ -119,7 +119,7 @@ k: HelmRelease: "kube-state-metrics-flux": spec: {
 						help: "The current state of a Flux HelmRepository resource."
 						labelsFromPath: {
 							revision: ["status", "artifact", "revision"]
-							url:      ["spec", "url"]
+							url: ["spec", "url"]
 						}
 					}]
 				},
@@ -128,8 +128,8 @@ k: HelmRelease: "kube-state-metrics-flux": spec: {
 					metrics: [{
 						help: "The current state of a Flux HelmChart resource."
 						labelsFromPath: {
-							revision:      ["status", "artifact", "revision"]
-							chart_name:    ["spec", "chart"]
+							revision: ["status", "artifact", "revision"]
+							chart_name: ["spec", "chart"]
 							chart_version: ["spec", "version"]
 						}
 					}]
@@ -140,7 +140,7 @@ k: HelmRelease: "kube-state-metrics-flux": spec: {
 						help: "The current state of a Flux OCIRepository resource."
 						labelsFromPath: {
 							revision: ["status", "artifact", "revision"]
-							url:      ["spec", "url"]
+							url: ["spec", "url"]
 						}
 					}]
 				},

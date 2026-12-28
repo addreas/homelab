@@ -25,12 +25,12 @@ k: VMNodeScrape: "kubelet-metrics-cadvisor": {
 				"__name__"
 			]
 		}, {
-			action:       "drop"
-			regex:        "(container_spec_.*|container_file_descriptors|container_sockets|container_threads_max|container_threads|container_start_time_seconds|container_last_seen);;"
+			action: "drop"
+			regex:  "(container_spec_.*|container_file_descriptors|container_sockets|container_threads_max|container_threads|container_start_time_seconds|container_last_seen);;"
 			sourceLabels: ["__name__", "pod", "namespace"]
 		}, {
-			action:       "drop"
-			regex:        "(container_blkio_device_usage_total);.+"
+			action: "drop"
+			regex:  "(container_blkio_device_usage_total);.+"
 			sourceLabels: ["__name__", "container"]
 		}]
 		path: "/metrics/cadvisor"

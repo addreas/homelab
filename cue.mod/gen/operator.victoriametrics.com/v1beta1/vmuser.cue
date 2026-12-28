@@ -21,7 +21,7 @@ import (
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?:     string
+	kind?: string
 	metadata?: {}
 
 	// VMUserSpec defines the desired state of VMUser
@@ -39,10 +39,6 @@ import (
 				// For example, [200, 204] suppresses logging of successful responses.
 				skip_status_codes?: [...int]
 			}
-
-			// Headers lists request header names to include in access log entries.
-			// Requires vmauth v1.153.0 or newer.
-			headers?: [...string]
 		}
 
 		// BearerToken Authorization header value for accessing protected endpoint.
@@ -88,7 +84,7 @@ import (
 		// [vmauth](https://docs.victoriametrics.com/victoriametrics/vmauth/#ip-filters)
 		ip_filters?: {
 			allow_list?: [...string]
-			deny_list?:  [...string]
+			deny_list?: [...string]
 		}
 
 		// JWT defines JWT based auth for a user
@@ -98,8 +94,6 @@ import (
 			// a token that only needs to pass matchClaims/oidc verification without vm_access.
 			defaultVMAccessClaim?: {
 				// LogsAccountID defines accountID to use for logs requests templating
-				// Pointer is used to distinguish an unset value from an explicit zero value,
-				// since zero is a valid accountID and selects the default tenant.
 				logsAccountID?: int32 & int
 
 				// LogsExtraFilters defines a list of logsql filters to apply for logs requests templating
@@ -110,13 +104,9 @@ import (
 				logsExtraStreamFilters?: [...string]
 
 				// LogsProjectID defines projectID to use for logs requests templating
-				// Pointer is used to distinguish an unset value from an explicit zero value,
-				// since zero is a valid projectID and selects the default tenant.
 				logsProjectID?: int32 & int
 
 				// MetricsAccountID defines accountID to use for metrics requests templating
-				// Set it to 0 to select the default tenant; omit the field to leave it unset,
-				// so an explicit zero is preserved instead of being dropped.
 				metricsAccountID?: int32 & int
 
 				// MetricsExtraFilters defines a list of promql filters to apply for metrics requests templating
@@ -126,8 +116,6 @@ import (
 				metricsExtraLabels?: [...string]
 
 				// MetricsProjectID defines projectID to use for metrics requests templating
-				// Pointer is used to distinguish an unset value from an explicit zero value,
-				// since zero is a valid projectID and selects the default tenant.
 				metricsProjectID?: int32 & int
 			}
 
@@ -231,30 +219,12 @@ import (
 			// operator generates access url based on CRD params.
 			crd?: {
 				// Kind one of:
-				// VMAgent, VMAlert, VMSingle, VMCluster/vmselect, VMCluster/vmstorage,
-				// VMCluster/vminsert, VMAlertManager, VLSingle, VLCluster/vlinsert,
-				// VLCluster/vlselect, VLCluster/vlstorage, VTSingle, VTCluster/vtinsert,
-				// VTCluster/vtselect, VTCluster/vtstorage, VTAgent, VMAnomaly and VLAgent
-				kind!: "VMAgent" |
-					"VMAlert" |
-					"VMSingle" |
-					"VLogs" |
-					"VMAlertManager" |
-					"VMAlertmanager" |
-					"VMCluster/vmselect" |
-					"VMCluster/vmstorage" |
-					"VMCluster/vminsert" |
-					"VLSingle" |
-					"VLCluster/vlinsert" |
-					"VLCluster/vlselect" |
-					"VLCluster/vlstorage" |
-					"VLAgent" |
-					"VTCluster/vtinsert" |
-					"VTCluster/vtselect" |
-					"VTCluster/vtstorage" |
-					"VTSingle" |
-					"VTAgent" |
-					"VMAnomaly"
+				// VMAgent,VMAlert, VMSingle, VMCluster/vmselect,
+				// VMCluster/vmstorage,VMCluster/vminsert,VMAlertManager, VLSingle,
+				// VLCluster/vlinsert, VLCluster/vlselect, VLCluster/vlstorage, VTSingle,
+				// VTCluster/vtinsert, VTCluster/vtselect, VTCluster/vtstorage VMAnomaly and
+				// VLAgent
+				kind!: "VMAgent" | "VMAlert" | "VMSingle" | "VLogs" | "VMAlertManager" | "VMAlertmanager" | "VMCluster/vmselect" | "VMCluster/vmstorage" | "VMCluster/vminsert" | "VLSingle" | "VLCluster/vlinsert" | "VLCluster/vlselect" | "VLCluster/vlstorage" | "VLAgent" | "VTCluster/vtinsert" | "VTCluster/vtselect" | "VTCluster/vtstorage" | "VTSingle" | "VMAnomaly"
 
 				// Name of the target Kubernetes object
 				name!: string
@@ -296,7 +266,7 @@ import (
 			// ["header_key: value1,value2"]
 			// it's available since 1.68.0 version of vmauth
 			headers?: [...string]
-			hosts?:   [...string]
+			hosts?: [...string]
 
 			// LoadBalancingPolicy defines load balancing policy to use for backend urls.
 			// Supported policies: least_loaded, first_available.
@@ -544,8 +514,7 @@ import (
 			// message is a human readable message indicating details about the transition.
 			// This may be an empty string.
 			message?: strings.MaxRunes(
-				32768,
-			)
+					32768)
 
 			// observedGeneration represents the .metadata.generation that the condition was set based upon.
 			// For instance, if .metadata.generation is currently 12, but the
@@ -560,18 +529,15 @@ import (
 			// The value should be a CamelCase string.
 			// This field may not be empty.
 			reason!: strings.MaxRunes(
-				1024,
-			) & strings.MinRunes(
-				1,
-			)
+					1024) & strings.MinRunes(
+					1)
 
 			// status of the condition, one of True, False, Unknown.
 			status!: "True" | "False" | "Unknown"
 
 			// Type of condition in CamelCase or in name.namespace.resource.victoriametrics.com/CamelCase.
 			type!: strings.MaxRunes(
-				316,
-			)
+				316)
 		}]
 
 		// ObservedGeneration defines current generation picked by operator for the
@@ -588,14 +554,16 @@ import (
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?:   {...}
+		metadata?: {
+			...
+		}
 	}
 	apiVersion: "operator.victoriametrics.com/v1beta1"
 	kind:       "VMUser"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]:      string
+		labels?: [string]: string
 		annotations?: [string]: string
 		...
 	}

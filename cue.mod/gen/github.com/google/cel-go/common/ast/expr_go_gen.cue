@@ -11,14 +11,14 @@ import "github.com/google/cel-go/common/types/ref"
 
 #enumExprKind:
 	#UnspecifiedExprKind |
-		#CallKind |
-		#ComprehensionKind |
-		#IdentKind |
-		#ListKind |
-		#LiteralKind |
-		#MapKind |
-		#SelectKind |
-		#StructKind
+	#CallKind |
+	#ComprehensionKind |
+	#IdentKind |
+	#ListKind |
+	#LiteralKind |
+	#MapKind |
+	#SelectKind |
+	#StructKind
 
 #values_ExprKind: {
 	UnspecifiedExprKind: #UnspecifiedExprKind
@@ -70,8 +70,8 @@ import "github.com/google/cel-go/common/types/ref"
 
 #enumEntryExprKind:
 	#UnspecifiedEntryExprKind |
-		#MapEntryKind |
-		#StructFieldKind
+	#MapEntryKind |
+	#StructFieldKind
 
 #values_EntryExprKind: {
 	UnspecifiedEntryExprKind: #UnspecifiedEntryExprKind

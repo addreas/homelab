@@ -17,8 +17,8 @@ k: ServiceMonitor: coredns: {
 			bearerTokenFile: "/var/run/secrets/kubernetes.io/serviceaccount/token"
 			interval:        "15s"
 			metricRelabelings: [{
-				action:       "drop"
-				regex:        "coredns_cache_misses_total"
+				action: "drop"
+				regex:  "coredns_cache_misses_total"
 				sourceLabels: ["__name__"]
 			}]
 			port: "metrics"

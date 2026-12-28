@@ -16,7 +16,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/CRIBaseRuntimeSpecConfig
 #CRIBaseRuntimeSpecConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     Overrides for the default OCI runtime specification used by CRI containers.

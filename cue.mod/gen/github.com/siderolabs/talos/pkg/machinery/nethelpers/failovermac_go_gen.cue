@@ -9,8 +9,8 @@ package nethelpers
 
 #enumFailOverMAC:
 	#FailOverMACNone |
-		#FailOverMACActive |
-		#FailOverMACFollow
+	#FailOverMACActive |
+	#FailOverMACFollow
 
 #values_FailOverMAC: {
 	FailOverMACNone:   #FailOverMACNone

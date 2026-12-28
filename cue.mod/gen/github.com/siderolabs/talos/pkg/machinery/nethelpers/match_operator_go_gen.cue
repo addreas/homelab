@@ -9,7 +9,7 @@ package nethelpers
 
 #enumMatchOperator:
 	#OperatorEqual |
-		#OperatorNotEqual
+	#OperatorNotEqual
 
 #values_MatchOperator: {
 	OperatorEqual:    #OperatorEqual

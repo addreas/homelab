@@ -9,7 +9,7 @@ package nethelpers
 
 #enumLACPRate:
 	#LACPRateSlow |
-		#LACPRateFast
+	#LACPRateFast
 
 #values_LACPRate: {
 	LACPRateSlow: #LACPRateSlow

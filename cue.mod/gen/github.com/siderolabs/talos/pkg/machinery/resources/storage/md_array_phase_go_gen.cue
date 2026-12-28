@@ -9,10 +9,10 @@ package storage
 
 #enumMDArrayPhase:
 	#MDArrayPhaseUnknown |
-		#MDArrayPhaseWaiting |
-		#MDArrayPhaseRebuilding |
-		#MDArrayPhaseReady |
-		#MDArrayPhaseError
+	#MDArrayPhaseWaiting |
+	#MDArrayPhaseRebuilding |
+	#MDArrayPhaseReady |
+	#MDArrayPhaseError
 
 #values_MDArrayPhase: {
 	MDArrayPhaseUnknown:    #MDArrayPhaseUnknown

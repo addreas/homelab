@@ -2,7 +2,7 @@ package kube
 
 k: StatefulSet: trilium: spec: {
 	template: spec: containers: [{
-		image:   "ghcr.io/triliumnext/trilium:v0.108.0"
+		image: "ghcr.io/triliumnext/trilium:v0.108.0"
 		command: ["node", "./main.mjs"]
 		env: [{
 			name:  "TRILIUM_DATA_DIR"
@@ -39,7 +39,7 @@ k: StatefulSet: trilium: spec: {
 	}]
 }
 
-k: Service: trilium:   {}
+k: Service: trilium: {}
 k: HTTPRoute: trilium: {}
 
 k: Probe: trilium: _path: "/api/health-check"

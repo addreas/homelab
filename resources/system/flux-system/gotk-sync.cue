@@ -26,7 +26,7 @@ k: CueExport: "homelab-system": spec: {
 }
 
 k: Receiver: "homelab": spec: {
-	type:   "github"
+	type: "github"
 	events: ["ping", "push"]
 	secretRef: name: "homelab-receiver-webhook-token"
 	resources: [k.CueExport."homelab-system".spec.sourceRef]

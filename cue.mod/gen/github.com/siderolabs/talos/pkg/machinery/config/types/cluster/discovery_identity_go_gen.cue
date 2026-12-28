@@ -16,7 +16,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/DiscoveryIdentityConfig
 #DiscoveryIdentityConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     Globally unique identifier for this cluster (base64 encoded random 32 bytes).

@@ -16,7 +16,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/WireguardConfig
 #WireguardConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     Name of the Wireguard link (interface).
@@ -46,7 +46,7 @@ import "github.com/siderolabs/talos/pkg/machinery/config/types/meta"
 	//   description: Specifies a list of peer configurations to apply to a device.
 	peers?: [...#WireguardPeer] @go(WireguardPeers,[]WireguardPeer)
 
-	#CommonLinkConfig...
+	#CommonLinkConfig
 }
 
 // WireguardPeer describes a Wireguard peer configuration.

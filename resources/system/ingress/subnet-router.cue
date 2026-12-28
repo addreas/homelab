@@ -21,14 +21,14 @@ k: StatefulSet: "tailscale-subnet-router": spec: template: spec: {
 }
 
 k: ServiceAccount: tailscale: {}
-k: RoleBinding: tailscale:    {}
+k: RoleBinding: tailscale: {}
 k: Role: tailscale: rules: [{
 	apiGroups: [""]
 	resources: ["secrets"]
-	verbs:     ["create"]
+	verbs: ["create"]
 }, {
-	apiGroups:     [""]
+	apiGroups: [""]
 	resourceNames: ["tailscale-state"]
-	resources:     ["secrets"]
-	verbs:         ["get", "patch", "update"]
+	resources: ["secrets"]
+	verbs: ["get", "patch", "update"]
 }]

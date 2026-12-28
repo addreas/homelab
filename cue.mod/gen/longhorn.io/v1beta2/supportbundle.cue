@@ -16,7 +16,7 @@ package v1beta2
 	// In CamelCase.
 	// More info:
 	// https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
-	kind?:     string
+	kind?: string
 	metadata?: {}
 
 	// SupportBundleSpec defines the desired state of the Longhorn SupportBundle
@@ -25,7 +25,8 @@ package v1beta2
 		description!: string
 
 		// The issue URL
-		issueURL?: null | string
+		issueURL?:
+			null | string
 
 		// The preferred responsible controller node ID.
 		nodeID?: string
@@ -71,14 +72,16 @@ package v1beta2
 	_embeddedResource: {
 		apiVersion!: string
 		kind!:       string
-		metadata?:   {...}
+		metadata?: {
+			...
+		}
 	}
 	apiVersion: "longhorn.io/v1beta2"
 	kind:       "SupportBundle"
 	metadata!: {
 		name!:      string
 		namespace!: string
-		labels?: [string]:      string
+		labels?: [string]: string
 		annotations?: [string]: string
 		...
 	}

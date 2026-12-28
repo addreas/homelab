@@ -9,9 +9,9 @@ package nethelpers
 
 #enumConntrackState:
 	#ConntrackStateNew |
-		#ConntrackStateRelated |
-		#ConntrackStateEstablished |
-		#ConntrackStateInvalid
+	#ConntrackStateRelated |
+	#ConntrackStateEstablished |
+	#ConntrackStateInvalid
 
 #values_ConntrackState: {
 	ConntrackStateNew:         #ConntrackStateNew

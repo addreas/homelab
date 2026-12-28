@@ -19,7 +19,7 @@ import (
 //	schemaRoot: true
 //	schemaMeta: v1alpha1/VRFConfig
 #VRFConfigV1Alpha1: {
-	meta.#Meta...
+	meta.#Meta
 
 	//   description: |
 	//     Name of the vrf link (interface) to be created.
@@ -60,5 +60,5 @@ import (
 	//     type: string
 	table: nethelpers.#RoutingTable @go(VRFTable)
 
-	#CommonLinkConfig...
+	#CommonLinkConfig
 }

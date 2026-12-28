@@ -1,7 +1,7 @@
 package kube
 
 k: HTTPRoute: soltidtabellen: spec: {
-	hostnames:  ["soltidtabellen.se", "www.soltidtabellen.se"]
+	hostnames: ["soltidtabellen.se", "www.soltidtabellen.se"]
 	parentRefs: [{name: "jdahl", namespace: "ingress"}]
 }
 
@@ -17,7 +17,7 @@ k: Deployment: "soltidtabellen": {
 					name:            "soltidtabellen"
 					image:           "ghcr.io/jonasdahl/soltidtabellen.se:sha-20f1215"
 					imagePullPolicy: "Always"
-					ports:           [{containerPort: 3000, name: "http"}]
+					ports: [{containerPort: 3000, name: "http"}]
 				}]
 			}
 		}

@@ -9,7 +9,7 @@ package nethelpers
 
 #enumAddressSortAlgorithm:
 	#AddressSortAlgorithmV1 |
-		#AddressSortAlgorithmV2
+	#AddressSortAlgorithmV2
 
 #values_AddressSortAlgorithm: {
 	AddressSortAlgorithmV1: #AddressSortAlgorithmV1

@@ -9,9 +9,9 @@ package storage
 
 #enumLVMLogicalVolumeType:
 	#LVMLogicalVolumeTypeLinear |
-		#LVMLogicalVolumeTypeRAID1 |
-		#LVMLogicalVolumeTypeRAID0 |
-		#LVMLogicalVolumeTypeRAID10
+	#LVMLogicalVolumeTypeRAID1 |
+	#LVMLogicalVolumeTypeRAID0 |
+	#LVMLogicalVolumeTypeRAID10
 
 #values_LVMLogicalVolumeType: {
 	LVMLogicalVolumeTypeLinear: #LVMLogicalVolumeTypeLinear
