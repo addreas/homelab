@@ -15,7 +15,7 @@ k: Deployment: "soltidtabellen": {
 				imagePullSecrets: [{name: "regcred"}]
 				containers: [{
 					name:            "soltidtabellen"
-					image:           "ghcr.io/jonasdahl/soltidtabellen.se:sha-20f1215"
+					image:           "ghcr.io/jonasdahl/soltidtabellen.se:sha-57a9626"
 					imagePullPolicy: "Always"
 					ports:           [{containerPort: 3000, name: "http"}]
 				}]
