@@ -9,7 +9,7 @@ k: Deployment: huset: {
 	spec: template: spec: {
 		imagePullSecrets: [{name: "regcred"}]
 		containers: [{
-			image:           "ghcr.io/jonasdahl/huset:sha-3ac78a9"
+			image:           "ghcr.io/jonasdahl/huset:sha-59ec80d"
 			imagePullPolicy: "Always"
 			ports:           [{containerPort: 8080, name: "http"}]
 			readinessProbe: httpGet: {path: "/healthz", port: "http"}
