@@ -23,6 +23,7 @@ k: HelmRelease: longhorn: spec: {
 
 			backupTarget:                 "s3://longhorn@us-east-1/"
 			backupTargetCredentialSecret: "longhorn-backup-creds"
+			failedBackupTTL:              2160
 
 			createDefaultDiskLabeledNodes: true
 			v2DataEngine:                  true
